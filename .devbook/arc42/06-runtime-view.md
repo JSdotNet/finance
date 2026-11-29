@@ -18,8 +18,8 @@ migrates an older file in memory.
 
 Finance loads every record into memory at start. A single person's finance records stay
 small enough for that, and it keeps every later read local and instant. A file with a newer
-schema version than the application knows stops the load with a message, so an old build
-never overwrites data written by a newer one.
+schema version than the application knows stops the load with a message. An old build
+therefore never overwrites data written by a newer one.
 
 ## Save a Change
 
