@@ -42,8 +42,8 @@ related: [.devbook/arc42/05-building-block-view.md#level-1, .devbook/domain/fina
 ```
 
 The `finance` model and the file store are plain .NET libraries with no UI dependency. The
-desktop shell composes them. That keeps the rules testable in memory, lets a browser host
-render the same UI for tests, and leaves a stable place to add an adapter for an external
+desktop shell composes them. That keeps the rules testable in memory and lets a browser host
+render the same UI for tests. It also leaves a stable place to add an adapter for an external
 API later.
 
 ## Development Orchestration
