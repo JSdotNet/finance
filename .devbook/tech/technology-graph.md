@@ -7,9 +7,9 @@ index: root
 
 This file is the map of everything this repository builds with, and the layer files hold one
 chapter per technology. The stack is .NET 11 with Aspire 17 orchestration, per
-[the runtime record](../arc42/adr/runtime.md) and [the orchestration record](../arc42/adr/orchestration.md). Nothing is registered until
-the first project exists and `.devbook/_tools/devbook-tech/dotnet-packages.mjs` has an
-inventory to read.
+[the runtime record](../arc42/adr/runtime.md) and [the orchestration record](../arc42/adr/orchestration.md). Only the AI tooling is registered so
+far. The stack's own technologies wait until the first project exists and
+`.devbook/_tools/devbook-tech/dotnet-packages.mjs` has an inventory to read.
 
 ## Layers
 
@@ -19,14 +19,27 @@ inventory to read.
 | `backend.md` | The .NET services and their packages |
 | `tooling.md` | Development, AI, build, CI/CD, and governance tooling |
 
-Layer files are created when they have a chapter to hold; none exists yet.
+A layer file is created when it has a chapter to hold; only `tooling.md` exists yet.
 
 ## Graph
 
 ```mermaid
 graph LR
-  empty["no technology registered yet"]
+  cc["Claude Code"]
+  sched["Claude Desktop Scheduled Tasks"]
+  devbook["Devbook Plugins"]
+  btools["Backlog Tools Plugin"]
+  backlog["Backlog App"]
+  openspec["OpenSpec CLI"]
+  pw["Playwright CLI"]
+  sched --> cc
+  devbook --> cc
+  btools --> cc
+  btools --> backlog
 ```
+
+An arrow points from a technology to the one it sits on. OpenSpec CLI and Playwright CLI stand
+alone.
 
 ## Status ladder
 

@@ -1,23 +1,24 @@
 # AI Adoption Map
 
 ```meta
-rating: candidate
+rating: trial
 index: root
 type: adoption-map
 ```
 
 How this repository is built with AI, organized by the seven-stage delivery path and the three
-layers beneath it. The practices live one chapter each in the usage files below; this file is
-the map. The tools themselves are registered in `.devbook/tech/`, never here.
+layers beneath it. Finance is the devbook trial's OpenSpec and domain variant, on delivery
+profile C. The practices live one chapter each in the usage files below. The tools are
+registered in `.devbook/tech/tooling.md`, and the scheduled usages run on its
+[Claude Desktop Scheduled Tasks](../tech/tooling.md#claude-desktop-scheduled-tasks).
 
 ## Usage files
 
 | File | Covers |
 | --- | --- |
-| `01-plan.md` | Specifying work: chapters, backlog items, and their approval |
-| `02-code-test.md` | Implementing and validating a change |
-| `03-build-release.md` | Getting a change through CI and into a release |
-| `04-operate-monitor.md` | Running the system, feeding what it shows back, and the scheduled routines that keep the repository healthy |
+| `01-decide-specify.md` | Backlog plans, the change lane, design tokens, and chapter review |
+| `02-code-verify.md` | The two flows, profile C, the spec check, procedures, QA, and the gate |
+| `03-upkeep-harness.md` | The scheduled routines and the worktree each session runs in |
 
 ## The path
 
@@ -30,52 +31,71 @@ graph LR
     upkeep
     harness
   end
-  plans["Backlog Plan Entries · trial"]
+  plans["Backlog Plan Entries · adopted"]
   lane["OpenSpec Change Lane · candidate"]
   tokens["Design Artifacts as Token Source · trial"]
-  flows["Flow Skills · candidate"]
+  review["Chapter Review in Backlog · trial"]
+  fspec["Devbook Changes through flow-spec · adopted"]
+  fcode["Code Changes through flow-code · trial"]
+  profile["Delivery Profile C · trial"]
+  speccheck["Spec Check against Code · candidate"]
   procs["Repository Procedures · candidate"]
+  qa["QA through Aspire with Playwright Evidence · candidate"]
   journeys["Scenario Journeys · candidate"]
-  routines["Scheduled Routines · candidate"]
+  pv["Personal Validation Gate · adopted"]
+  routines["Scheduled Routines · trial"]
+  worktree["Session per Worktree · adopted"]
+  decide --- plans
   specify --- plans
   specify --- lane
   specify --- tokens
-  specify --- flows
-  code --- flows
-  verify --- flows
+  specify --- review
+  specify --- fspec
+  code --- fcode
+  verify --- fcode
+  specify --- profile
+  code --- profile
+  verify --- profile
+  verify --- speccheck
+  thread --- speccheck
   code --- procs
   verify --- procs
+  verify --- qa
   verify --- journeys
+  verify --- pv
   upkeep --- routines
+  harness --- worktree
+  plans -->|one entry per worktree| fspec
+  plans -->|one entry per worktree| fcode
+  lane -.->|the approved change's steps| fcode
+  fspec -->|the drafted chapters| pv
+  fcode -->|the verified change| pv
   classDef candidate fill:#e6e6e6,stroke:#7a7a7a,color:#333;
   classDef trial fill:#fff1c2,stroke:#b8901a,color:#333;
   classDef adopted fill:#cfeccf,stroke:#3d8b3d,color:#333;
   classDef hold fill:#fde0c2,stroke:#b8701a,color:#333;
   classDef retired fill:#f3d1d1,stroke:#a33,color:#333;
-  class lane,flows,procs,journeys,routines candidate;
-  class plans,tokens trial;
+  class lane,speccheck,procs,qa,journeys candidate;
+  class tokens,review,fcode,profile,routines trial;
+  class plans,fspec,pv,worktree adopted;
 ```
 
-Seven usages are recorded. Five are `candidate`, and nobody works through any of them yet:
+Fourteen usages are recorded. Four are `adopted`, and each has merged pull requests behind it:
 
-- The 1.19 update on 2026-10-06 wired the delivery flows, the repository's procedures, and a
-  schedule selection.
-- The 1.25 update on 2026-10-13 created the six routines that selection names. In November 2026
-  five of them moved into two machine-level bundles, a Sunday devbook review and a Saturday code
-  health run; `merge-review` stayed a per-repository routine. Dependabot took the minor and patch
-  updates for npm and GitHub Actions beside them.
-- devbook ships the scenario journey skills and their tools, last refreshed by the 1.34 update on
-  2026-11-03.
-- The 1.28 update on 2026-10-21 set up the OpenSpec change lane.
+- Backlog plans carried four plans into `main`, one worktree per entry.
+- `flow-spec` carried every devbook change since #11.
+- The Personal Validation gate held every flow run; no draft was self-approved.
+- Every session works in its own worktree.
 
-Two are `trial`:
+Five are `trial`: the design tokens, chapter review in Backlog, `flow-code` on configuration
+changes, profile C, and the routines, whose `prose-check` job has landed two pull requests.
 
-- Since 2026-10-21 the `finance-setup` plan's entries are run here from the Backlog app.
-- One of those entries turned the Finance App Design artifact into `design/` tokens.
+Five are `candidate`, waiting on an application: the change lane, the spec check, the
+procedures, QA through Aspire, and the scenario journeys. The change lane also waits on its
+first proposal.
 
-`decide`, `integrate`, `release`, and `operate` are empty, and so are the `thread` and `harness`
-layers. That is the finding, not a gap to fill with a tool name. Scheduled Routines sit on `upkeep`
-rather than at `operate`: they keep the repository healthy and watch no running product.
+`integrate`, `release`, and `operate` are empty. Finance has no application to merge, ship, or
+watch, and that is the finding, not a gap to fill with a tool name.
 
 ## Rating ladder
 
