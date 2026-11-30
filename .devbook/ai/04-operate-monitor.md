@@ -25,14 +25,16 @@ message. Most run inside two machine-level bundles that cover every repository o
   `devbook-validate`, `tech-update`, `prose-check`, and `weekly-update`. `package-update` runs in
   `All repos · Saturday code health`, on Saturdays. `merge-review` is still a per-repository
   routine, `JSdotNet/finance · <title>`. The cron overrides in config no longer decide when a
-  bundled job fires. Beside them, Dependabot takes the minor and patch updates for npm at
-  `/.devbook/_tools/scenarios` and github-actions at `/`, weekly on Saturday at 04:00
-  Europe/Amsterdam, one grouped pull request per ecosystem. It ignores majors, which are left to
+  bundled job fires.
+
+  Beside them, Dependabot takes the minor and patch updates for npm at
+  `/.devbook/_tools/scenarios` and github-actions at `/`. It runs weekly on Saturday at 04:00
+  Europe/Amsterdam and opens one grouped pull request per ecosystem. It ignores majors, which are left to
   `package-update` in the Saturday bundle. Security updates follow the repository setting and
   sit outside the groups.
 - **Adopted by** — nobody yet. The 1.25 update on 2026-10-13 stamped the selection at 1.25.0
-  and created all six as local routines on the maintainer's machine, titled
-  `JSdotNet/finance · <title>` and working from the main checkout. In November 2026 the two
+  and created all six as local routines on the maintainer's machine. Each was titled
+  `JSdotNet/finance · <title>` and worked from the main checkout. In November 2026 the two
   bundles, machine-level routines from the `delivery-schedule` plugin of `JSdotNet/devbook`,
   replaced five of them. Each routine still needs its worktree option switched on in the host's
   own page.

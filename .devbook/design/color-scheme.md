@@ -164,7 +164,7 @@ light-surface rule has to bend for it. Its focus ring is `color-nav-active`, bec
 primary measures 2.22:1 on `color-nav-background`.
 
 **Success and primary share a surface.** `color-success` and `color-primary-subtle` are the
-same `#E3F1EC`, as on the boards. They stay apart by their foregrounds: `color-success-text`
+same `#E3F1EC`, as on the boards. They stay apart by their foregrounds. `color-success-text`
 is a yellower green than the primary, a success message carries the `check-circle` icon and a
 word, and the primary never means "succeeded".
 

@@ -29,5 +29,5 @@ These apply to Finance; a Finance record that applies one links it.
 | [0013: Agent-Ready Repository](https://github.com/JSdotNet/app-defaults/blob/main/defaults/arc42/adr/0013-agent-ready-repository.md) | None yet |
 
 The HTTP API, persistence and messaging, security, MCP, and in-application agent decisions
-(0004, 0006, 0008, 0011, 0012) do not apply: Finance hosts no API, keeps no database, has no
+(0004, 0006, 0008, 0011, 0012) do not apply. Finance hosts no API, keeps no database, has no
 users to authenticate, and runs no agent.
