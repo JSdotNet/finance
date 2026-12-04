@@ -471,7 +471,7 @@
       }
     },
     "delivery": {
-      "pluginVersion": "1.37.0"
+      "pluginVersion": "1.40.0"
     },
     "schedule": {
       "pluginVersion": "1.34.0",
