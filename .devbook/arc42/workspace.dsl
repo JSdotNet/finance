@@ -22,6 +22,7 @@ workspace "finance" {
                 ui -> storage "Saves the affected file through"
                 storage -> domain "Implements the store interface of"
                 adapter -> domain "Translates into, when built"
+                tags "Core"
             }
             data = container "Data folder" "The JSON files that hold the records, in a folder under the user's OneDrive" "JSON files"
         }

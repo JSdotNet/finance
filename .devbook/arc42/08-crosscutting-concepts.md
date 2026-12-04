@@ -182,3 +182,24 @@ workflow. These two rules are all that is fixed now; the rest waits for a concre
 adapter keeps its timeouts and retries inside itself, as the organization's
 [ADR 0015](https://github.com/JSdotNet/Project-Guidelines-MCP/blob/main/guide/adrs/0015-resilience-strategy-for-outbound-dependencies.md)
 sets out.
+
+## Published languages
+
+```meta
+related: [.devbook/arc42/05-building-block-view.md]
+```
+
+None. Finance has no other context to publish to, and nothing outside the app consumes its
+data.
+
+## Strategic rules
+
+```meta
+related: [.devbook/arc42/05-building-block-view.md]
+```
+
+- Finance stays one bounded context until a part of the domain needs its own language and
+  its own rules. Splitting it is a decision worth an `arc42/adr/` record.
+- When an external API arrives, its data enters Finance through an anti-corruption layer
+  (ACL). The ACL translates the provider's terms into Finance's own terms, so a change of
+  provider does not change the model.

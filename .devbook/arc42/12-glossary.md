@@ -1,7 +1,7 @@
 # 12. Glossary
 
 ```meta
-related: [.devbook/domain/finance/domain.md, .devbook/domain/context-map.md]
+related: [.devbook/domain/finance/domain.md, .devbook/arc42/05-building-block-view.md]
 ```
 
 The ubiquitous language of the `finance` bounded context lives in

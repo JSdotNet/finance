@@ -1,7 +1,7 @@
 # 03. Context and Scope
 
 ```meta
-related: [.devbook/domain/context-map.md]
+related: [.devbook/arc42/05-building-block-view.md]
 ```
 
 Finance's boundary is the desktop application and the data folder it owns. Everything else
