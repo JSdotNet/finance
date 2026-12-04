@@ -3,6 +3,7 @@
 ```meta
 index: root
 type: context
+c4: [finance.app]
 ```
 
 Finance keeps the record of one person's own money and lets that person work with it. The

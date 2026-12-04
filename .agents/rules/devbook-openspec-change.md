@@ -6,7 +6,7 @@ description: What an OpenSpec skill does inside openspec/changes/ when the devbo
 # OpenSpec inside the change folder
 
 A change here is a devbook change: its shape is `devbook-changes.md`, and OpenSpec's
-`/opsx:*` skills write it through the `devbook` schema in `openspec/schemas/devbook/`. This
+`openspec-*` skills write it through the `devbook` schema in `openspec/schemas/devbook/`. This
 rule is what they do differently from OpenSpec's defaults.
 
 - **Four artifacts.** `proposal`, `devbook-delta`, `solution`, `tasks`. There is no `specs`
@@ -43,3 +43,6 @@ rule is what they do differently from OpenSpec's defaults.
   delta. Run `devbook-openspec:archive`, which reads the acceptance from the host, merges every
   delta into its chapter over that fingerprint, and only then lets `openspec archive` move the
   folder. Never edit `archive/`.
+- **Evidence after the archive stays out of it.** A QA report or screenshot that arrives once a
+  change is archived goes on the ticket or the pull request, never in the change's folder. Work
+  it turns up is a pull request or a new change of its own; never reopen the archived one.

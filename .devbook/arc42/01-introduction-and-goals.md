@@ -16,7 +16,7 @@ and owns its data.
 ## Requirements Overview
 
 ```meta
-related: [.devbook/domain/context-map.md, .devbook/domain/finance/context.md]
+related: [.devbook/arc42/05-building-block-view.md, .devbook/domain/finance/context.md]
 ```
 
 Finance models one bounded context, `finance`. What that context covers, and the language
