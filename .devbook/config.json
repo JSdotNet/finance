@@ -496,8 +496,8 @@
       }
     },
     "openspec": {
-      "pluginVersion": "1.34.0",
-      "cli": ">=1.13.2 <2.0.0",
+      "pluginVersion": "1.40.0",
+      "cli": ">=1.13.2 <3.0.0",
       "tools": "claude,github-copilot",
       "materialized": {
         "openspec/schemas/devbook": {
@@ -511,8 +511,8 @@
           "managed": false
         },
         ".agents/rules/devbook-openspec-change.md": {
-          "from": "1.34.0",
-          "hash": "sha256:6dbbb31a8fd089b40de18bdd6ef38dd71090037afe4afa83f283eff550a0d807",
+          "from": "1.40.0",
+          "hash": "sha256:a51d848f2ad17eba5e2850959bd2936d33354683d531ff9f7c68d6e4a1ee23ae",
           "managed": true
         },
         ".claude/rules/devbook-openspec-change.md": {
