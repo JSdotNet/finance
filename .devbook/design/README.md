@@ -83,7 +83,7 @@ navigation variant. Its names, dates, quantities, and figures are made up at a r
 density, so its totals do not add up. It is not a chapter either; the Provenance chapter names
 it.
 
-The app icon's source files sit in [`assets/`](assets/): `app-icon-background.svg` and
+The app icon's source files sit in [`assets/`](assets/). `app-icon-background.svg` and
 `app-icon-foreground.svg` are the two layers the app builds from, and `app-icon.svg` is the
 two composed into one picture.
 
