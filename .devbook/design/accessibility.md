@@ -157,7 +157,7 @@ related: [.devbook/design/design-principles.md#one-light-theme]
 
 Windows contrast themes replace Finance's light palette with the user's system colours, and
 WebView2 reports them through `forced-colors: active`. This is the one case where Finance
-does not render its own palette, and `design-principles.md#one-light-theme` allows it: a
+does not render its own palette, and `design-principles.md#one-light-theme` allows it. A
 contrast theme is an accessibility setting, not a theme choice.
 
 | Rule | Requirement |
