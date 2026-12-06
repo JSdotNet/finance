@@ -7,7 +7,7 @@ index: root
 
 This file is the map of everything this repository builds with, and the layer files hold one
 chapter per technology. The stack is .NET 11 with Aspire 17 orchestration, per
-[the runtime record](../arc42/adr/runtime.md) and [the orchestration record](../arc42/adr/orchestration.md). Only the AI tooling is registered so
+[the runtime record](../arc42/adr/runtime.md) and [the orchestration record](../arc42/adr/orchestration.md). Only the tooling is registered so
 far. The stack's own technologies wait until the first project exists and
 `.devbook/_tools/devbook-tech/dotnet-packages.mjs` has an inventory to read.
 
@@ -32,14 +32,23 @@ graph LR
   backlog["Backlog App"]
   openspec["OpenSpec CLI"]
   pw["Playwright CLI"]
+  gha["GitHub Actions"]
+  dependabot["Dependabot"]
   sched --> cc
   devbook --> cc
   btools --> cc
   btools --> backlog
+  dependabot --> gha
 ```
 
 An arrow points from a technology to the one it sits on. OpenSpec CLI and Playwright CLI stand
 alone.
+
+## Open questions
+
+- `.mcp.json` declares three MCP servers — Microsoft Learn, the Aspire CLI, and Playwright
+  MCP — that no chapter registers. Whether each is in use, and whether Playwright MCP replaces
+  or sits beside Playwright CLI, is not yet recorded.
 
 ## Status ladder
 
