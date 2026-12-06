@@ -158,8 +158,8 @@ related: [".devbook/arc42/adr/orchestration.md"]
 date: 2026-12-01
 ```
 
-A verify phase starts the application through Aspire with `run`, watches its logs and traces
-through the Aspire CLI for the whole session, and proves each scenario in a browser with
+A verify phase starts the application through Aspire with `run` and watches its logs and
+traces through the Aspire CLI for the whole session. It proves each scenario in a browser with
 Playwright. Every pass or fail carries an evidence path.
 
 - **Used for** — nothing yet.
@@ -186,7 +186,7 @@ screenshots a reviewer opens. A journey is a `##` of `.devbook/domain/<context>/
 the context of the requirements it proves.
 
 - **Used for** — `devbook:scenario-write` writes a journey and points each requirement it proves
-  at its part with a `Proved by:` line; `devbook:scenario-derive` derives its spec;
+  at its part with a `Proved by:` line. `devbook:scenario-derive` derives its spec.
   `devbook:scenario-run` runs it and writes `run.json` and one screenshot per shot into the
   journey's run folder beside its scenarios file. The tools are vendored into
   `.devbook/_tools/scenarios/`. No phase binds the skills.
