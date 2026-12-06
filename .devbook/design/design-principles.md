@@ -27,7 +27,7 @@ related: [.devbook/design/color-scheme.md#palette, .devbook/design/color-scheme.
 | Flat cards | A card is a white surface with a `color-divider` edge and no shadow. Only a surface floating above the page carries one. See `color-scheme.md#elevation-by-color`. |
 
 Rationale: the Finance App Design is drawn light, and on 2026-10-22 the user made the design
-leading over this folder, replacing the dark theme carried over from Backlog. A single theme
+leading over this folder. That replaced the dark theme carried over from Backlog. A single theme
 still removes a whole class of theming bugs. Windows contrast themes still apply, because they
 are an accessibility setting rather than a theme choice. See
 `accessibility.md#windows-contrast-themes`.
