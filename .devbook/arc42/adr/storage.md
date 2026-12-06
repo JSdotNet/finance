@@ -42,6 +42,6 @@ sync service, and never calls a cloud API.
 ```meta
 ```
 
-| Date | Change |
-| --- | --- |
-| 2026-10-06 | Proposed: JSON files in a OneDrive folder, replicated by the OneDrive client, with no database and no sync service. |
+| Date | Change | Why |
+| --- | --- | --- |
+| 2026-10-06 | Proposed: JSON files in a OneDrive folder, replicated by the OneDrive client, with no database and no sync service. | Plain files keep the data the user's own, and OneDrive already replicates them between the user's PCs. |

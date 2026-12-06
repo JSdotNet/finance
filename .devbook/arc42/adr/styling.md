@@ -45,6 +45,6 @@ and never write a raw value. `.devbook/design/` owns the token names and values.
 ```meta
 ```
 
-| Date | Change |
-| --- | --- |
-| 2026-10-08 | Proposed: CSS custom properties declared once in `Finance.UI`, with values owned by `.devbook/design/`, adopted from the organization's [ADR 0011](https://github.com/JSdotNet/Project-Guidelines-MCP/blob/main/guide/adrs/0011-centralized-frontend-styling-variables.md). |
+| Date | Change | Why |
+| --- | --- | --- |
+| 2026-10-08 | Proposed: CSS custom properties declared once in `Finance.UI`, with values owned by `.devbook/design/`. | Adopted from the organization's [ADR 0011](https://github.com/JSdotNet/Project-Guidelines-MCP/blob/main/guide/adrs/0011-centralized-frontend-styling-variables.md). |

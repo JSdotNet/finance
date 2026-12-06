@@ -44,6 +44,6 @@ that interface, and architecture tests check the boundaries.
 ```meta
 ```
 
-| Date | Change |
-| --- | --- |
-| 2026-10-08 | Proposed: one project per responsibility around the `finance` context, with the store port in `Finance.Domain` and no `.Abstractions` project until a second context exists, adopted from the organization's [ADR 0005](https://github.com/JSdotNet/Project-Guidelines-MCP/blob/main/guide/adrs/0005-modular-monolith-structure.md) and [ADR 0014](https://github.com/JSdotNet/Project-Guidelines-MCP/blob/main/guide/adrs/0014-persistence-strategy-and-repository-boundaries.md), as Backlog applies them. |
+| Date | Change | Why |
+| --- | --- | --- |
+| 2026-10-08 | Proposed: one project per responsibility around the `finance` context, with the store port in `Finance.Domain` and no `.Abstractions` project until a second context exists. | Adopted from the organization's [ADR 0005](https://github.com/JSdotNet/Project-Guidelines-MCP/blob/main/guide/adrs/0005-modular-monolith-structure.md) and [ADR 0014](https://github.com/JSdotNet/Project-Guidelines-MCP/blob/main/guide/adrs/0014-persistence-strategy-and-repository-boundaries.md), as Backlog applies them. |

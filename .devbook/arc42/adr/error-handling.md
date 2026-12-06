@@ -43,6 +43,6 @@ for the user.
 ```meta
 ```
 
-| Date | Change |
-| --- | --- |
-| 2026-10-08 | Proposed: `Result` and `Result<T>` for expected outcomes, exceptions for technical faults, and the UI mapping a failed `Result` to a message, adopted from the organization's [ADR 0004](https://github.com/JSdotNet/Project-Guidelines-MCP/blob/main/guide/adrs/0004-standardize-result-objects-for-expected-failures.md). |
+| Date | Change | Why |
+| --- | --- | --- |
+| 2026-10-08 | Proposed: `Result` and `Result<T>` for expected outcomes, exceptions for technical faults, and the UI mapping a failed `Result` to a message. | Adopted from the organization's [ADR 0004](https://github.com/JSdotNet/Project-Guidelines-MCP/blob/main/guide/adrs/0004-standardize-result-objects-for-expected-failures.md). |

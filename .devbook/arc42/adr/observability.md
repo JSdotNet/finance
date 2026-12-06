@@ -45,6 +45,6 @@ which only the AppHost does, so the installed application sends nothing off the 
 ```meta
 ```
 
-| Date | Change |
-| --- | --- |
-| 2026-10-08 | Proposed: OpenTelemetry through `Finance.ServiceDefaults`, exported over OTLP only under the AppHost, with no financial values in telemetry, adopted from the organization's [ADR 0010](https://github.com/JSdotNet/Project-Guidelines-MCP/blob/main/guide/adrs/0010-adopt-opentelemetry-for-observability.md), as Backlog applies it. |
+| Date | Change | Why |
+| --- | --- | --- |
+| 2026-10-08 | Proposed: OpenTelemetry through `Finance.ServiceDefaults`, exported over OTLP only under the AppHost, with no financial values in telemetry. | Adopted from the organization's [ADR 0010](https://github.com/JSdotNet/Project-Guidelines-MCP/blob/main/guide/adrs/0010-adopt-opentelemetry-for-observability.md), as Backlog applies it. |
