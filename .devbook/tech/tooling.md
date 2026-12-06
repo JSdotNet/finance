@@ -4,8 +4,9 @@
 rating: trial
 ```
 
-The development tools this repository is built with. Only the AI tooling is registered so far.
-How each one is used is recorded in `.devbook/ai/`.
+The development tools this repository is built with: the AI tooling and the GitHub automation
+that checks and merges its pull requests.
+How each AI tool is used is recorded in `.devbook/ai/`.
 
 ## Claude Code
 
@@ -43,7 +44,7 @@ machine.
 ```meta
 rating: adopted
 type: plugin
-version: "1.37.0"
+version: "1.40.0"
 depends-on: [".devbook/tech/tooling.md#claude-code"]
 ```
 
@@ -85,7 +86,7 @@ threads, and the runs a flow reports to.
 ```meta
 rating: trial
 type: tool
-version: ">=1.13.2 <2.0.0"
+version: ">=1.13.2 <3.0.0"
 ```
 
 The command line that scaffolds, checks, and archives an OpenSpec change under
@@ -106,3 +107,30 @@ The browser driver a verify phase uses to prove a feature and capture screenshot
 trace evidence.
 
 - **Used for** — nothing yet: there is no application to drive.
+
+## GitHub Actions
+
+```meta
+rating: trial
+type: platform
+```
+
+The CI host that runs the repository's two workflows.
+
+- **Used for** — the devbook check on a change to the devbook folders, in
+  `.github/workflows/devbook-meta.yml`, and merging a pull request marked ready once its
+  other checks finish green, in `.github/workflows/auto-merge.yml`.
+
+## Dependabot
+
+```meta
+rating: trial
+type: service
+depends-on: [".devbook/tech/tooling.md#github-actions"]
+```
+
+GitHub's dependency updater, configured in `.github/dependabot.yml`.
+
+- **Used for** — one grouped minor-and-patch pull request a week per ecosystem: the
+  workflows' actions and the npm manifest under `.devbook/_tools/scenarios/`. Majors stay
+  with the package-update schedule.
