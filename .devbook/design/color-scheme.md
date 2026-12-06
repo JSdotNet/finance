@@ -281,10 +281,10 @@ Rules:
   series colour, not the warning foreground: a month over budget is still marked in
   `color-warning-text` with a sign or a word.
 - **A line chart may carry several series** when each has a legend label and its own hue or
-  dash: a reference line is dashed `chart-ink`, a schedule or "paid in" line dashed
+  dash. A reference line is dashed `chart-ink`, a schedule or "paid in" line dashed
   `chart-neutral`.
-- **A neutral column** — a year that is not the subject, a "not updated" bar — takes
-  `chart-neutral`; the one column the chart is about takes a hue.
+- **A neutral column**, such as a year that is not the subject or a "not updated" bar, takes
+  `chart-neutral`. The one column the chart is about takes a hue.
 - **Light steps are legend-backed.** Ramp steps 1 to 5 and `chart-forecast` sit below the 3:1
   a mark owes its surface. A chart using them MUST print every part's value beside its
   swatch, so the figure never depends on telling the steps apart.
