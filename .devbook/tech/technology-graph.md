@@ -7,7 +7,7 @@ index: root
 
 This file is the map of everything this repository builds with, and the layer files hold one
 chapter per technology. The stack is .NET 11 with Aspire 17 orchestration, per
-[the runtime record](../arc42/adr/runtime.md) and [the orchestration record](../arc42/adr/orchestration.md). Only the tooling is registered so
+[the runtime record](../arc42/adr/0008-runtime.md) and [the orchestration record](../arc42/adr/0006-orchestration.md). Only the tooling is registered so
 far. The stack's own technologies wait until the first project exists and
 `.devbook/_tools/devbook-tech/dotnet-packages.mjs` has an inventory to read.
 

@@ -6,7 +6,7 @@
 ## Risks
 
 ```meta
-related: [.devbook/arc42/adr/storage.md, .devbook/arc42/06-runtime-view.md#continue-on-another-pc]
+related: [.devbook/arc42/adr/0002-storage.md, .devbook/arc42/06-runtime-view.md#continue-on-another-pc]
 ```
 
 | # | Risk | Mitigation direction |
@@ -15,7 +15,7 @@ related: [.devbook/arc42/adr/storage.md, .devbook/arc42/06-runtime-view.md#conti
 | R2 | OneDrive's Files On-Demand leaves a file as an online-only placeholder, and opening it offline fails. | Ask the user to keep the folder available offline. Report a clear error for an unreadable file. |
 | R3 | The records grow beyond what loading everything at start handles comfortably. | Measure against Q6 in [10](10-quality-requirements.md#quality-scenarios). The file split in [08](08-crosscutting-concepts.md#persistence) allows lazy loading later. |
 | R4 | Financial data sits unencrypted in OneDrive. Anyone with access to either account can read it. | Accepted for now. Revisit if the data or the threat changes. |
-| R5 | MAUI Blazor Hybrid adds tooling weight, and Playwright's CDP attach to WebView2 may prove brittle. | `Finance.Web` gives a fallback test path. [The desktop stack record](adr/desktop-stack.md) weighs fallback stacks. |
+| R5 | MAUI Blazor Hybrid adds tooling weight, and Playwright's CDP attach to WebView2 may prove brittle. | `Finance.Web` gives a fallback test path. [The desktop stack record](adr/0001-desktop-stack.md) weighs fallback stacks. |
 
 - **R1 consequence:** OneDrive keeps both versions as a conflict copy, or Finance loads stale data.
 - **R1 further measures:** Consider a marker file that says which PC has Finance open, and detecting conflict copies on load.

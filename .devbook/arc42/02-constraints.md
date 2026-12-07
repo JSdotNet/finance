@@ -9,16 +9,16 @@ No feature reopens the boundaries below.
 ## Technical Constraints
 
 ```meta
-related: [.devbook/arc42/adr/desktop-stack.md, .devbook/arc42/adr/storage.md, .devbook/arc42/adr/runtime.md, .devbook/arc42/adr/orchestration.md]
+related: [.devbook/arc42/adr/0001-desktop-stack.md, .devbook/arc42/adr/0002-storage.md, .devbook/arc42/adr/0008-runtime.md, .devbook/arc42/adr/0006-orchestration.md]
 ```
 
 | Constraint | Implication |
 | --- | --- |
 | Windows only | The application targets Windows desktops. No macOS, Linux, mobile, or browser release is planned. |
-| .NET stack | The application, its libraries, and its tests are .NET. See [desktop stack](adr/desktop-stack.md) and [runtime](adr/runtime.md). |
-| Aspire starts the repository | In development an AppHost starts the application and ServiceDefaults wires its telemetry. See [orchestration](adr/orchestration.md). |
+| .NET stack | The application, its libraries, and its tests are .NET. See [desktop stack](adr/0001-desktop-stack.md) and [runtime](adr/0008-runtime.md). |
+| Aspire starts the repository | In development an AppHost starts the application and ServiceDefaults wires its telemetry. See [orchestration](adr/0006-orchestration.md). |
 | No server side | Finance hosts nothing. There is no web API, no database server, and no sync service. |
-| Files are the store | The records are JSON files in a folder under the user's OneDrive, as [the storage record](adr/storage.md) sets out. |
+| Files are the store | The records are JSON files in a folder under the user's OneDrive, as [the storage record](adr/0002-storage.md) sets out. |
 | OneDrive does replication | Copying files between devices is the OneDrive client's job. Finance never talks to OneDrive's API. |
 
 ## Organizational Constraints
