@@ -2,7 +2,7 @@
 
 ```meta
 date: 2026-10-08
-related: [.devbook/arc42/05-building-block-view.md#level-1, .devbook/arc42/08-crosscutting-concepts.md#persistence, .devbook/arc42/adr/storage.md, .devbook/domain/finance/context.md]
+related: [.devbook/arc42/05-building-block-view.md#level-1, .devbook/arc42/08-crosscutting-concepts.md#persistence, .devbook/arc42/adr/0002-storage.md, .devbook/domain/finance/context.md]
 ```
 
 Finance has one project per responsibility around the single `finance` bounded context.

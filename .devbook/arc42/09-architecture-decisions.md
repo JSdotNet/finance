@@ -10,7 +10,7 @@ concern with its standing choice; this chapter does not restate them.
 ## Organization Decisions
 
 ```meta
-related: [.devbook/arc42/adr/runtime.md, .devbook/arc42/adr/orchestration.md]
+related: [.devbook/arc42/adr/0008-runtime.md, .devbook/arc42/adr/0006-orchestration.md]
 ```
 
 The organization's consolidated decisions live in
@@ -19,13 +19,13 @@ These apply to Finance; a Finance record that applies one links it.
 
 | Organization decision | Finance record |
 | --- | --- |
-| [0001: Platform and Build](https://github.com/JSdotNet/app-defaults/blob/main/defaults/arc42/adr/0001-platform-and-build.md) | [Runtime](adr/runtime.md), [Package management](adr/package-management.md), [Scripting](adr/scripting.md) |
-| [0002: Aspire, Configuration and Infrastructure](https://github.com/JSdotNet/app-defaults/blob/main/defaults/arc42/adr/0002-aspire-configuration-and-infrastructure.md) | [Orchestration](adr/orchestration.md) |
-| [0003: Solution Structure](https://github.com/JSdotNet/app-defaults/blob/main/defaults/arc42/adr/0003-solution-structure.md) | [Modularity](adr/modularity.md) |
-| [0005: Application Layer](https://github.com/JSdotNet/app-defaults/blob/main/defaults/arc42/adr/0005-application-layer.md) | [Error handling](adr/error-handling.md) |
-| [0007: Observability and Resilience](https://github.com/JSdotNet/app-defaults/blob/main/defaults/arc42/adr/0007-observability-and-resilience.md) | [Observability](adr/observability.md) |
-| [0009: Frontend](https://github.com/JSdotNet/app-defaults/blob/main/defaults/arc42/adr/0009-frontend.md) | [Desktop stack](adr/desktop-stack.md), [Styling](adr/styling.md) |
-| [0010: Testing](https://github.com/JSdotNet/app-defaults/blob/main/defaults/arc42/adr/0010-testing.md) | [Test stack](adr/test-stack.md) |
+| [0001: Platform and Build](https://github.com/JSdotNet/app-defaults/blob/main/defaults/arc42/adr/0001-platform-and-build.md) | [Runtime](adr/0008-runtime.md), [Package management](adr/0007-package-management.md), [Scripting](adr/0009-scripting.md) |
+| [0002: Aspire, Configuration and Infrastructure](https://github.com/JSdotNet/app-defaults/blob/main/defaults/arc42/adr/0002-aspire-configuration-and-infrastructure.md) | [Orchestration](adr/0006-orchestration.md) |
+| [0003: Solution Structure](https://github.com/JSdotNet/app-defaults/blob/main/defaults/arc42/adr/0003-solution-structure.md) | [Modularity](adr/0004-modularity.md) |
+| [0005: Application Layer](https://github.com/JSdotNet/app-defaults/blob/main/defaults/arc42/adr/0005-application-layer.md) | [Error handling](adr/0003-error-handling.md) |
+| [0007: Observability and Resilience](https://github.com/JSdotNet/app-defaults/blob/main/defaults/arc42/adr/0007-observability-and-resilience.md) | [Observability](adr/0005-observability.md) |
+| [0009: Frontend](https://github.com/JSdotNet/app-defaults/blob/main/defaults/arc42/adr/0009-frontend.md) | [Desktop stack](adr/0001-desktop-stack.md), [Styling](adr/0010-styling.md) |
+| [0010: Testing](https://github.com/JSdotNet/app-defaults/blob/main/defaults/arc42/adr/0010-testing.md) | [Test stack](adr/0011-test-stack.md) |
 | [0013: Agent-Ready Repository](https://github.com/JSdotNet/app-defaults/blob/main/defaults/arc42/adr/0013-agent-ready-repository.md) | None yet |
 
 The HTTP API, persistence and messaging, security, MCP, and in-application agent decisions

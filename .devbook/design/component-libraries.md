@@ -6,7 +6,7 @@ related: [.devbook/arc42/04-solution-strategy.md#local-first-desktop-application
 
 > The component-library recommendation for Finance's one channel: a .NET MAUI Blazor Hybrid
 > desktop app that renders Razor components in WebView2. The stack is fixed by
-> [the desktop stack record](../arc42/adr/desktop-stack.md). This file recommends the
+> [the desktop stack record](../arc42/adr/0001-desktop-stack.md). This file recommends the
 > component layer on top of it. It adds no dependency: a package is adopted through the
 > package-update workflow and then recorded in `.devbook/tech/`. No packages were installed.
 > Where a claim is a judgement rather than a fact, the text says so.

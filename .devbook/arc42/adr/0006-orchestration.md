@@ -2,7 +2,7 @@
 
 ```meta
 date: 2026-11-24
-related: [.devbook/arc42/05-building-block-view.md#development-harness, .devbook/arc42/07-deployment-view.md#development, .devbook/arc42/adr/desktop-stack.md, .devbook/arc42/adr/observability.md]
+related: [.devbook/arc42/05-building-block-view.md#development-harness, .devbook/arc42/07-deployment-view.md#development, .devbook/arc42/adr/0001-desktop-stack.md, .devbook/arc42/adr/0005-observability.md]
 ```
 
 Finance uses Aspire 17 in development only. `Finance.AppHost` starts the application and the

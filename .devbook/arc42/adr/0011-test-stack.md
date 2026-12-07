@@ -2,7 +2,7 @@
 
 ```meta
 date: 2026-11-25
-related: [.devbook/arc42/08-crosscutting-concepts.md#testability, .devbook/arc42/adr/modularity.md, .devbook/arc42/adr/desktop-stack.md, .devbook/arc42/adr/orchestration.md]
+related: [.devbook/arc42/08-crosscutting-concepts.md#testability, .devbook/arc42/adr/0004-modularity.md, .devbook/arc42/adr/0001-desktop-stack.md, .devbook/arc42/adr/0006-orchestration.md]
 ```
 
 Finance tests follow the organization's
@@ -36,10 +36,10 @@ The end-to-end suite is a Playwright Test (`@playwright/test`) suite run through
   a generated value repeatable.
 - AwesomeAssertions reads as a sentence and gives clear failure messages. It is the
   Apache-licensed continuation of FluentAssertions 7. ADR 0010 names no assertion library.
-- NetArchTest states the rules of [the modularity record](modularity.md) as tests. A wrong
+- NetArchTest states the rules of [the modularity record](0004-modularity.md) as tests. A wrong
   project reference then fails the build instead of waiting for review.
 - `@playwright/test` connects to WebView2 over CDP, the Chrome DevTools Protocol, as
-  [the desktop stack record](desktop-stack.md) relies on. Its global setup runs
+  [the desktop stack record](0001-desktop-stack.md) relies on. Its global setup runs
   `aspire start` detached, so two worktrees never share a port.
 - Whether `Finance.Web` is built stays open in
   [11. Risks and Technical Debt](../11-risks-and-technical-debt.md#open-questions). If it is,

@@ -9,15 +9,15 @@ goal it serves and links the record that carries its reasons.
 
 | Move | Serves | Record or chapter |
 | --- | --- | --- |
-| One local-first desktop application | Availability, privacy, low cost | [Desktop stack](adr/desktop-stack.md) |
-| JSON files in a OneDrive folder, replicated by OneDrive | Ownership, durability, low cost | [Storage](adr/storage.md) |
+| One local-first desktop application | Availability, privacy, low cost | [Desktop stack](adr/0001-desktop-stack.md) |
+| JSON files in a OneDrive folder, replicated by OneDrive | Ownership, durability, low cost | [Storage](adr/0002-storage.md) |
 | A UI-free model and store behind the desktop shell | Testability, durability | [05. Building Block View](05-building-block-view.md) |
 | Aspire and Playwright for development | Testability | [07. Deployment View](07-deployment-view.md#development) |
 
 ## Local-first Desktop Application
 
 ```meta
-related: [.devbook/arc42/adr/desktop-stack.md]
+related: [.devbook/arc42/adr/0001-desktop-stack.md]
 ```
 
 Finance is one .NET MAUI Blazor Hybrid application on Windows. MAUI supplies the native
@@ -28,7 +28,7 @@ for any workflow.
 ## Files as the Store
 
 ```meta
-related: [.devbook/arc42/adr/storage.md, .devbook/arc42/08-crosscutting-concepts.md#persistence]
+related: [.devbook/arc42/adr/0002-storage.md, .devbook/arc42/08-crosscutting-concepts.md#persistence]
 ```
 
 The records live as JSON files in the data folder, under the user's OneDrive. Finance writes

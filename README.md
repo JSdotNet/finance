@@ -13,8 +13,8 @@ drafted in [`.devbook/`](.devbook/); the first feature slices come next.
 
 | Decision | Why | Record |
 | --- | --- | --- |
-| One .NET MAUI Blazor Hybrid desktop app | Works fully offline; nothing to host | [Desktop stack](.devbook/arc42/adr/desktop-stack.md) |
-| JSON files in a OneDrive folder, written whole and atomically | The user owns and can read their data | [Storage](.devbook/arc42/adr/storage.md) |
+| One .NET MAUI Blazor Hybrid desktop app | Works fully offline; nothing to host | [Desktop stack](.devbook/arc42/adr/0001-desktop-stack.md) |
+| JSON files in a OneDrive folder, written whole and atomically | The user owns and can read their data | [Storage](.devbook/arc42/adr/0002-storage.md) |
 | A UI-free model and store behind the desktop shell | Testable in memory and end to end | [Building block view](.devbook/arc42/05-building-block-view.md) |
 | Aspire and Playwright for development | One command to start, one path to test | [Deployment view](.devbook/arc42/07-deployment-view.md#development) |
 

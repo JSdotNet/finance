@@ -24,7 +24,7 @@ therefore never overwrites data written by a newer one.
 ## Save a Change
 
 ```meta
-related: [.devbook/arc42/adr/storage.md, .devbook/arc42/08-crosscutting-concepts.md#persistence]
+related: [.devbook/arc42/adr/0002-storage.md, .devbook/arc42/08-crosscutting-concepts.md#persistence]
 ```
 
 ![Save a Change](c4:save-a-change)
@@ -49,7 +49,7 @@ tracks that.
 ## Development Run with Playwright
 
 ```meta
-related: [.devbook/arc42/07-deployment-view.md#development, .devbook/arc42/adr/desktop-stack.md]
+related: [.devbook/arc42/07-deployment-view.md#development, .devbook/arc42/adr/0001-desktop-stack.md]
 ```
 
 ![Development Run with Playwright](c4:development-run)

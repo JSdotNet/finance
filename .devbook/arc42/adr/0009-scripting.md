@@ -2,7 +2,7 @@
 
 ```meta
 date: 2026-11-24
-related: [.devbook/arc42/adr/runtime.md, .devbook/arc42/adr/package-management.md]
+related: [.devbook/arc42/adr/0008-runtime.md, .devbook/arc42/adr/0007-package-management.md]
 ```
 
 Finance writes its repository automation as .NET 11 file-based apps. Each script is one `.cs`
@@ -17,12 +17,12 @@ prescribes.
 ```
 
 - A developer needs only the .NET 11 SDK the application already requires, as
-  [the runtime record](runtime.md) sets out. No Python, Bash, or Node.js runtime has to be
+  [the runtime record](0008-runtime.md) sets out. No Python, Bash, or Node.js runtime has to be
   installed.
 - A script is written in the same C# as the application, with typing, NuGet packages, and the
   same editor support.
 - A `#:package` directive without a version takes the version from `Directory.Packages.props`,
-  so scripts stay in step with [the package catalog](package-management.md).
+  so scripts stay in step with [the package catalog](0007-package-management.md).
 - A single file needs no project, no solution entry, and no restore lock file, so a short
   script costs no more than the code in it.
 - Scripts are tooling only. They never reference `Finance.Domain`, `Finance.Storage`, or any

@@ -8,7 +8,7 @@ related: [.devbook/arc42/04-solution-strategy.md#local-first-desktop-application
 Finance is one .NET MAUI Blazor Hybrid application that targets Windows only. MAUI's WinUI 3
 head provides the native window and file access, and the UI is Razor components rendered in
 WebView2. In development an Aspire AppHost launches it. It builds on .NET 11, as
-[the runtime record](runtime.md) sets out.
+[the runtime record](0008-runtime.md) sets out.
 
 ## Why
 

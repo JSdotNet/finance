@@ -2,7 +2,7 @@
 
 ```meta
 date: 2026-10-08
-related: [.devbook/design/README.md, .devbook/design/color-scheme.md#per-stack-token-mapping, .devbook/design/typography-and-layout.md, .devbook/arc42/adr/desktop-stack.md, .devbook/arc42/08-crosscutting-concepts.md#user-interface]
+related: [.devbook/design/README.md, .devbook/design/color-scheme.md#per-stack-token-mapping, .devbook/design/typography-and-layout.md, .devbook/arc42/adr/0001-desktop-stack.md, .devbook/arc42/08-crosscutting-concepts.md#user-interface]
 ```
 
 Every colour, font, size, and spacing value in Finance's UI is a CSS custom property, declared

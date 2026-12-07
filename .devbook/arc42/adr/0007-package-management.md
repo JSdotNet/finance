@@ -2,7 +2,7 @@
 
 ```meta
 date: 2026-11-25
-related: [.devbook/arc42/adr/runtime.md, .devbook/arc42/02-constraints.md#technical-constraints]
+related: [.devbook/arc42/adr/0008-runtime.md, .devbook/arc42/02-constraints.md#technical-constraints]
 ```
 
 Finance uses NuGet Central Package Management with transitive pinning on and a committed
@@ -30,7 +30,7 @@ file references a package by name only.
 - A project-local version override is a rare exception. It carries a comment in the project
   file that says why.
 - Shared build defaults such as the target framework live in `Directory.Build.props`, beside
-  the package catalog, as [the runtime record](runtime.md) sets out.
+  the package catalog, as [the runtime record](0008-runtime.md) sets out.
 
 ## Rejected
 

@@ -2,7 +2,7 @@
 
 ```meta
 date: 2026-11-24
-related: [.devbook/arc42/02-constraints.md#technical-constraints, .devbook/arc42/adr/desktop-stack.md, .devbook/arc42/adr/package-management.md]
+related: [.devbook/arc42/02-constraints.md#technical-constraints, .devbook/arc42/adr/0001-desktop-stack.md, .devbook/arc42/adr/0007-package-management.md]
 ```
 
 Every Finance project targets .NET 11 and is written in C# 15, the SDK's default language

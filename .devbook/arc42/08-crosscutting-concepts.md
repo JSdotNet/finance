@@ -8,10 +8,10 @@ Every building block handles these concepts the same way.
 ## Persistence
 
 ```meta
-related: [.devbook/arc42/adr/storage.md, .devbook/arc42/06-runtime-view.md#save-a-change]
+related: [.devbook/arc42/adr/0002-storage.md, .devbook/arc42/06-runtime-view.md#save-a-change]
 ```
 
-[The storage record](adr/storage.md) holds the choice and its reasons. This section holds
+[The storage record](adr/0002-storage.md) holds the choice and its reasons. This section holds
 the conventions every file in the data folder follows.
 
 - Every file is UTF-8 JSON, indented so a person can read and diff it.
@@ -54,11 +54,11 @@ chapters use that language and do not define terms of their own.
 ## User Interface
 
 ```meta
-related: [.devbook/arc42/adr/desktop-stack.md, .devbook/arc42/adr/styling.md, .devbook/arc42/05-building-block-view.md#level-1, .devbook/design/README.md]
+related: [.devbook/arc42/adr/0001-desktop-stack.md, .devbook/arc42/adr/0010-styling.md, .devbook/arc42/05-building-block-view.md#level-1, .devbook/design/README.md]
 ```
 
 Finance's UI is Razor components in `Finance.UI`, rendered by Blazor Hybrid inside WebView2, as
-[the desktop stack record](adr/desktop-stack.md) sets out. These conventions follow the
+[the desktop stack record](adr/0001-desktop-stack.md) sets out. These conventions follow the
 organization's
 [Blazor guidance](https://github.com/JSdotNet/Project-Guidelines-MCP/blob/main/guide/recommendations/blazor-frontend-framework-guidance.md).
 Finance leaves out that guidance's parts on these topics:
@@ -87,13 +87,13 @@ The conventions are:
   Blazor's validation components. An edit saves itself, per
   [auto-save](../design/interaction-guidelines.md#auto-save), so no form has a submit button.
   Handlers that touch files are async, guard against a second trigger while they run, and show
-  a failure as [the error handling record](adr/error-handling.md) describes.
-- **Styling.** Components use the design tokens only, as [the styling record](adr/styling.md)
+  a failure as [the error handling record](adr/0003-error-handling.md) describes.
+- **Styling.** Components use the design tokens only, as [the styling record](adr/0010-styling.md)
   sets out.
 - **What still applies from web security.** Finance never renders untrusted HTML without
   sanitizing it first, such as text that a future import brings in. No secret goes into
   `Finance.UI` or its static assets. The UI logs no amount or other personal financial data,
-  per [the observability record](adr/observability.md).
+  per [the observability record](adr/0005-observability.md).
 
 End-to-end tests cover only the journeys that matter most, through `data-testid` selectors and
 never through styling. [Testability](#testability) sets out the levels.
@@ -101,18 +101,18 @@ never through styling. [Testability](#testability) sets out the levels.
 ## Testability
 
 ```meta
-related: [.devbook/arc42/adr/test-stack.md, .devbook/arc42/adr/modularity.md, .devbook/arc42/adr/desktop-stack.md, .devbook/arc42/06-runtime-view.md#development-run-with-playwright]
+related: [.devbook/arc42/adr/0011-test-stack.md, .devbook/arc42/adr/0004-modularity.md, .devbook/arc42/adr/0001-desktop-stack.md, .devbook/arc42/06-runtime-view.md#development-run-with-playwright]
 ```
 
 Tests run at four levels, each with its own project under `tests/`. The tools are set in
-[the test stack record](adr/test-stack.md).
+[the test stack record](adr/0011-test-stack.md).
 
 | Level | What it covers | How |
 | --- | --- | --- |
 | Unit | The rules in `Finance.Domain` | In memory, with no files or UI. |
 | Integration | `Finance.Storage` against real files | A temporary folder per test. |
 | End to end | The application as the user drives it | Playwright over CDP into WebView2, or against `Finance.Web` if it is built. |
-| Architecture | The project boundaries of [the modularity record](adr/modularity.md) | NetArchTest over the compiled assemblies. |
+| Architecture | The project boundaries of [the modularity record](adr/0004-modularity.md) | NetArchTest over the compiled assemblies. |
 
 Every interactive element in `Finance.UI` carries a stable `data-testid` attribute, so a test
 never depends on layout or wording.
@@ -152,10 +152,10 @@ Each level has its own conventions:
 ## Observability
 
 ```meta
-related: [.devbook/arc42/07-deployment-view.md, .devbook/arc42/adr/observability.md]
+related: [.devbook/arc42/07-deployment-view.md, .devbook/arc42/adr/0005-observability.md]
 ```
 
-[The observability record](adr/observability.md) holds the choice and its reasons: how
+[The observability record](adr/0005-observability.md) holds the choice and its reasons: how
 `Finance.ServiceDefaults` wires the signals, when they are exported, and what they must never
 carry. Whether production errors go to a local log file is still open.
 

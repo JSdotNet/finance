@@ -19,7 +19,7 @@ related: [.devbook/arc42/02-constraints.md#technical-constraints, .devbook/arc42
 Finance is one Windows desktop application. It is .NET MAUI Blazor Hybrid: a native MAUI
 window that renders its whole UI as Razor components inside WebView2, Microsoft's embedded
 Chromium browser control. The stack itself is recorded in
-[the desktop stack record](../arc42/adr/desktop-stack.md). These files set the binding,
+[the desktop stack record](../arc42/adr/0001-desktop-stack.md). These files set the binding,
 testable rules that keep every screen of it consistent:
 
 - one set of **design tokens**, declared in `color-scheme.md` and `typography-and-layout.md`,

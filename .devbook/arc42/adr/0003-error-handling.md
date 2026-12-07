@@ -2,7 +2,7 @@
 
 ```meta
 date: 2026-10-08
-related: [.devbook/arc42/05-building-block-view.md#level-1, .devbook/arc42/adr/modularity.md, .devbook/arc42/08-crosscutting-concepts.md#persistence]
+related: [.devbook/arc42/05-building-block-view.md#level-1, .devbook/arc42/adr/0004-modularity.md, .devbook/arc42/08-crosscutting-concepts.md#persistence]
 ```
 
 An expected outcome crosses the application boundary as a `Result` or `Result<T>`, carrying a

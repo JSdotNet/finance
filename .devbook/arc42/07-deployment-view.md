@@ -10,7 +10,7 @@ part of Finance is deployed to a server or a cloud subscription.
 ## Production
 
 ```meta
-related: [.devbook/arc42/adr/storage.md, .devbook/arc42/06-runtime-view.md#continue-on-another-pc]
+related: [.devbook/arc42/adr/0002-storage.md, .devbook/arc42/06-runtime-view.md#continue-on-another-pc]
 ```
 
 ![Production](c4:production)

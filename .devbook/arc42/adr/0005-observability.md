@@ -2,7 +2,7 @@
 
 ```meta
 date: 2026-10-08
-related: [.devbook/arc42/08-crosscutting-concepts.md#observability, .devbook/arc42/adr/orchestration.md, .devbook/arc42/07-deployment-view.md#development]
+related: [.devbook/arc42/08-crosscutting-concepts.md#observability, .devbook/arc42/adr/0006-orchestration.md, .devbook/arc42/07-deployment-view.md#development]
 ```
 
 Finance uses OpenTelemetry for logs, traces, and metrics, wired once in
