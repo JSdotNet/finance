@@ -1,9 +1,6 @@
 {
   "id": "finance",
   "bindings": {
-    "delivery.tracker": {
-      "provider": "devbook-openspec:tracker"
-    },
     "openspec.grill": null
   },
   "phases": {
@@ -13,15 +10,7 @@
           "devbook:validate"
         ]
       },
-      "phase-scope": {
-        "skill": "devbook-openspec:spec",
-        "after": [
-          {
-            "run": "devbook-openspec:status --replan",
-            "on-failure": "required"
-          }
-        ]
-      },
+      "phase-scope": {},
       "phase-plan": {
         "model": "fable",
         "effort": "high"
@@ -590,34 +579,27 @@
       ],
       "overrides": {}
     },
-    "openspec": {
-      "pluginVersion": "1.40.0",
-      "cli": ">=1.13.2 <3.0.0",
-      "tools": "claude,github-copilot",
+    "changes": {
+      "pluginVersion": "1.41.0",
       "materialized": {
-        "openspec/schemas/devbook": {
-          "from": "1.34.0",
-          "hash": "sha256:4f0e15b6cd88d8d38483fa9acb1837291fcd2394cbe84e53bdd0e614a660dc35",
+        ".devbook/_tools/devbook-changes/change.mjs": {
+          "from": "1.41.0",
+          "hash": "sha256:904880eee689624cead7196c37b1bd6ebfbf5fcfc3c040f8716499cae7b1f647",
           "managed": true
         },
-        "openspec/config.yaml": {
-          "from": "1.28.0",
-          "hash": "sha256:d185d1d1065545b83dee1fd97143bcb542208920bc73f2169259ae28587d54f1",
-          "managed": false
-        },
-        ".agents/rules/devbook-openspec-change.md": {
-          "from": "1.40.0",
-          "hash": "sha256:a51d848f2ad17eba5e2850959bd2936d33354683d531ff9f7c68d6e4a1ee23ae",
+        ".agents/rules/devbook-change-lane.md": {
+          "from": "1.41.0",
+          "hash": "sha256:20dc2afc5f40d4ad120aced975821bc6ae650ba898e75ec3211236dbf89c8edd",
           "managed": true
         },
-        ".claude/rules/devbook-openspec-change.md": {
-          "from": "1.28.0",
-          "hash": "sha256:02db8525cede49c5d98177b6b5848dbf62cf95a82861b2e26dde3a076a21a8ce",
+        ".claude/rules/devbook-change-lane.md": {
+          "from": "1.41.0",
+          "hash": "sha256:9b939bff98d967c0cb0416181779025abb6c9edabf4d404cfffddab4a0b27d74",
           "managed": true
         },
-        ".github/instructions/devbook-openspec-change.instructions.md": {
-          "from": "1.28.0",
-          "hash": "sha256:e9544b4dc65a81d672450cdaf6c65037962356f5c28f4556b423ed6ed19959a3",
+        ".github/instructions/devbook-change-lane.instructions.md": {
+          "from": "1.41.0",
+          "hash": "sha256:b6d7563715bbe9f45b2965edb5353c0f0930630de2bf408d1fd0d5e774160b26",
           "managed": true
         }
       }
