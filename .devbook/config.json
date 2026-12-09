@@ -584,7 +584,7 @@
       "overrides": {}
     },
     "changes": {
-      "pluginVersion": "1.41.0",
+      "pluginVersion": "1.43.0",
       "materialized": {
         ".devbook/_tools/devbook-changes/change.mjs": {
           "from": "1.41.0",
