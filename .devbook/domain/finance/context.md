@@ -4,6 +4,7 @@
 index: root
 type: context
 c4: [finance.app]
+related: [.devbook/domain/finance/domain.md, .devbook/arc42/05-building-block-view.md]
 ```
 
 Finance keeps the record of one person's own money and lets that person work with it. The
@@ -22,6 +23,26 @@ Outside it: several things are deliberately left out, and no other context answe
   no tax or statutory reports.
 - Finance does not move money. It records what happened and never pays, transfers, or
   trades on the person's behalf.
+
+**Domain Model**
+
+`Finance.Domain` implements the one bounded context, `finance`. Its aggregates, rules, and
+ubiquitous language are the authority of
+[`.devbook/domain/finance/domain.md`](domain.md). Code, UI text, and these
+chapters use that language and do not define terms of their own.
+
+**Published languages**
+
+None. Finance has no other context to publish to, and nothing outside the app consumes its
+data.
+
+**Strategic rules**
+
+- Finance stays one bounded context until a part of the domain needs its own language and
+  its own rules. Splitting it is a decision worth an `arc42/adr/` record.
+- When an external API arrives, its data enters Finance through an anti-corruption layer
+  (ACL). The ACL translates the provider's terms into Finance's own terms, so a change of
+  provider does not change the model.
 
 ## User
 
