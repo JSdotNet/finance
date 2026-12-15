@@ -5,6 +5,7 @@ index: root
 type: context
 c4: [finance.app]
 related: [.devbook/domain/finance/domain.md, .devbook/arc42/05-building-block-view.md]
+demo: [.devbook/design/finance-app.demo.html]
 ```
 
 Finance keeps the record of one person's own money and lets that person work with it. The
