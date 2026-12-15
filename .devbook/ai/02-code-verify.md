@@ -53,7 +53,6 @@ and test, verify, and the spec check, to a pull request behind Personal Validati
 - **Evidence** — partial: the three pull requests above. Verify was skipped or static only,
   because nothing runs.
 - **Moves up when** — `flow-code` has carried the walking skeleton, the trial plan's sixth phase.
-- **Limits** — none of these changes went through the OpenSpec change lane.
 
 ## Delivery Profile C
 
@@ -73,7 +72,7 @@ default. The values are the committed ones in `.devbook/config.json`:
 
 | Phase | `flow-code` | `flow-spec` |
 | --- | --- | --- |
-| Scope | `devbook-openspec:spec` | |
+| Scope | built-in | built-in |
 | Plan | fable, high | — |
 | Drafting | — | sonnet, medium; `arc42/` and `domain/` on opus, high |
 | Implement | sonnet, high | — |

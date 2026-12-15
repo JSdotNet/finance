@@ -162,8 +162,8 @@ rule here disagree, the rule changes. Where the artifact misses an accessibility
 
 Metadata follows `.agents/rules/devbook-chapter-metadata.md` and
 `.agents/rules/devbook-design.md`. A merged chapter is in force and carries no `status`. A
-guideline still being written is an open change under `openspec/changes/`, not a chapter here.
-A guideline that no longer applies is removed by a change's `REMOVED` delta.
+guideline still being written stays on its `flow-spec` branch until it is agreed. A guideline
+that no longer applies is deleted through `flow-spec`.
 
 The user agreed the light palette, the amount rules, and the app icon on 2026-11-05.
 
