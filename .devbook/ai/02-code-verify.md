@@ -74,26 +74,27 @@ default. The values are the committed ones in `.devbook/config.json`:
 | --- | --- | --- |
 | Scope | built-in | built-in |
 | Plan | fable, high | — |
-| Drafting | — | sonnet, medium; `arc42/` and `domain/` on opus, high |
-| Implement | sonnet, high | — |
-| Review | opus, high | — |
-| Build and test | sonnet | — |
-| Verify | sonnet, medium | — |
+| Drafting | — | opus, medium; `arc42/` on opus, high; `domain/` on fable, high |
+| Implement | opus, high | — |
+| Review | opus, xhigh | — |
+| Build and test | opus, low | — |
+| Verify | opus, medium | — |
 | Spec check | `devbook:verify-change` on fable, high | — |
-| Report back | haiku | haiku |
+| Report back | opus, low | opus, low |
 
 Fable sits where tax, pension, and loan rules are decided and checked, because those must be
-exactly right. Opus judges review and the arc42 and domain drafts; sonnet does the rest.
+exactly right. Opus runs every other phase, with the most effort at review.
 
 - **Used for** — every flow run since the `finance-profile` entry wrote it on 2026-10-21 (#20).
+  On 2026-12-15 opus replaced sonnet and haiku, and fable took over the `domain/` drafts.
 - **Adopted by** — the maintainer's flow runs. No personal overlay overrides it.
 - **Evidence** — partial. No run summary records which model ran each phase. #31 reports that
-  implement ran inline instead of on its sonnet delegate. Fable has never run, because no
+  implement ran inline instead of on its delegate. Fable has never run, because no
   change has needed a plan or a spec check against code.
 - **Moves up when** — a run summary records every phase on its configured model, fable
   included.
-- **Limits** — profile B in lets-bbq uses the same models with specialist agents, so the two
-  are compared feature by feature.
+- **Limits** — profile B in lets-bbq runs specialist agents on opus and no fable, so a difference
+  between the two can come from the agents or from fable.
 
 ## Spec Check against Code
 
