@@ -6,7 +6,7 @@ type: stage
 ```
 
 Choosing the next piece of work and writing down what must be true before anything is built: Backlog
-plans, devbook chapters, the change lane, and their review.
+plans, devbook chapters, and their review.
 
 ## Backlog Plan Entries
 
@@ -38,36 +38,22 @@ branch. The plan branch then merges into `main` as one pull request.
 ## OpenSpec Change Lane
 
 ```meta
-rating: candidate
+rating: retired
 type: workflow
 stage: [specify]
 substage: [specify/change]
-feeds: [".devbook/ai/02-code-verify.md#code-changes-through-flow-code: the approved change's steps"]
 evidence: none
-depends-on: [".devbook/tech/tooling.md#openspec-cli", ".devbook/tech/tooling.md#devbook-plugins"]
-date: 2026-10-21
+date: 2026-12-15
 ```
 
-```mermaid
-flowchart LR
-  propose["proposal"] --> approve["approval"] --> steps["step runs"] --> archive["archive"]
-  scope["flow-code scope"] -.->|after| replan["status --replan"]
-```
+A change to the devbook was to be proposed ahead of its code, agreed, built step by step, and
+merged into the chapters when its last step landed. The lane was wired as OpenSpec on
+2026-10-21 (#19) and moved to `devbook-changes` on 2026-12-07 (#47).
 
-A change to the devbook is proposed as an OpenSpec change under `openspec/changes/`, drafted
-against the `devbook` schema, and merged into the chapters by `devbook-openspec:archive`.
-`flow-code`'s scope runs `devbook-openspec:spec`, then the required `devbook-openspec:status
---replan` chore. The tracker binding is `devbook-openspec:tracker`, and no grill step is bound.
-
-- **Used for** — nothing yet. The `finance-change-lane` entry of `finance-setup` wired it on
-  2026-10-21.
-- **Adopted by** — nobody. `openspec/changes/` holds only an empty `archive/`.
-- **Evidence** — none yet. The plan entries run through `flow-code` so far took the built-in
-  scope, because a plan entry is not an OpenSpec change (#31).
-- **Moves up when** — one arc42 decision has been proposed, approved, and archived through the
-  lane.
-- **Limits** — OpenSpec's anonymous usage statistics are off on the maintainer's machine, a
-  setting kept in the personal devbook overlay rather than here.
+- **Used for** — nothing. No change was ever proposed through it.
+- **Retired** — on 2026-12-15. All three trial repositories now keep features, requirements, and
+  invariants in `domain/` and change chapters directly through `flow-spec`, so a separate change
+  folder had nothing left to carry.
 
 ## Design Artifacts as Token Source
 

@@ -49,11 +49,11 @@ depends-on: [".devbook/tech/tooling.md#claude-code"]
 ```
 
 The `jsdotnet-devbook` marketplace: `devbook`, `delivery`, `delivery-schedule`,
-`devbook-openspec`, `devbook-config`, `devbook-skills`, and the Backlog delivery surface. The
+`devbook-config`, `devbook-skills`, and the Backlog delivery surface. The
 version is the one stamped in `.devbook/config.json`.
 
 - **Used for** — the devbook folders and their check, the `flow-spec` and `flow-code` flows,
-  the schedules, and the OpenSpec change lane.
+  and the schedules.
 - **Why** — the convention this repository is trialling.
 
 ## Backlog Tools Plugin
@@ -84,7 +84,7 @@ threads, and the runs a flow reports to.
 ## OpenSpec CLI
 
 ```meta
-rating: trial
+rating: retired
 type: tool
 version: ">=1.13.2 <3.0.0"
 ```
@@ -92,9 +92,10 @@ version: ">=1.13.2 <3.0.0"
 The command line that scaffolds, checks, and archives an OpenSpec change under
 `openspec/changes/`.
 
-- **Used for** — setting up the change lane's schema and commands. No change has gone through
-  it yet.
-- **Why** — finance is the trial's OpenSpec and domain variant.
+- **Used for** — nothing. It set up the change lane's schema, and no change ever went through
+  it.
+- **Retired** — on 2026-12-07, when `devbook-changes` replaced it. That lane was dropped too on
+  2026-12-15.
 
 ## Playwright CLI
 

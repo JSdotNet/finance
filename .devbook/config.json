@@ -1,8 +1,5 @@
 {
   "id": "finance",
-  "bindings": {
-    "openspec.grill": null
-  },
   "phases": {
     "flow-code": {
       "phase-update-base": {
@@ -101,8 +98,7 @@
         "domain",
         "tech",
         "design",
-        "ai",
-        "changes"
+        "ai"
       ],
       "materialized": {
         ".agents/rules/devbook-ai.md": {
@@ -302,7 +298,7 @@
         },
         "AGENTS.md#devbook": {
           "from": "1.34.0",
-          "hash": "sha256:99269d6e9b02dc9d83412d5afe6b83a78a1d6b56830462c3cb3ae52ae7849c73",
+          "hash": "sha256:48a7d728f11d275c928b4950101461990af03a6223147201fbb0b010b4e64034",
           "managed": true
         },
         "CLAUDE.md": {
@@ -333,21 +329,6 @@
         ".devbook/_tools/scenarios": {
           "from": "1.41.0",
           "hash": "sha256:006a55578e5300db0cc54c58e8ea2817ecbfee8d29a5793bc6a831c20a0fcb6b",
-          "managed": true
-        },
-        ".agents/rules/devbook-changes.md": {
-          "from": "1.34.0",
-          "hash": "sha256:22778ba116944384e813fdb9b7206b661a5d0e15ac60efea9698aa88e22da4a4",
-          "managed": true
-        },
-        ".claude/rules/devbook-changes.md": {
-          "from": "1.28.0",
-          "hash": "sha256:dee2c372091062184944ca69c6502437fca7fe6b427fff266a2027eab453ece8",
-          "managed": true
-        },
-        ".github/instructions/devbook-changes.instructions.md": {
-          "from": "1.34.0",
-          "hash": "sha256:2e0a9bb175510099ad776d7fd2217c66d72be3ddb61fc31e63ee78a5ba4a7815",
           "managed": true
         },
         ".agents/skills/test-evidence.md": {
@@ -582,31 +563,6 @@
         "weekly-retro"
       ],
       "overrides": {}
-    },
-    "changes": {
-      "pluginVersion": "1.43.0",
-      "materialized": {
-        ".devbook/_tools/devbook-changes/change.mjs": {
-          "from": "1.41.0",
-          "hash": "sha256:904880eee689624cead7196c37b1bd6ebfbf5fcfc3c040f8716499cae7b1f647",
-          "managed": true
-        },
-        ".agents/rules/devbook-change-lane.md": {
-          "from": "1.41.0",
-          "hash": "sha256:20dc2afc5f40d4ad120aced975821bc6ae650ba898e75ec3211236dbf89c8edd",
-          "managed": true
-        },
-        ".claude/rules/devbook-change-lane.md": {
-          "from": "1.41.0",
-          "hash": "sha256:9b939bff98d967c0cb0416181779025abb6c9edabf4d404cfffddab4a0b27d74",
-          "managed": true
-        },
-        ".github/instructions/devbook-change-lane.instructions.md": {
-          "from": "1.41.0",
-          "hash": "sha256:b6d7563715bbe9f45b2965edb5353c0f0930630de2bf408d1fd0d5e774160b26",
-          "managed": true
-        }
-      }
     }
   }
 }
