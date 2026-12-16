@@ -91,8 +91,8 @@
   ],
   "components": {
     "devbook": {
-      "pluginVersion": "1.43.0",
-      "contractVersion": 46,
+      "pluginVersion": "1.46.0",
+      "contractVersion": 47,
       "adopted": [
         "arc42",
         "domain",
@@ -112,8 +112,8 @@
           "managed": true
         },
         ".agents/rules/devbook-chapter-metadata.md": {
-          "from": "1.43.0",
-          "hash": "sha256:3025ede7be62acc19399b8ea96144bec1a8e066c941310bcf6c1dac09e78428b",
+          "from": "1.46.0",
+          "hash": "sha256:6d223c24100c879892bcb67b0eca8ae654771c266225ca7208c3d67f2c319fed",
           "managed": true
         },
         ".agents/rules/devbook-design.md": {
@@ -122,8 +122,8 @@
           "managed": true
         },
         ".agents/rules/devbook-domain.md": {
-          "from": "1.43.0",
-          "hash": "sha256:507799d251b37271eb76280d130ada40ff4ac08f5a45a473be7d302d7bd374f7",
+          "from": "1.46.0",
+          "hash": "sha256:bcb9b415259b984adc6f00131db9434587e235232bef424c4bae58857653b6fc",
           "managed": true
         },
         ".agents/rules/devbook-naming.md": {
@@ -142,8 +142,8 @@
           "managed": true
         },
         ".agents/skills/capture.md": {
-          "from": "1.34.0",
-          "hash": "sha256:d710a0793294cc8b55f4df3ae13b5e6950a27d17cedd7e8be507e0260161f35b",
+          "from": "1.46.0",
+          "hash": "sha256:d4af771f02ad453f0c1533ef2b4becb28d179d6cf1d2b97442670b4ec536e3e3",
           "managed": true
         },
         ".agents/skills/estimate.md": {
@@ -217,8 +217,8 @@
           "managed": false
         },
         ".devbook/_tools/devbook-meta": {
-          "from": "1.43.0",
-          "hash": "sha256:c202715ef6d2fa648522b185467a9dcd0df05dc0934250d1737dd54fd042eba9",
+          "from": "1.46.0",
+          "hash": "sha256:0e7abfa41317003e9407f0ad7724ccd34086ce87bd9159037ad1b0a4457cd875",
           "managed": true
         },
         ".devbook/_tools/devbook-tech": {
@@ -332,8 +332,8 @@
           "managed": true
         },
         ".agents/skills/test-evidence.md": {
-          "from": "1.41.0",
-          "hash": "sha256:807595074abcd81f58bf851083300f64a5d49a27fb6a223ce4440e30df6b2463",
+          "from": "1.46.0",
+          "hash": "sha256:d4386a6c21cb4966e2b0ed7d180689a41745c555f0c64285131393988b059c3f",
           "managed": true
         },
         ".claude/skills/test-evidence/SKILL.md": {
@@ -378,7 +378,7 @@
         },
         ".agents/skills/publish-evidence.md": {
           "from": "1.41.0",
-          "hash": "sha256:7c18cabf48ac24160979fbad122425c4ec5abadb150f2761e4187bf81e11ee1a",
+          "hash": "sha256:354cba7de74cb8d846d4519aee44263b16304ddf4648b62dd68f187c1e0bbd35",
           "managed": true
         },
         ".claude/skills/publish-evidence/SKILL.md": {
@@ -393,7 +393,7 @@
         },
         ".agents/skills/pr-evidence.md": {
           "from": "1.41.0",
-          "hash": "sha256:ae31a39d38f58897f65b3483c6c44d5e9110d48e911eaba6177aaf50b38f7617",
+          "hash": "sha256:7067092f8f6a2c671105a18724d0fe1ef820908ac27b075bff2e2fedec99feb2",
           "managed": true
         },
         ".claude/skills/pr-evidence/SKILL.md": {
@@ -408,7 +408,7 @@
         },
         ".agents/skills/notify-evidence.md": {
           "from": "1.41.0",
-          "hash": "sha256:802123e7bc1015814074e0908d12dc4b7b3ee5747fce3370751233e91cc419be",
+          "hash": "sha256:accc2f87c42fc773e45d7a9156a83f3574c762690d15a47db18c1958215d9486",
           "managed": true
         },
         ".claude/skills/notify-evidence/SKILL.md": {
@@ -526,6 +526,10 @@
         {
           "id": "046-blocks-are-external",
           "applied": "2026-12-09"
+        },
+        {
+          "id": "047-evidence-folder",
+          "applied": "2026-12-16"
         }
       ],
       "procedures": {
@@ -545,7 +549,7 @@
       }
     },
     "delivery": {
-      "pluginVersion": "1.43.0"
+      "pluginVersion": "1.46.0"
     },
     "schedule": {
       "enabled": [
