@@ -3,6 +3,10 @@
   "bindings": {
     "delivery.tracker": {
       "provider": "github"
+    },
+    "delivery.sequencer": {
+      "provider": "mcp",
+      "server": "backlog"
     }
   },
   "phases": {
