@@ -16,7 +16,7 @@ registered in `.devbook/tech/tooling.md`, and the scheduled usages run on its
 
 | File | Covers |
 | --- | --- |
-| `01-decide-specify.md` | Backlog plans, design tokens, chapter review, and the retired change lane |
+| `01-decide-specify.md` | Backlog plans, the domain path, design tokens, chapter review, and the retired change lane |
 | `02-code-verify.md` | The two flows, profile C, the spec check, procedures, QA, and the gate |
 | `03-upkeep-harness.md` | The scheduled routines and the worktree each session runs in |
 
@@ -32,6 +32,7 @@ graph LR
     harness
   end
   plans["Backlog Plan Entries · adopted"]
+  path["Domain Path · candidate"]
   lane["OpenSpec Change Lane · retired"]
   tokens["Design Artifacts as Token Source · trial"]
   review["Chapter Review in Backlog · trial"]
@@ -47,6 +48,8 @@ graph LR
   worktree["Session per Worktree · adopted"]
   decide --- plans
   specify --- plans
+  specify --- path
+  code --- path
   specify --- lane
   specify --- tokens
   specify --- review
@@ -74,13 +77,13 @@ graph LR
   classDef adopted fill:#cfeccf,stroke:#3d8b3d,color:#333;
   classDef hold fill:#fde0c2,stroke:#b8701a,color:#333;
   classDef retired fill:#f3d1d1,stroke:#a33,color:#333;
-  class speccheck,procs,qa,journeys candidate;
+  class path,speccheck,procs,qa,journeys candidate;
   class lane retired;
   class tokens,review,fcode,profile,routines trial;
   class plans,fspec,pv,worktree adopted;
 ```
 
-Fourteen usages are recorded. Four are `adopted`, and each has merged pull requests behind it:
+Fifteen usages are recorded. Four are `adopted`, and each has merged pull requests behind it:
 
 - Backlog plans carried four plans into `main`, one worktree per entry.
 - `flow-spec` carried every devbook change since #11.
@@ -90,8 +93,8 @@ Fourteen usages are recorded. Four are `adopted`, and each has merged pull reque
 Five are `trial`: the design tokens, chapter review in Backlog, `flow-code` on configuration
 changes, profile C, and the routines, whose `prose-check` job has landed two pull requests.
 
-Four are `candidate`, waiting on an application: the spec check, the procedures, QA through
-Aspire, and the scenario journeys.
+Five are `candidate`, waiting on an application: the domain path, the spec check, the
+procedures, QA through Aspire, and the scenario journeys.
 
 One is `retired`: the change lane, which no change ever used. Features are written into
 `domain/` through `flow-spec` instead.

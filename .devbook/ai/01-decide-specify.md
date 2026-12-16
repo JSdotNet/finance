@@ -35,6 +35,29 @@ branch. The plan branch then merges into `main` as one pull request.
   Personal Validation. The Backlog delivery surface refused its token on #36 and #39, so those
   runs have no surface record.
 
+## Domain Path
+
+```meta
+rating: candidate
+type: practice
+stage: [specify, code]
+substage: [specify/drafting]
+evidence: none
+related: [".devbook/ai/02-code-verify.md#devbook-changes-through-flow-spec", ".devbook/ai/02-code-verify.md#code-changes-through-flow-code"]
+date: 2026-12-15
+```
+
+A feature is written into `domain/` first, through `flow-spec`: the feature in `features.md`, its
+rules as requirements and invariants. `flow-code` then builds it. my-site and lets-bbq work the
+same way.
+
+- **Used for** — nothing yet. `domain/finance/` holds the boundary, and no feature is agreed.
+- **Adopted by** — nobody yet.
+- **Evidence** — none.
+- **Moves up when** — `flow-code` builds the first feature from its chapters.
+- **Limits** — a chapter edit and its code are two pull requests, so `domain/` describes
+  behaviour that is not built yet until the second one merges.
+
 ## OpenSpec Change Lane
 
 ```meta
