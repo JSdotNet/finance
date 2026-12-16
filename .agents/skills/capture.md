@@ -42,11 +42,13 @@ in the report and in the filename; a recording whose file was never written is n
 ## Where it lands
 
 ```
-.wip/qa/<feature>/screenshots/<NN>-<what-it-shows>.png     single checkpoints
-.wip/qa/<feature>/sequence/<scenario>/<NN>-<step>.png      a multi-step flow
-.wip/qa/<feature>/video/<scenario>.webm                    a recorded flow
-.wip/qa/<feature>/trace/<scenario>/                        a trace, moved from the CLI's output
+.evidence/qa/<feature>/screenshots/<NN>-<what-it-shows>.png     single checkpoints
+.evidence/qa/<feature>/sequence/<scenario>/<NN>-<step>.png      a multi-step flow
+.evidence/qa/<feature>/video/<scenario>.webm                    a recorded flow
+.evidence/qa/<feature>/trace/<scenario>/                        a trace, moved from the CLI's output
 ```
+
+`.evidence/` is never committed: keep it in `.gitignore`.
 
 The CLI writes snapshots and anything not given a `--filename` under `.playwright-cli/`;
 that folder is working output, never evidence and never part of the change set.

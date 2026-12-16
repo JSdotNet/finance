@@ -18,6 +18,11 @@ name: Auto-merge
 # workflows on the base branch, so the merge uses the AUTO_MERGE_TOKEN secret
 # (a fine-grained token with Contents and Pull requests read/write) when the
 # repository has one, and falls back to GITHUB_TOKEN when it does not.
+#
+# The merge deletes the head branch itself: the repository setting that deletes
+# a merged branch does not act on a merge made with the default GITHUB_TOKEN.
+# A branch that other open pull requests use as their base is kept, because
+# deleting it through the API can close them.
 
 on:
   pull_request:
@@ -82,6 +87,7 @@ jobs:
       - name: Merge
         env:
           GH_TOKEN: ${{ secrets.AUTO_MERGE_TOKEN || github.token }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
         run: |
           # The pull request may have become a draft or moved on while this
           # run waited; merge only the commit that was checked.
@@ -92,15 +98,33 @@ jobs:
           fi
           base=${info##* }
 
+          # Keep the branch when another open pull request is based on it, or
+          # when that cannot be read.
+          delete=(--delete-branch)
+          stacked=$(gh pr list --repo "$GITHUB_REPOSITORY" --base "$HEAD_REF" --state open --json number --jq length) || stacked=unknown
+          if [ "$stacked" != "0" ]; then
+            echo "::notice::Keeping $HEAD_REF; open pull requests based on it: $stacked."
+            delete=()
+          fi
+
+          # gh merges first and deletes second, so it also fails when only the
+          # deletion did. That pull request is merged: warn, do not retry.
+          merged_anyway() {
+            [ "$(gh pr view "$PR" --repo "$GITHUB_REPOSITORY" --json state --jq .state)" = "MERGED" ] || return 1
+            echo "::warning::Merged, but gh reported an error; $HEAD_REF may not have been deleted."
+          }
+
           # GitHub auto-merge needs a protected base: classic branch protection
           # or a ruleset. With one, --auto defers to the base's own required
-          # checks and merges at once when nothing is left to wait for.
+          # checks and merges at once when nothing is left to wait for. gh
+          # deletes the branch only in that second case: when GitHub merges
+          # later, gh ignores --delete-branch and the branch stays.
           base_path=$(jq -rn --arg b "$base" '$b | @uri')
           classic=$(gh api "repos/$GITHUB_REPOSITORY/branches/$base_path" --jq .protected)
           rules=$(gh api "repos/$GITHUB_REPOSITORY/rules/branches/$base_path" --jq length)
           if [ "$classic" = "true" ] || [ "$rules" -gt 0 ]; then
             echo "$base is protected; merging with --auto."
-            gh pr merge "$PR" --repo "$GITHUB_REPOSITORY" --auto --merge --match-head-commit "$SHA"
+            gh pr merge "$PR" --repo "$GITHUB_REPOSITORY" --auto --merge "${delete[@]}" --match-head-commit "$SHA" || merged_anyway
             exit 0
           fi
 
@@ -119,7 +143,8 @@ jobs:
             if [ "$merge_state" = "UNKNOWN" ]; then
               echo "::warning::Merge state still UNKNOWN after two minutes; merging anyway."
             fi
-            gh pr merge "$PR" --repo "$GITHUB_REPOSITORY" --merge --match-head-commit "$SHA" && exit 0
+            gh pr merge "$PR" --repo "$GITHUB_REPOSITORY" --merge "${delete[@]}" --match-head-commit "$SHA" && exit 0
+            merged_anyway && exit 0
             echo "Merge attempt $attempt (state $merge_state) failed."
             sleep 10
           done
