@@ -103,6 +103,38 @@ classDiagram
     class SubscriptionSummary {
         <<domain service>>
     }
+    class Loan {
+        <<aggregate>>
+        +LoanId id
+        +String name
+        +String lender
+        +InterestRate rate
+        +Money monthlyPayment
+        +YearMonth endDate
+        +outstanding() Money
+        +state() LoanState
+    }
+    class LoanBalance {
+        <<value object>>
+        +YearMonth month
+        +Money amount
+    }
+    class InterestRate {
+        <<value object>>
+    }
+    class LoanState {
+        <<enumeration>>
+        Running
+        PaidOff
+    }
+    class RepaymentPlan {
+        <<domain service>>
+    }
+    class RepaymentStrategy {
+        <<enumeration>>
+        RegularSchedule
+        Snowball
+    }
 
     Month "1" *-- "0..*" ExtraIncome : owns
     Month "1" *-- "0..*" FixedCost : owns
@@ -122,6 +154,11 @@ classDiagram
     SubscriptionSummary ..> Subscription : reads every subscription
     SubscriptionSummary ..> Account : reads the cashback
     MonthlyChecklist ..> SubscriptionSummary : asks for the needs-action count
+    Loan "1" *-- "1..*" LoanBalance : owns
+    Loan --> InterestRate
+    Loan ..> LoanState : derives
+    RepaymentPlan ..> Loan : reads every loan
+    RepaymentPlan --> RepaymentStrategy : forecasts per
 ```
 
 ## Relationship notes
@@ -147,5 +184,10 @@ classDiagram
   subscriptions and records nothing.
   [Monthly Checklist](domain.monthly-checklist.md#monthly-checklist) asks it how many
   subscriptions need action.
-- The diagram lists the values of an enum only where they are states. The other values are on
+- [Loan](domain.loan.md#loan) owns its balances, one per month. Its outstanding balance and
+  its state are methods because they follow from the latest balance.
+- [Repayment Plan](domain.repayment-plan.md#repayment-plan) reads the loans and records
+  nothing. It works out one forecast per
+  [Repayment Strategy](domain.repayment-plan.md#repayment-strategy).
+- The diagram lists the values of an enum only where there are few. The other values are on
   the enum's own chapter.

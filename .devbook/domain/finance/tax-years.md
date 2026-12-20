@@ -48,3 +48,20 @@ Health insurance follows its own act, in the table below.
 | After the end date | No cancellation fee. | [ACM](https://consument.acm.nl/elektriciteit-en-gas/overstappen-vergelijken-en-verhuizen/energiecontract-opzeggen-alles-over-opzegvergoeding-en-opzegtermijn) |
 | End of a fixed ACM model contract, customer does nothing | It becomes a contract for an indefinite time with variable prices. | [ACM decision of 12 December 2025](https://www.acm.nl/system/files/documents/besluit-vaststelling-modelcontracten.pdf) |
 | Silent renewal of a supplier's own fixed contract | Cancellable at any time with at most one month's notice. | [Civil Code 6:236 j](https://wetten.overheid.nl/BWBR0005289) |
+
+### Loans 2026
+
+AFM is the Dutch authority for the financial markets, and BGfo is the Dutch decree on the
+conduct of financial firms. Warmtefonds is the national fund that lends for saving energy at home.
+
+| Rule | Value | Source |
+|---|---|---|
+| Mortgage: right to repay early | Always, in full or in part. The contract may set dates, notice, minimum amounts, or a fee. | [Civil Code 7:127](https://wetten.overheid.nl/BWBR0005290) |
+| Mortgage: highest fee | Not above the lender's financial loss. The lender supplies the calculation. | [Civil Code 7:127(3)](https://wetten.overheid.nl/BWBR0005290), [BGfo art. 81c(2)](https://wetten.overheid.nl/BWBR0020421), [AFM](https://www.afm.nl/~/profmedia/files/wet-regelgeving/beleidsuitingen/leidraden/vervroegd-aflossen.pdf) |
+| Mortgage: fee-free part | At least 10% of the original principal per year, at lenders that follow the mortgage code of conduct. A contract term, not law. | [AFM](https://www.afm.nl/~/profmedia/files/wet-regelgeving/beleidsuitingen/leidraden/vervroegd-aflossen.pdf) |
+| Consumer credit: right to repay early | At any time, in full or in part. | [Civil Code 7:68(1)](https://wetten.overheid.nl/BWBR0005290) |
+| Consumer credit: highest fee | Only within a fixed-rate period: 1% of the amount repaid early, or 0.5% when one year or less remains. Never above the interest still due. | [Civil Code 7:68(2) and (4)](https://wetten.overheid.nl/BWBR0005290) |
+| Consumer credit above EUR 75,000 | A higher fee, when the lender shows a higher loss. | [Civil Code 7:68(3)](https://wetten.overheid.nl/BWBR0005290) |
+| Consumer credit with a variable rate | No fee. | [Civil Code 7:68(2)](https://wetten.overheid.nl/BWBR0005290) |
+| Warmtefonds private loan: extra repayment | Free of charge at any time, with at least EUR 250 per extra payment. | [Warmtefonds](https://www.warmtefonds.nl/particulieren/boetevrij-extra-aflossen) |
+| Warmtefonds private loan: form | An annuity loan, with the rate fixed for the whole term. | [Warmtefonds](https://www.warmtefonds.nl/particulier/energiebespaarlening/leninginformatie) |

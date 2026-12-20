@@ -16,6 +16,8 @@ type: domain
 | [Account](domain.account.md#account) | Aggregate | A bank account, sub-account, or payment card of the person. |
 | [Subscription](domain.subscription.md#subscription) | Aggregate | One contract that returns, with its prices, term, and state. |
 | [Subscription Summary](domain.subscription-summary.md#subscription-summary) | Domain service | The counts and totals over every subscription. |
+| [Loan](domain.loan.md#loan) | Aggregate | One debt at one lender, with its balance, rate, and payment. |
+| [Repayment Plan](domain.repayment-plan.md#repayment-plan) | Domain service | How the loans are repaid, on the regular schedule or with the snowball. |
 
 ## Shared Value Objects
 
@@ -193,6 +195,46 @@ related: [.devbook/domain/finance/domain.account.md#account, .devbook/domain/fin
 ```
 
 Money a payment card pays back on what the person pays with it. Finance shows it per month.
+
+### Outstanding Debt
+
+```meta
+type: term
+aliases: [Total debt, Outstanding]
+related: [.devbook/domain/finance/domain.repayment-plan.md#repayment-plan, .devbook/domain/finance/domain.repayment-plan.invariants.md#invariant-outstanding-debt-is-the-sum-of-the-running-loans]
+```
+
+What the person still owes on all running loans together.
+
+### Interest Left
+
+```meta
+type: term
+aliases: [Interest still to pay]
+related: [.devbook/domain/finance/domain.repayment-plan.md#repayment-plan]
+```
+
+The interest a loan, or all loans together, will still cost until paid off. It depends on the
+repayment strategy.
+
+### Debt-free
+
+```meta
+type: term
+related: [.devbook/domain/finance/domain.repayment-plan.md#repayment-plan]
+```
+
+The moment the last loan is paid off. Finance forecasts it per repayment strategy.
+
+### Snowball
+
+```meta
+type: term
+related: [.devbook/domain/finance/domain.repayment-plan.md#repayment-strategy]
+```
+
+A way of repaying in which the payment of a paid-off loan goes to the loan with the smallest
+balance. Each payoff makes the next payment larger, as a rolling snowball grows.
 
 ### First Run
 
