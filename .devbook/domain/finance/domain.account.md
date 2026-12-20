@@ -19,7 +19,8 @@ recognises.
 It is its own consistency boundary because several parts of the model point at the same
 account. A [subscription](domain.subscription.md#subscription) names the account it is paid
 from, and a [savings goal](domain.savings-goal.md#savings-goal) names the account that holds
-its money. They hold the account's id and never the account itself.
+its money. A [transaction](domain.transaction.md#transaction) names the account it was
+booked on. They hold the account's id and never the account itself.
 
 | Fact | Recorded or derived |
 |---|---|

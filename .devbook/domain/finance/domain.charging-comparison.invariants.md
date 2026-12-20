@@ -40,6 +40,17 @@ day it ends is the first day of the first tax year whose energy rule says it doe
 
 Enforced at: Compare()
 
+### Invariant: A comparison of a provisional tax year is provisional
+
+```meta
+type: invariant
+related: [.devbook/domain/finance/domain.tax-year.invariants.md#invariant-a-tax-year-is-provisional-while-one-of-its-figures-is, .devbook/domain/finance/tax-years.md]
+```
+
+A comparison that uses the energy rule of a provisional tax year is itself provisional.
+
+Enforced at: Compare()
+
 ### Invariant: The cost per 100 km is the consumption at the price of the way
 
 ```meta

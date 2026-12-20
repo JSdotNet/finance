@@ -21,7 +21,9 @@ the person changes none of them. A tax year is identified by its year.
   provisional and become final, and a new year arrives once its rules are published.
 
 The values themselves, each with its official source, are on [Tax Years](tax-years.md). This
-chapter says what a tax year holds, not what the numbers are.
+chapter says what a tax year holds, not what the numbers are. Every figure of
+[2027](tax-years.md#2027) is provisional, and an estimate made with a provisional tax year
+says so.
 
 | Fact | Recorded or derived |
 |---|---|
@@ -34,6 +36,7 @@ chapter says what a tax year holds, not what the numbers are.
 | [State Pension Figures](#state-pension-figures) | Recorded. |
 | [Energy Rule](#energy-rule) | Recorded. |
 | [Figure Status](#figure-status) | Recorded per figure. |
+| Provisional year | Derived: a tax year is provisional while one of its figures is. |
 | Box 1 tax on an income, and a tax credit for an income | Derived from the brackets and the credit steps. |
 
 Other aggregates and services name a tax year by its year only. The rules are on
@@ -138,4 +141,4 @@ aliases: [FigureStatus]
 | Value | Meaning |
 |---|---|
 | Final | The figure is fixed for the year. |
-| Provisional | The official source still calls the figure provisional. A final figure can replace it. |
+| Provisional | The official source still calls the figure provisional, or the figure is not yet checked against the published text of the law. A final figure can replace it. |

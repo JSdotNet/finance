@@ -72,17 +72,17 @@ A draft subscription becomes active once it holds a name, a type, and a per-mont
 
 Enforced at: open
 
-### Invariant: A price jump is a rise above a threshold
+### Invariant: A price jump is a rise above the rise threshold
 
 ```meta
 type: invariant
-related: [.devbook/domain/finance/domain.md#price-jump]
+related: [.devbook/domain/finance/domain.md#price-jump, .devbook/domain/finance/context.md#rise-threshold]
 ```
 
 A subscription's price jumped in a year when its yearly price rose on the year before by
-more than the price-jump threshold.
+more than the person's rise threshold, the same one the year view uses.
 
-Enforced at: open
+Enforced at: Status()
 
 ### Invariant: A health insurance ends on the cancelling deadline of its year
 

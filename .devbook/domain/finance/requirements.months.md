@@ -14,7 +14,9 @@ related: [.devbook/domain/finance/features.months.md#months]
 > What the [Months](features.months.md#months) feature promises. The figures are the terms of
 > [domain.md](domain.md), and the sums behind them are invariants of
 > [Month](domain.month.invariants.md#month) and
-> [Year Summary](domain.year-summary.invariants.md#year-summary).
+> [Year Summary](domain.year-summary.invariants.md#year-summary). What a bank import records,
+> and how the fixed costs follow from it, is promised under
+> [Transactions](requirements.transactions.md#transactions).
 
 ### Requirement: A first run offers the import
 
@@ -102,20 +104,26 @@ The system SHALL show how the per-month net income divides over the cost categor
 - **When** I open the overview
 - **Then** the split lists both categories, the living budget, the invest transfer and the free room
 
-### Requirement: The month table lists every month of the year
+### Requirement: The month table lists the months on record of the year
 
 ```meta
 type: requirement
 related: [.devbook/domain/finance/features.months.md#month-figures, .devbook/domain/finance/domain.month.md#month]
 ```
 
-The system SHALL list the twelve months of the current year with net income, extra income, fixed costs, living budget, invest transfer, financial room, and state, and a year total per amount.
+The system SHALL list each month on record of the current year with net income, extra income, fixed costs, living budget, invest transfer, financial room, and state, and a year total per amount.
 
-#### Scenario: A year with months in every state
+#### Scenario: A year with closed months and an open month
 
-- **Given** a year with closed months, an open month and forecast months
+- **Given** a year with closed months and an open month
 - **When** I open the months of the year in Income & expenses
-- **Then** the table shows twelve month rows and one year row
+- **Then** the table shows one row per month on record and one year row
+
+#### Scenario: The months after the open month
+
+- **Given** a year whose open month is not its last month
+- **When** I open the months of the year in Income & expenses
+- **Then** the table lists no month after the open month
 
 ### Requirement: Extra income counts in the month the person sets
 
@@ -149,20 +157,14 @@ The system SHALL name under the room chart each extra income of the year with it
 
 Proved by: scenarios.md#the-room-chart-shows-the-month-standing-out
 
-### Requirement: Forecast months are told apart
+### Requirement: The room chart draws forecast months apart
 
 ```meta
 type: requirement
-related: [.devbook/domain/finance/features.months.md#forecast-months, .devbook/domain/finance/domain.month.md#month-state]
+related: [.devbook/domain/finance/features.months.md#forecast-months, .devbook/domain/finance/domain.md#forecast-month, .devbook/domain/finance/domain.year-summary.invariants.md#invariant-a-forecast-month-is-never-a-month-on-record]
 ```
 
-The system SHALL mark each month after the open month as a forecast in the month table and draw it lighter than an actual month in the room chart.
-
-#### Scenario: Forecast in the month table
-
-- **Given** a year whose open month is not its last month
-- **When** I open the months of the year in Income & expenses
-- **Then** every month after the open month shows the state Forecast
+The system SHALL draw each month after the open month in the room chart as a forecast, lighter than an actual month.
 
 #### Scenario: Forecast in the room chart
 
@@ -354,10 +356,10 @@ The system SHALL show for every year the extra income of each kind and the room 
 
 ```meta
 type: requirement
-related: [.devbook/domain/finance/features.months.md#year-view, .devbook/domain/finance/domain.md#rise-threshold]
+related: [.devbook/domain/finance/features.months.md#year-view, .devbook/domain/finance/context.md#rise-threshold]
 ```
 
-The system SHALL mark a cost category in a year when its per-month amount rose by more than the rise threshold on the year before.
+The system SHALL mark a cost category in a year when its per-month amount rose by more than the person's rise threshold on the year before.
 
 #### Scenario: A rise above the threshold
 
@@ -376,6 +378,36 @@ The system SHALL mark a cost category in a year when its per-month amount rose b
 - **Given** a cost category in the first year on record
 - **When** I open the year view
 - **Then** that category carries no mark in that year
+
+### Requirement: The person sets the rise threshold
+
+```meta
+type: requirement
+related: [.devbook/domain/finance/features.months.md#year-view, .devbook/domain/finance/context.md#rise-threshold, .devbook/domain/finance/domain.year-summary.invariants.md#invariant-one-rise-threshold-applies-to-every-cost-category]
+```
+
+The system SHALL let the person set the rise threshold, and mark the cost categories by the value the person set.
+
+#### Scenario: The person lowers the threshold
+
+- **Given** a cost category whose rise on the year before lies below the rise threshold
+- **When** I set the rise threshold below that rise
+- **Then** the year view marks that category in that year
+
+### Requirement: A default rise threshold holds until the person sets one
+
+```meta
+type: requirement
+related: [.devbook/domain/finance/features.months.md#year-view, .devbook/domain/finance/context.md#rise-threshold, .devbook/domain/finance/domain.year-summary.invariants.md#invariant-a-default-rise-threshold-holds-until-the-person-sets-one]
+```
+
+The system SHALL mark the cost categories by the default rise threshold while the person has set none.
+
+#### Scenario: No threshold set
+
+- **Given** I have set no rise threshold
+- **When** I open the year view
+- **Then** the cost categories are marked by the default rise threshold
 
 ### Requirement: Income is charted against outgoing per year
 

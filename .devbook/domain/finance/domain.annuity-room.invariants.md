@@ -99,37 +99,27 @@ A room that the formula puts below zero is zero.
 
 Enforced at: open
 
-### Invariant: A deposit counts in the year it is paid
-
-```meta
-type: invariant
-related: [.devbook/domain/finance/tax-years.md]
-```
-
-A deposit counts toward the annuity room of the calendar year in which it is paid, and
-toward no earlier year.
-
-Enforced at: Deposit()
-
 ### Invariant: The room left is the room less the deposits of the year
 
 ```meta
 type: invariant
 ```
 
-The room left equals the room less the amount deposited in the deduction year, and is not
+The room left equals the room less the amount deposited in the deduction year, as
+[Annuity Deduction](domain.annuity-deduction.md#annuity-deduction) gives it, and is not
 below zero.
 
 Enforced at: Left()
 
-### Invariant: The deposits of a year are those paid into the pension annuities
+### Invariant: The scheme inputs come from the imported pension overview
 
 ```meta
 type: invariant
-related: [.devbook/domain/finance/domain.md#pension-annuity, .devbook/domain/finance/domain.investment-account.md#investment-kind]
+related: [.devbook/domain/finance/domain.annuity-room.md#scheme-kind, .devbook/domain/finance/domain.md#factor-a, .devbook/domain/finance/requirements.pension.md#requirement-the-pension-overview-is-imported-from-a-file]
 ```
 
-The amount deposited in a deduction year equals the sum of what the person paid into their
-investment accounts of the kind Pension annuity in that year.
+The scheme kind, factor A, and pension premiums paid of an annuity room are those the
+imported pension overview gives. The format of that download is not settled, so no import
+can set them yet.
 
 Enforced at: open

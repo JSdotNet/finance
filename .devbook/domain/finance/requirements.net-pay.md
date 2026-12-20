@@ -31,6 +31,27 @@ The system SHALL name on Net pay the tax year whose rules the estimate uses.
 - **When** I open Net pay
 - **Then** the page names that tax year above the estimate and above the bijtelling rules
 
+### Requirement: A provisional tax year is named as provisional
+
+```meta
+type: requirement
+related: [.devbook/domain/finance/features.net-pay.md#estimate-and-its-limits, .devbook/domain/finance/domain.tax-year.md#figure-status, .devbook/domain/finance/domain.pay-estimate.invariants.md#invariant-an-estimate-of-a-provisional-tax-year-is-provisional, .devbook/domain/finance/tax-years.md]
+```
+
+The system SHALL say on Net pay that the estimate is provisional while the tax year whose rules it uses is provisional.
+
+#### Scenario: A provisional tax year
+
+- **Given** the rules of a tax year that is provisional
+- **When** I open Net pay
+- **Then** the page marks the estimate as provisional beside the tax year
+
+#### Scenario: A final tax year
+
+- **Given** the rules of a tax year that holds final figures only
+- **When** I open Net pay
+- **Then** the page does not mark the estimate as provisional
+
 ### Requirement: The estimate follows the gross salary
 
 ```meta
@@ -152,7 +173,7 @@ type: requirement
 related: [.devbook/domain/finance/features.net-pay.md#bijtelling-rules-of-the-tax-year, .devbook/domain/finance/domain.pay-estimate.invariants.md#invariant-a-fuel-or-hybrid-car-takes-the-general-rate, .devbook/domain/finance/tax-years.md]
 ```
 
-The system SHALL work out the bijtelling of a fuel or hybrid car at the general rate of the tax year over the whole catalogue value.
+The system SHALL work out the bijtelling of a fuel or hybrid car at the general rate the tax year gives for the car's first admission, over the whole catalogue value.
 
 #### Scenario: A fuel car at the same value
 

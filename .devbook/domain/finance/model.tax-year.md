@@ -18,6 +18,7 @@ classDiagram
         +Percentage holidayPayMinimum
         +taxOn(income) Money
         +creditFor(income) Money
+        +isProvisional() Boolean
     }
     class Box1Bracket {
         <<value object>>
@@ -83,7 +84,8 @@ classDiagram
 - The tax on an income and a tax credit for an income are methods, because they follow from
   the brackets and the credit steps.
 - Every figure has a [Figure Status](domain.tax-year.md#figure-status). The diagram draws it
-  once and not on every class.
+  once and not on every class. Whether the year is provisional is a method, because it
+  follows from the figures.
 - [Pay Estimate](domain.pay-estimate.md#pay-estimate) names a tax year by its year and reads
   it. A tax year knows nothing of the estimates made with it.
 - [Annuity Room](domain.annuity-room.md#annuity-room) and

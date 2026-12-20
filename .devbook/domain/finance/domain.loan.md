@@ -9,7 +9,7 @@ type: domain
 ```meta
 type: aggregate
 aliases: [Debt]
-related: [.devbook/domain/finance/domain.loan.invariants.md#loan, .devbook/domain/finance/features.debts.md#debts, .devbook/domain/finance/domain.md#money, .devbook/domain/finance/domain.md#year-month]
+related: [.devbook/domain/finance/domain.loan.invariants.md#loan, .devbook/domain/finance/features.debts.md#debts, .devbook/domain/finance/domain.month-figures.md#month-figures, .devbook/domain/finance/domain.md#money, .devbook/domain/finance/domain.md#year-month]
 ```
 
 ```mermaid
@@ -34,6 +34,9 @@ contract and change together.
 | [Loan State](#loan-state) | Derived from the outstanding balance. |
 | Months left | Derived from the end date. |
 | Interest left, and the month the snowball pays the loan off | Derived by [Repayment Plan](domain.repayment-plan.md#repayment-plan). |
+
+The monthly payment of a running loan counts in the fixed costs of the month, as
+[Month Figures](domain.month-figures.md#month-figures) works them out.
 
 Other aggregates refer to a loan by its id only. The rules are on
 [the invariants page](domain.loan.invariants.md#loan).

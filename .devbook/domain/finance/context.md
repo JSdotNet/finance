@@ -12,12 +12,13 @@ Finance keeps the record of one person's own money. That person follows it month
 plans ahead with it. Finance shows figures, estimates, and deadlines. It never pays, files, or
 advises.
 
-Inside the boundary are ten subjects. Each has its own feature and requirement files, and the
+Inside the boundary are eleven subjects. Each has its own feature and requirement files, and the
 model they share is on [domain.md](domain.md).
 
 | Subject | What Finance holds |
 |---|---|
 | [Months](features.months.md#months) | Income, fixed costs, and financial room per month, closing a month, and the year view. |
+| [Transactions](features.transactions.md#transactions) | The lines of the bank account, the cost categories, and the rules that file a line under one. |
 | [Subscriptions](features.subscriptions.md#subscriptions) | The contracts that return, what each costs, when it ends, and which need action. |
 | [Debts](features.debts.md#debts) | Loans, their balance, and how they are repaid. |
 | [Savings goals](features.savings-goals.md#savings-goals) | Goals, the accounts linked to them, and account buffers. |
@@ -61,18 +62,38 @@ data.
   translates the source's terms into Finance's own terms, so a change of source does not
   change the model.
 
+## Rise Threshold
+
+```meta
+type: setting
+key: rise-threshold
+scope: user
+related: [.devbook/domain/finance/features.months.md#year-view, .devbook/domain/finance/features.subscriptions.md#needs-action]
+```
+
+The percentage a per-month amount has to rise on the year before for Finance to point it
+out. The person sets it, and one value serves both uses:
+
+- The year view marks a cost category that rose by more than the threshold.
+- A subscription whose per-month amount rose by more than the threshold shows a
+  [price jump](domain.md#price-jump).
+
+Finance ships a default, which holds until the person sets their own value.
+
 ## User
 
 ```meta
 type: user
-related: [.devbook/domain/finance/features.months.md#months, .devbook/domain/finance/features.subscriptions.md#subscriptions, .devbook/domain/finance/features.debts.md#debts, .devbook/domain/finance/features.savings-goals.md#savings-goals, .devbook/domain/finance/features.investments.md#investments, .devbook/domain/finance/features.crypto.md#crypto, .devbook/domain/finance/features.net-pay.md#net-pay, .devbook/domain/finance/features.pension.md#pension, .devbook/domain/finance/features.energy.md#energy, .devbook/domain/finance/features.inflation.md#inflation, .devbook/domain/finance/features.overview.md#overview, .devbook/domain/finance/features.wealth.md#wealth, .devbook/domain/finance/features.planning.md#planning]
+related: [.devbook/domain/finance/features.months.md#months, .devbook/domain/finance/features.transactions.md#transactions, .devbook/domain/finance/features.subscriptions.md#subscriptions, .devbook/domain/finance/features.debts.md#debts, .devbook/domain/finance/features.savings-goals.md#savings-goals, .devbook/domain/finance/features.investments.md#investments, .devbook/domain/finance/features.crypto.md#crypto, .devbook/domain/finance/features.net-pay.md#net-pay, .devbook/domain/finance/features.pension.md#pension, .devbook/domain/finance/features.energy.md#energy, .devbook/domain/finance/features.inflation.md#inflation, .devbook/domain/finance/features.overview.md#overview, .devbook/domain/finance/features.wealth.md#wealth, .devbook/domain/finance/features.planning.md#planning]
 ```
 
 The one person whose finances the app records. That person installs the desktop app, owns
 the files in their own OneDrive folder, and is the only one who reads or changes them.
 
 The person brings their months in through the first import, follows each month, and closes
-it, as [Months](features.months.md#months) describes. The person keeps the list of their
+it, as [Months](features.months.md#months) describes. The person imports the lines of their
+bank account and files them under their own cost categories, as
+[Transactions](features.transactions.md#transactions) describes. The person keeps the list of their
 contracts, as [Subscriptions](features.subscriptions.md#subscriptions) describes, and follows
 their loans, as [Debts](features.debts.md#debts) describes. The person saves for goals, as
 [Savings goals](features.savings-goals.md#savings-goals) describes.
@@ -105,9 +126,9 @@ Every row is an ACL, so the table leaves the pattern out. No contract is designe
 | Depends on | Why | Mechanism |
 |---|---|---|
 | Monthly.xlsx, the person's own workbook | The first import brings the months kept before Finance. | A file the person picks, once. |
-| Bank CSV export | Brings income and expenses from the person's bank account. | A file the person picks. |
+| Bank CSV export | Brings the lines of the person's bank account, as transactions. | A file the person picks. Which bank formats is open. |
 | Investment platform CSV exports | Bring the value held at each platform. | A file the person picks, per platform. |
-| mijnpensioenoverzicht.nl export | Brings the person's pension funds and expected amounts. | A file the person picks. |
+| mijnpensioenoverzicht.nl export | Brings the pension funds, the expected amounts, and the inputs of the annuity room. | A file the person picks. Which download format is open. |
 | Meter readings | Bring energy usage per contract year. | A file the person picks. |
 | Crypto price service | Gives current prices for the person's holdings. | An online call. Which service is open. |
 | CBS consumer price index (CPI) | Gives the price index that income is set against. | An online call to CBS open data, which needs no key. |

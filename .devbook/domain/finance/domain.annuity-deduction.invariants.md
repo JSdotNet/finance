@@ -100,6 +100,53 @@ as [Pay Estimate](domain.pay-estimate.md#pay-estimate) gives it.
 
 Enforced at: open
 
+### Invariant: The deposits of a year are its bank transactions into a pension annuity
+
+```meta
+type: invariant
+related: [.devbook/domain/finance/domain.md#pension-annuity, .devbook/domain/finance/domain.transaction.md#transaction, .devbook/domain/finance/domain.annuity-room.md#annuity-room]
+```
+
+The amount deposited in a deduction year equals the sum of the imported bank transactions
+that are categorised as a deposit into a pension annuity.
+
+Enforced at: Deposited()
+
+### Invariant: A deposit counts in the year it is paid
+
+```meta
+type: invariant
+related: [.devbook/domain/finance/tax-years.md]
+```
+
+A deposit counts toward the annuity room of the calendar year its booking date falls in, and
+toward no earlier year.
+
+Enforced at: Deposited()
+
+### Invariant: A category marks a transaction as a deposit into a pension annuity
+
+```meta
+type: invariant
+related: [.devbook/domain/finance/domain.cost-category.md#cost-category, .devbook/domain/finance/domain.transaction.md#transaction]
+```
+
+Finance tells from the category of a transaction whether it is a deposit into a pension
+annuity.
+
+Enforced at: open
+
+### Invariant: A refund of a provisional tax year is provisional
+
+```meta
+type: invariant
+related: [.devbook/domain/finance/domain.tax-year.invariants.md#invariant-a-tax-year-is-provisional-while-one-of-its-figures-is, .devbook/domain/finance/tax-years.md]
+```
+
+A refund worked out with the rules of a provisional tax year is itself provisional.
+
+Enforced at: Refund()
+
 ### Invariant: The deadline is the last day of the deduction year
 
 ```meta

@@ -53,14 +53,14 @@ The system SHALL show on Energy & EV the per-month amount of the energy contract
 
 ```meta
 type: requirement
-related: [.devbook/domain/finance/features.energy.md#monthly-payment, .devbook/domain/finance/domain.md#cost-category, .devbook/domain/finance/domain.year-summary.md#year-summary]
+related: [.devbook/domain/finance/features.energy.md#monthly-payment, .devbook/domain/finance/domain.cost-category.md#cost-category, .devbook/domain/finance/domain.year-summary.md#year-summary]
 ```
 
-The system SHALL chart on Energy & EV, for each year on record, the per-month amount of the cost category Energy and water.
+The system SHALL chart on Energy & EV, for each year on record, the per-month amount of the cost category that holds energy and water.
 
 #### Scenario: Several years on record
 
-- **Given** months of several years with a fixed cost for Energy and water
+- **Given** months of several years with a fixed cost in the category that holds energy and water
 - **When** I open Energy & EV
 - **Then** the chart shows one per-month amount for each year
 
@@ -237,3 +237,18 @@ The system SHALL name with the comparison the day net metering ends, as the rule
 - **When** I open Energy & EV
 - **Then** the page names the day net metering ends
 - **And** it says that charging on the own solar surplus is then worth more than returning it
+
+### Requirement: A provisional tax year is named with the comparison
+
+```meta
+type: requirement
+related: [.devbook/domain/finance/features.energy.md#end-of-net-metering, .devbook/domain/finance/domain.tax-year.md#figure-status, .devbook/domain/finance/domain.charging-comparison.invariants.md#invariant-a-comparison-of-a-provisional-tax-year-is-provisional, .devbook/domain/finance/tax-years.md]
+```
+
+The system SHALL say with the charging comparison that it is provisional while a tax year whose energy rule it uses is provisional.
+
+#### Scenario: A provisional tax year
+
+- **Given** a comparison that uses the energy rule of a provisional tax year
+- **When** I open Energy & EV
+- **Then** the comparison is marked as provisional

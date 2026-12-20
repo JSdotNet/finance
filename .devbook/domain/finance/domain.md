@@ -4,13 +4,17 @@
 type: domain
 ```
 
-> What more than one part of the model shares: value objects, enums, and the terms that have
-> no chapter of their own. Each aggregate and domain service has its own page, with its rules
+> What more than one part of the model shares: value objects, and the terms that have no
+> chapter of their own. Each aggregate and domain service has its own page, with its rules
 > on the invariants page beside it.
 
 | Page | Kind | Holds |
 |---|---|---|
 | [Month](domain.month.md#month) | Aggregate | One calendar month of income and expenses, and its state. |
+| [Month Figures](domain.month-figures.md#month-figures) | Domain service | A month's fixed costs per category, from transactions, subscriptions, and loans. |
+| [Transaction](domain.transaction.md#transaction) | Aggregate | One line of a bank account, with its cost category or none. |
+| [Transaction Import](domain.transaction-import.md#transaction-import) | Domain service | Records the lines of a bank file, skips duplicates, and applies the rules. |
+| [Cost Category](domain.cost-category.md#cost-category) | Aggregate | One group the person files costs under, with its categorisation rules. |
 | [Year Summary](domain.year-summary.md#year-summary) | Domain service | The figures of a year, derived from its months. |
 | [Monthly Checklist](domain.monthly-checklist.md#monthly-checklist) | Domain service | The steps of the open month, in order. |
 | [Account](domain.account.md#account) | Aggregate | A bank account, sub-account, or payment card of the person, with its balance and buffer. |
@@ -81,33 +85,6 @@ they sort by time.
 A [Month](domain.month.md#month) is identified by its Year Month. Other aggregates use it to
 say in which month something falls.
 
-## Shared Enums
-
-```meta
-type: shared-enums
-related: [.devbook/domain/finance/domain.invariants.md#shared-enums]
-```
-
-> Enums used by more than one aggregate in this bounded context.
-
-### Cost Category
-
-```meta
-type: enum
-aliases: [CostCategory, Category]
-```
-
-The group a [fixed cost](domain.month.md#fixed-cost) belongs to. The year view lists the categories in
-this order.
-
-| Value | Meaning |
-|---|---|
-| Mortgage | The monthly payment on the home loan. |
-| Insurance | Insurance premiums. |
-| Energy and water | The energy and water bills. |
-| Local taxes | Taxes charged by local government. |
-| Subscriptions, loans and other | Subscriptions, other loan payments, and every fixed cost no other category holds. |
-
 ## Ubiquitous Language
 
 ```meta
@@ -160,15 +137,16 @@ What a month's income leaves after its fixed costs, living budget, and invest tr
 Finance derives it and never records it. The exact sum is the invariant
 [Financial room follows from the month's figures](domain.month.invariants.md#invariant-financial-room-follows-from-the-months-figures).
 
-### Rise Threshold
+### Forecast Month
 
 ```meta
 type: term
-related: [.devbook/domain/finance/domain.year-summary.md#year-summary]
+aliases: [Forecast, Projected month]
+related: [.devbook/domain/finance/domain.year-summary.md#year-summary, .devbook/domain/finance/features.months.md#forecast-months]
 ```
 
-The percentage a cost category's per-month amount has to rise on the year before, for the
-year view to mark it.
+A month after the open month, as a chart draws it. It is a projection from the months on
+record. Finance stores, opens, and closes none.
 
 ### Booked
 
@@ -204,11 +182,11 @@ its price jumped.
 
 ```meta
 type: term
-related: [.devbook/domain/finance/domain.subscription.md#subscription, .devbook/domain/finance/domain.subscription.invariants.md#invariant-a-price-jump-is-a-rise-above-a-threshold]
+related: [.devbook/domain/finance/domain.subscription.md#subscription, .devbook/domain/finance/domain.subscription.invariants.md#invariant-a-price-jump-is-a-rise-above-the-rise-threshold, .devbook/domain/finance/context.md#rise-threshold]
 ```
 
-A rise of a subscription's per-month amount on the year before that is large enough to need
-the person's attention.
+A rise of a subscription's per-month amount on the year before by more than the
+[rise threshold](context.md#rise-threshold).
 
 ### Cashback
 
@@ -604,3 +582,22 @@ related: [.devbook/domain/finance/features.months.md#first-import]
 ```
 
 The state of Finance before anything is imported. No month exists yet.
+
+### Uncategorised
+
+```meta
+type: term
+related: [.devbook/domain/finance/domain.transaction.md#transaction, .devbook/domain/finance/features.transactions.md#manual-pick]
+```
+
+Said of a transaction that holds no cost category yet. It waits for the person to pick one.
+
+### Duplicate
+
+```meta
+type: term
+related: [.devbook/domain/finance/domain.transaction-import.md#transaction-import, .devbook/domain/finance/domain.transaction-import.invariants.md#invariant-a-duplicate-line-records-no-transaction]
+```
+
+A line of a bank file that is on record already as a transaction. An import skips it and
+counts it.

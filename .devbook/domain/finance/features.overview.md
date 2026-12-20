@@ -55,10 +55,12 @@ next loan payoff. Each entry names its area and an amount.
 
 ```meta
 type: sub-feature
-related: [.devbook/domain/finance/features.months.md#monthly-checklist]
+related: [.devbook/domain/finance/features.months.md#monthly-checklist, .devbook/design/typography-and-layout.md#layout-grid-and-breakpoints]
 demo: [.devbook/design/finance-app.demo.html#flow, .devbook/design/finance-app.demo.html#plan]
 ```
 
-In the grouped navigation, Monthly and Planning each gather the screens of one group. Such a
-page shows a tile per screen with a key figure of that screen, so the person sees the group
-at one glance.
+Finance groups its screens under Overview, Monthly, Wealth, and Planning. Monthly and
+Planning each open on a page that gathers the screens of the group. That page shows a tile
+per screen with a key figure of that screen, so the person sees the group at one glance. How
+the navigation is laid out is in
+[Layout Grid and Breakpoints](../../design/typography-and-layout.md#layout-grid-and-breakpoints).

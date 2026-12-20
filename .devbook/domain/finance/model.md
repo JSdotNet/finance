@@ -74,6 +74,58 @@ classDiagram
   either.
 - A loan stands alone. No other aggregate refers to it.
 
+## Transactions and cost categories
+
+```mermaid
+classDiagram
+    class Transaction {
+        <<aggregate>>
+    }
+    class CostCategory {
+        <<aggregate>>
+    }
+    class Account {
+        <<aggregate>>
+    }
+    class Month {
+        <<aggregate>>
+    }
+    class Subscription {
+        <<aggregate>>
+    }
+    class Loan {
+        <<aggregate>>
+    }
+    class TransactionImport {
+        <<domain service>>
+    }
+    class MonthFigures {
+        <<domain service>>
+    }
+
+    Transaction ..> Account : booked on, by id
+    Transaction ..> CostCategory : filed under, by id
+    Month ..> CostCategory : fixed cost per category, by id
+    TransactionImport ..> Transaction : records the new lines
+    TransactionImport ..> CostCategory : reads the rules
+    MonthFigures ..> Transaction : reads the transactions of a month
+    MonthFigures ..> Subscription : reads the active subscriptions
+    MonthFigures ..> Loan : reads the running loans
+    MonthFigures ..> Month : works out the fixed costs
+```
+
+- [Transaction](model.transaction.md) and [Cost Category](model.cost-category.md) each have
+  a model page with their structure.
+- [Transaction Import](domain.transaction-import.md#transaction-import) is the one service
+  that creates transactions. It reads the rules of the cost categories and changes none.
+- [Month Figures](domain.month-figures.md#month-figures) reads the transactions, the
+  subscriptions, and the loans, and works out the fixed cost per category of the open
+  month. It records nothing of its own.
+- A transaction, and each fixed cost of a month, name a cost category by id. A cost category
+  knows nothing of either, so renaming one changes no reference.
+- A transaction holds no month and no subscription or loan. Which month it counts in, and
+  which payment it books, is worked out by Month Figures.
+
 ## Investments and crypto
 
 ```mermaid
@@ -150,6 +202,9 @@ classDiagram
     class Month {
         <<aggregate>>
     }
+    class Transaction {
+        <<aggregate>>
+    }
 
     PayEstimate ..> TaxYear : reads the rules of one year
     PayEstimate ..> Month : reads the net income of today
@@ -161,6 +216,7 @@ classDiagram
     AnnuityDeduction ..> AnnuityRoom : reads this year and earlier years
     AnnuityDeduction ..> TaxYear : reads the rules of one year
     AnnuityDeduction ..> PayEstimate : asks for the taxable wage
+    AnnuityDeduction ..> Transaction : reads the deposits of a year
 ```
 
 - [Tax Year](model.tax-year.md), [Pension Entitlement](model.pension-entitlement.md), and
@@ -169,6 +225,8 @@ classDiagram
   [Annuity Deduction](domain.annuity-deduction.md#annuity-deduction) read and record
   nothing.
 - An annuity room and its tax year share a year. Neither holds the other.
+- An annuity room holds no deposit. Annuity Deduction reads the deposits of a year from the
+  bank [transactions](model.transaction.md).
 - A pension annuity is an [Investment Account](model.investment-account.md) of the kind
   Pension annuity. Pension reads it by its id.
 - [Pay Estimate](domain.pay-estimate.md#pay-estimate) reads one tax year and records
@@ -312,8 +370,10 @@ classDiagram
   because every class would have one.
 - Aggregates refer to each other by id only. Another aggregate that needs a month holds its
   [Year Month](domain.md#year-month), and not the month itself.
-- A domain service reads aggregates and asks other services. Only
-  [Price Refresh](domain.price-refresh.md#price-refresh) changes an aggregate.
+- A domain service reads aggregates and asks other services. Two change an aggregate:
+  [Price Refresh](domain.price-refresh.md#price-refresh) adds a valuation, and
+  [Transaction Import](domain.transaction-import.md#transaction-import) records
+  transactions.
 - A figure that is derived is a method on its model page, and not a field.
 - A model page lists the values of an enum only where there are few. The other values are on
   the enum's own chapter.

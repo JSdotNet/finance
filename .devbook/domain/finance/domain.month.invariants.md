@@ -50,7 +50,7 @@ Enforced at: Reopen()
 
 ```meta
 type: invariant
-related: [.devbook/domain/finance/domain.md#cost-category]
+related: [.devbook/domain/finance/domain.cost-category.md#cost-category]
 ```
 
 A month holds at most one fixed cost for each cost category, so setting a category's amount
@@ -87,18 +87,7 @@ Enforced at: all mutations
 type: invariant
 ```
 
-At most one month is in the state Open, so reopening a month and opening a forecast month
+At most one month is in the state Open, so starting a new month and reopening a closed one
 both depend on the state of the others.
-
-Enforced at: open
-
-### Invariant: A forecast month takes its regular figures from the open month
-
-```meta
-type: invariant
-```
-
-A forecast month's net income, fixed costs, living budget, and invest transfer equal those of
-the open month until the forecast month opens.
 
 Enforced at: open

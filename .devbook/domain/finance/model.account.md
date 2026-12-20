@@ -32,5 +32,5 @@ classDiagram
   appears in no buffer table.
 - How far the buffer is filled is a method, because it follows from the balance and the
   buffer.
-- An account knows nothing of the subscriptions paid from it, or of the savings goals linked
-  to it. Those name the account by id.
+- An account knows nothing of the subscriptions paid from it, of the savings goals linked to
+  it, or of the transactions booked on it. Those name the account by id.

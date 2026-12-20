@@ -64,6 +64,18 @@ Provisional is replaced.
 
 Enforced at: open
 
+### Invariant: A tax year is provisional while one of its figures is
+
+```meta
+type: invariant
+related: [.devbook/domain/finance/domain.tax-year.md#figure-status, .devbook/domain/finance/tax-years.md]
+```
+
+A tax year is provisional exactly when at least one of its figures has the status
+Provisional.
+
+Enforced at: IsProvisional()
+
 ### Invariant: The person changes no figure of a tax year
 
 ```meta

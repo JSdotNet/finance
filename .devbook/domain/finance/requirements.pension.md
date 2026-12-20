@@ -17,12 +17,16 @@ related: [.devbook/domain/finance/features.pension.md#pension]
 > [Annuity Deduction](domain.annuity-deduction.invariants.md#annuity-deduction). Every rate,
 > formula, and deadline belongs to a tax year, and its value and source are on
 > [Tax Years](tax-years.md).
+>
+> The import of the pension overview waits on the format of the download, which is not
+> settled. Until it is, neither that import nor the scheme inputs of the annuity room that
+> come from it can be built.
 
 ### Requirement: The pension overview is imported from a file
 
 ```meta
 type: requirement
-related: [.devbook/domain/finance/features.pension.md#pension-overview-import, .devbook/domain/finance/domain.pension-entitlement.md#pension-entitlement, .devbook/arc42/05-building-block-view.md#integration-seam]
+related: [.devbook/domain/finance/features.pension.md#pension-overview-import, .devbook/domain/finance/domain.pension-entitlement.md#pension-entitlement, .devbook/domain/finance/domain.pension-entitlement.invariants.md#invariant-an-import-sets-the-figures-of-an-entitlement-together, .devbook/domain/finance/domain.annuity-room.invariants.md#invariant-the-scheme-inputs-come-from-the-imported-pension-overview, .devbook/arc42/05-building-block-view.md#integration-seam]
 ```
 
 The system SHALL let the person import the pension overview they downloaded at mijnpensioenoverzicht.nl, which sets the pension entitlements and the day their figures hold for.
@@ -33,6 +37,27 @@ The system SHALL let the person import the pension overview they downloaded at m
 - **When** I import my pension overview file
 - **Then** the funds table lists the pensions from the file
 - **And** the page shows the day the figures hold for
+
+### Requirement: The pension overview sets the scheme inputs of the annuity room
+
+```meta
+type: requirement
+related: [.devbook/domain/finance/features.pension.md#pension-overview-import, .devbook/domain/finance/features.pension.md#annuity-room, .devbook/domain/finance/domain.annuity-room.invariants.md#invariant-the-scheme-inputs-come-from-the-imported-pension-overview]
+```
+
+The system SHALL take the scheme kind of an annuity room, and its factor A or pension premiums paid, from the pension overview the person imported.
+
+#### Scenario: A scheme under the old pension rules
+
+- **Given** a pension overview that gives a scheme under the old pension rules with its factor A
+- **When** I import that pension overview
+- **Then** the annuity room holds that scheme kind and that factor A
+
+#### Scenario: A scheme under the new pension law
+
+- **Given** a pension overview that gives a scheme under the new pension law with the premiums paid
+- **When** I import that pension overview
+- **Then** the annuity room holds that scheme kind and those premiums
 
 ### Requirement: The pensions are listed
 
@@ -236,6 +261,28 @@ The system SHALL show on Pension the annuity room left for the deduction year an
 
 Proved by: scenarios.md#pension-shows-the-room-left-and-the-expected-refund
 
+### Requirement: The deposits of the year come from the bank transactions
+
+```meta
+type: requirement
+related: [.devbook/domain/finance/features.pension.md#annuity-room, .devbook/domain/finance/features.transactions.md#bank-import, .devbook/domain/finance/domain.annuity-deduction.invariants.md#invariant-the-deposits-of-a-year-are-its-bank-transactions-into-a-pension-annuity]
+```
+
+The system SHALL count as deposited in a deduction year the imported bank transactions of that year that are categorised as a deposit into a pension annuity.
+
+#### Scenario: A deposit is imported
+
+- **Given** an annuity room with room left for this year
+- **And** an imported transaction of this year that is categorised as a deposit into a pension annuity
+- **When** I open Pension
+- **Then** the room left is lower by the amount of that transaction
+
+#### Scenario: A transaction of another category
+
+- **Given** an imported transaction of this year that is not categorised as a deposit into a pension annuity
+- **When** I open Pension
+- **Then** the room left does not count that transaction
+
 ### Requirement: The refund runs through the brackets
 
 ```meta
@@ -282,6 +329,27 @@ The system SHALL say with the tax refund that it is an estimate, and name the ta
 - **Given** a planned deposit with an estimated refund
 - **When** I open Pension
 - **Then** the refund is marked as an estimate and names its tax year
+
+### Requirement: A provisional tax year is named with the room and the refund
+
+```meta
+type: requirement
+related: [.devbook/domain/finance/features.pension.md#tax-refund-estimate, .devbook/domain/finance/domain.tax-year.md#figure-status, .devbook/domain/finance/domain.annuity-deduction.invariants.md#invariant-a-refund-of-a-provisional-tax-year-is-provisional, .devbook/domain/finance/tax-years.md]
+```
+
+The system SHALL say with the annuity room and the tax refund that they are provisional while the tax year whose rules they use is provisional.
+
+#### Scenario: A provisional tax year
+
+- **Given** an annuity room whose tax year is provisional
+- **When** I open Pension
+- **Then** the room and the refund are each marked as provisional
+
+#### Scenario: A final tax year
+
+- **Given** an annuity room whose tax year holds final figures only
+- **When** I open Pension
+- **Then** neither the room nor the refund is marked as provisional
 
 ### Requirement: The page shows the deposit deadline
 

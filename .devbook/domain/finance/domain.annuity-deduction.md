@@ -9,12 +9,14 @@ type: domain
 ```meta
 type: domain-service
 aliases: [AnnuityDeduction, Lijfrenteaftrek]
-related: [.devbook/domain/finance/domain.annuity-deduction.invariants.md#annuity-deduction, .devbook/domain/finance/domain.annuity-room.md#annuity-room, .devbook/domain/finance/domain.tax-year.md#tax-year, .devbook/domain/finance/domain.pay-estimate.md#pay-estimate, .devbook/domain/finance/features.pension.md#pension, .devbook/domain/finance/tax-years.md]
+related: [.devbook/domain/finance/domain.annuity-deduction.invariants.md#annuity-deduction, .devbook/domain/finance/domain.annuity-room.md#annuity-room, .devbook/domain/finance/domain.tax-year.md#tax-year, .devbook/domain/finance/domain.pay-estimate.md#pay-estimate, .devbook/domain/finance/domain.transaction.md#transaction, .devbook/domain/finance/features.pension.md#pension, .devbook/domain/finance/tax-years.md]
 ```
 
 ```mermaid
 flowchart LR
-    R[Annuity room of the year] --> D[Deductible part of a deposit]
+    T[Bank transactions of the year] --> P[Deposited so far]
+    P --> D[Deductible part of a deposit]
+    R[Annuity room of the year] --> D
     E[Annuity rooms of earlier years] --> V[Reserve room]
     V --> D
     D --> F[Refund estimate]
@@ -29,9 +31,11 @@ the year sits on one [Annuity Room](domain.annuity-room.md#annuity-room), the
 [Tax Year](domain.tax-year.md#tax-year). The sum spans all three, so it is a service.
 
 It records nothing. Its refund is an estimate, and the tax return decides the real amount.
+A refund made with a provisional tax year is provisional too.
 
 | It derives | From |
 |---|---|
+| Deposited | The imported bank [transactions](domain.transaction.md#transaction) of the deduction year that are deposits into a pension annuity. |
 | [Reserve room](domain.md#reserve-room) | The room left of the earlier years the tax year names, up to its maximum. |
 | Deductible part of a deposit | The deposit against the room left of the year plus the reserve room. |
 | Refund | The box 1 tax on the year's taxable income with the deposit deducted and without. |

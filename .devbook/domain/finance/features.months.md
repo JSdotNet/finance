@@ -8,7 +8,7 @@ type: features
 
 ```meta
 type: feature
-related: [.devbook/domain/finance/requirements.months.md#months, .devbook/domain/finance/domain.month.md#month, .devbook/domain/finance/domain.year-summary.md#year-summary, .devbook/domain/finance/domain.monthly-checklist.md#monthly-checklist, .devbook/domain/finance/scenarios.md#close-the-month, .devbook/domain/finance/scenarios.md#a-month-with-holiday-pay, .devbook/domain/finance/scenarios.md#nothing-imported-yet]
+related: [.devbook/domain/finance/requirements.months.md#months, .devbook/domain/finance/domain.month.md#month, .devbook/domain/finance/domain.year-summary.md#year-summary, .devbook/domain/finance/domain.monthly-checklist.md#monthly-checklist, .devbook/domain/finance/features.transactions.md#transactions, .devbook/domain/finance/scenarios.md#close-the-month, .devbook/domain/finance/scenarios.md#a-month-with-holiday-pay, .devbook/domain/finance/scenarios.md#nothing-imported-yet]
 demo: [.devbook/design/finance-app.demo.html#overview, .devbook/design/finance-app.demo.html#cashflow, .devbook/design/finance-app.demo.html#cashflow-months, .devbook/design/finance-app.demo.html#flow]
 ```
 
@@ -32,23 +32,27 @@ it is done. The years then stand side by side, so a cost that creeps up shows.
 
 ```meta
 type: sub-feature
+related: [.devbook/domain/finance/features.transactions.md#bank-import]
 demo: [.devbook/design/finance-app.demo.html#overview/empty?flags=first-run, .devbook/design/finance-app.demo.html#overview/import, .devbook/design/finance-app.demo.html#walkthrough/nothing-imported-yet]
 ```
 
 Before anything is imported, the overview offers two ways in. The person imports their own
-Monthly.xlsx workbook once, or a CSV file their bank exported. After that the screens show the
-imported months, and the overview keeps the bank CSV import.
+Monthly.xlsx workbook once, which brings the months kept so far. Or the person imports a CSV
+file their bank exported, which brings transactions. After that the overview keeps the
+[bank import](features.transactions.md#bank-import).
 
 ### Month figures
 
 ```meta
 type: sub-feature
+related: [.devbook/domain/finance/features.transactions.md#fixed-costs-per-category]
 demo: [.devbook/design/finance-app.demo.html#overview/kpis, .devbook/design/finance-app.demo.html#overview/split, .devbook/design/finance-app.demo.html#cashflow-months/months]
 ```
 
 The overview shows the year's key figures per month, and how the net income divides over the
 cost categories, the living budget, the invest transfer, and the free room. Income & expenses
-lists every month of the year with its figures and its state.
+lists the months on record of the year with their figures and their state. The fixed costs
+per category follow from the month's transactions, subscriptions, and loans.
 
 ### Extra income
 
@@ -65,12 +69,13 @@ stands out in the room chart, and a note under the chart says why.
 
 ```meta
 type: sub-feature
-demo: [.devbook/design/finance-app.demo.html#overview/room-chart, .devbook/design/finance-app.demo.html#cashflow-months/months]
+related: [.devbook/domain/finance/domain.md#forecast-month, .devbook/domain/finance/domain.year-summary.md#year-summary]
+demo: [.devbook/design/finance-app.demo.html#overview/room-chart]
 ```
 
-The months after the open month show what the person expects. The room chart draws them
-lighter than the actual months, and the month table marks them as forecast, so an
-expectation is not read as a fact.
+The room chart also draws the months after the open month, as a forecast. It draws them
+lighter than the actual months, so a projection is not read as a fact. A forecast month
+exists in the chart only: it is not on record, and the month table lists none.
 
 ### Close and reopen a month
 
@@ -100,9 +105,11 @@ own steps to the list.
 
 ```meta
 type: sub-feature
+setting: [.devbook/domain/finance/context.md#rise-threshold]
 demo: [.devbook/design/finance-app.demo.html#cashflow/in-vs-out, .devbook/design/finance-app.demo.html#cashflow/categories, .devbook/design/finance-app.demo.html#cashflow/room-row]
 ```
 
 Income & expenses sets the years side by side: net income, each cost category, living budget,
 invest transfer, and financial room per month, with the extra income and the room per year
-below. A cost category that rose sharply on the year before carries a mark.
+below. A cost category that rose on the year before by more than the person's rise threshold
+carries a mark.

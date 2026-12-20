@@ -28,6 +28,29 @@ Every rate, cap, and tax credit in one estimate comes from the same tax year.
 
 Enforced at: Estimate()
 
+### Invariant: An estimate of a provisional tax year is provisional
+
+```meta
+type: invariant
+related: [.devbook/domain/finance/domain.tax-year.invariants.md#invariant-a-tax-year-is-provisional-while-one-of-its-figures-is, .devbook/domain/finance/tax-years.md]
+```
+
+An estimate made with the rules of a provisional tax year is itself provisional.
+
+Enforced at: Estimate()
+
+### Invariant: A lease car holds its month of first admission
+
+```meta
+type: invariant
+related: [.devbook/domain/finance/domain.pay-estimate.md#lease-car, .devbook/domain/finance/domain.md#first-admission]
+```
+
+A lease car always holds a month of first admission, because the bijtelling rate and the cap
+follow from it and from the tax year.
+
+Enforced at: constructor (Lease Car)
+
 ### Invariant: An electric car takes the reduced rate up to the cap
 
 ```meta

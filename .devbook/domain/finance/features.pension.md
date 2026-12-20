@@ -39,7 +39,8 @@ demo: [.devbook/design/finance-app.demo.html#pension]
 ```
 
 The person downloads their pension overview at mijnpensioenoverzicht.nl and imports the file.
-The funds, their amounts, and the day the figures hold for come from it.
+The funds, their amounts, and the day the figures hold for come from it. So do the facts the
+annuity room needs: the kind of pension scheme, and factor A or the premiums paid.
 
 ### Funds and state pension
 
@@ -79,13 +80,14 @@ the pension date, with a range and the amount paid in.
 
 ```meta
 type: sub-feature
-related: [.devbook/domain/finance/tax-years.md, .devbook/domain/finance/domain.annuity-room.md#annuity-room]
+related: [.devbook/domain/finance/tax-years.md, .devbook/domain/finance/domain.annuity-room.md#annuity-room, .devbook/domain/finance/features.transactions.md#bank-import]
 demo: [.devbook/design/finance-app.demo.html#pension/jaarruimte, .devbook/design/finance-app.demo.html#pension/jaarruimte-kpi]
 ```
 
 The page shows the annuity room of the deduction year, what is left of it, and the deposit
 the person plans. The room follows from the income and the pension accrual of the year
-before, by the formula that fits the person's pension scheme.
+before, by the formula that fits the person's pension scheme. What was deposited this year
+comes from the imported bank transactions.
 
 ### Reserve room
 
@@ -108,7 +110,8 @@ demo: [.devbook/design/finance-app.demo.html#pension/jaarruimte, .devbook/design
 
 Beside the planned deposit stands the tax refund it is expected to bring. Finance works the
 refund out through the box 1 brackets of the deduction year, so a deposit that crosses a
-bracket counts at two rates. The page names the tax year and says the figure is an estimate.
+bracket counts at two rates. The page names the tax year, and says the figure is an estimate
+and whether that year is provisional.
 
 ### Deposit deadline
 

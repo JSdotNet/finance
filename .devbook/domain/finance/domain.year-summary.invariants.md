@@ -26,15 +26,16 @@ A year's total of a figure equals the sum of that figure over the months of that
 
 Enforced at: Summarise()
 
-### Invariant: A year total counts forecast months
+### Invariant: A year total counts no forecast month
 
 ```meta
 type: invariant
+related: [.devbook/domain/finance/domain.md#forecast-month]
 ```
 
-A year's total includes the figures of that year's forecast months.
+A year's total counts the months on record only, and no forecast month.
 
-Enforced at: open
+Enforced at: Summarise()
 
 ### Invariant: A per-month amount is the mean of the year's months
 
@@ -51,9 +52,43 @@ Enforced at: open
 
 ```meta
 type: invariant
-related: [.devbook/domain/finance/domain.md#rise-threshold]
+related: [.devbook/domain/finance/context.md#rise-threshold]
 ```
 
-The rise threshold is one percentage, the same for every cost category and every year.
+The rise threshold is the one percentage the person set, the same for every cost category
+and every year.
+
+Enforced at: Summarise()
+
+### Invariant: A default rise threshold holds until the person sets one
+
+```meta
+type: invariant
+related: [.devbook/domain/finance/context.md#rise-threshold]
+```
+
+While the person has set no rise threshold, the default of Finance applies.
+
+Enforced at: open
+
+### Invariant: A forecast month is never a month on record
+
+```meta
+type: invariant
+related: [.devbook/domain/finance/domain.md#forecast-month, .devbook/domain/finance/domain.month.md#month-state]
+```
+
+A forecast month is worked out for a chart, and Finance stores, opens, and closes none.
+
+Enforced at: Forecast()
+
+### Invariant: A forecast month follows from the months on record
+
+```meta
+type: invariant
+related: [.devbook/domain/finance/domain.md#forecast-month]
+```
+
+The figures of a forecast month are derived from the open and closed months of its year.
 
 Enforced at: open

@@ -9,7 +9,7 @@ type: domain
 ```meta
 type: domain-service
 aliases: [YearSummary, Year view]
-related: [.devbook/domain/finance/domain.year-summary.invariants.md#year-summary, .devbook/domain/finance/domain.month.md#month, .devbook/domain/finance/features.months.md#year-view]
+related: [.devbook/domain/finance/domain.year-summary.invariants.md#year-summary, .devbook/domain/finance/domain.month.md#month, .devbook/domain/finance/features.months.md#year-view, .devbook/domain/finance/features.months.md#forecast-months, .devbook/domain/finance/context.md#rise-threshold]
 ```
 
 ```mermaid
@@ -19,13 +19,16 @@ flowchart LR
     M --> T[Year totals]
     P --> C[Change on the year before]
     C --> R[Rise mark per cost category]
+    M --> F[Forecast months for a chart]
 ```
 
 Year Summary derives the figures of one year from that year's
 [months](domain.month.md#month), and sets them beside the other years. No single month can
 answer a question about a year, so the derivation does not belong on the aggregate.
 
-It records nothing. Every figure it gives is worked out again from the months.
+It records nothing. Every figure it gives is worked out again from the months. That holds
+for a [forecast month](domain.md#forecast-month) too: it is a projection for a chart, and
+never a month on record.
 
 | It derives | From |
 |---|---|
@@ -33,7 +36,8 @@ It records nothing. Every figure it gives is worked out again from the months.
 | Extra income per kind | The extra income of the year's months. |
 | Year total | The sum of a figure over the year's months. |
 | Change | A per-month amount against the year before, or against the first year on record. |
-| Rise mark | A cost category whose change on the year before is above the [rise threshold](domain.md#rise-threshold). |
+| Rise mark | A cost category whose change on the year before is above the person's [rise threshold](context.md#rise-threshold). |
+| Forecast month | The months of the year after the open month, projected from the months on record. |
 
 Invocation semantics: query/composition-oriented. The overview and Income & expenses ask it
 whenever they show a year.

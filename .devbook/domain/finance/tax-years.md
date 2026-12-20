@@ -287,10 +287,16 @@ and the method. The rates themselves are data.
 
 ## 2027
 
+> **Provisional.** Every value in this section is provisional until it is checked against
+> the text published in the Staatsblad, the Dutch bulletin of acts. An estimate that uses a
+> 2027 value says that it is provisional.
+
 The 2027 values are those of the tax plan the Senate adopted on
 [15 December 2026](https://www.eerstekamer.nl/wetsvoorstel/37022_belastingplan_2027).
 
 ### Box 1 2027
+
+Provisional, as [2027](#2027) says.
 
 The rates hold for a person under the state pension age.
 
@@ -302,6 +308,8 @@ The rates hold for a person under the state pension age.
 | National insurance inside bracket 1 | 27.65 points of the rate: AOW 17.90, Anw 0.10, and Wlz 9.65. | [Payroll tables 2027](https://download.belastingdienst.nl/belastingdienst/docs/bijlage-nieuwsbrief-loonheffingen-2027-lh2091b71fd.pdf) |
 
 ### Tax credits 2027
+
+Provisional, as [2027](#2027) says.
 
 | Rule | Value | Source |
 |---|---|---|
@@ -315,6 +323,8 @@ The rates hold for a person under the state pension age.
 | Labour tax credit, income it is measured on | Labour income. | [Belastingdienst](https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/heffingskortingen) |
 
 ### Company car 2027
+
+Provisional, as [2027](#2027) says.
 
 Above the cap in a row, the general rate of 22% applies. The rules on the list value, the
 own contribution, and the 60 months are those of [Company car 2026](#company-car-2026).
@@ -337,11 +347,15 @@ A zero-emission car first admitted from 2028 gets no reduced rate, per
 
 ### From gross to net 2027
 
+Provisional, as [2027](#2027) says.
+
 | Rule | Value | Source |
 |---|---|---|
 | Health insurance levy | The employer pays it: 6.27% up to a wage of EUR 82,543. It is not withheld from net pay. | [Payroll tables 2027](https://download.belastingdienst.nl/belastingdienst/docs/bijlage-nieuwsbrief-loonheffingen-2027-lh2091b71fd.pdf) |
 
 ### Annuity deduction 2027
+
+Provisional, as [2027](#2027) says.
 
 | Rule | Value | Source |
 |---|---|---|
@@ -352,6 +366,8 @@ A zero-emission car first admitted from 2028 gets no reduced rate, per
 | Deadline | A deposit is deducted in the year it is paid, so by 31 December. | [Belastingdienst](https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/uitgaven_voor_inkomensvoorzieningen) |
 
 ### State pension 2027
+
+Provisional, as [2027](#2027) says.
 
 | Rule | Value | Source |
 |---|---|---|
@@ -366,6 +382,8 @@ A zero-emission car first admitted from 2028 gets no reduced rate, per
 
 ### Net metering 2027
 
+Provisional, as [2027](#2027) says.
+
 | Rule | Value | Source |
 |---|---|---|
 | End of net metering | Net metering ends on 1 January 2027, in one step and with no phase-out. | [Rijksoverheid](https://www.rijksoverheid.nl/themas/klimaat-milieu-en-natuur/energie-thuis/salderingsregeling), [Staatsblad 2025, 17](https://zoek.officielebekendmakingen.nl/stb-2025-17.html) |
@@ -378,6 +396,8 @@ A zero-emission car first admitted from 2028 gets no reduced rate, per
 | Tax on power from the supplier | Energy tax and VAT are due on all power taken from the supplier. Power used straight from the own panels is not taxed. | [ACM](https://consument.acm.nl/elektriciteit-en-gas/duurzame-energie/wat-is-salderen) |
 
 ### Energy tax 2027
+
+Provisional, as [2027](#2027) says.
 
 | Rule | Value | Source |
 |---|---|---|

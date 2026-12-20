@@ -29,11 +29,12 @@ Pay Estimate works out what a gross salary leaves net under the rules of one
 tax year and the choices in the [Pay Scenario](#pay-scenario), so the sum belongs to
 neither.
 
-It records nothing. Its result is an estimate and not a payslip.
+It records nothing. Its result is an estimate and not a payslip. An estimate made with a
+provisional tax year is provisional too.
 
 | It derives | From |
 |---|---|
-| [Bijtelling](domain.md#bijtelling) | The lease car and the tax year's [Bijtelling Rules](domain.tax-year.md#bijtelling-rule). |
+| [Bijtelling](domain.md#bijtelling) | The lease car with its month of first admission, and the tax year's [Bijtelling Rules](domain.tax-year.md#bijtelling-rule). |
 | [Taxable wage](domain.md#taxable-wage) | The gross salary, the bijtelling less the own contribution, and the pension contribution. |
 | Holiday pay | The gross salary and the tax year's holiday pay minimum. |
 | Tax | The taxable wage of the year, through the box 1 brackets, less the tax credits. |

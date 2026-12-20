@@ -108,4 +108,4 @@ demo: [.devbook/design/finance-app.demo.html#energy/ev-compare]
 
 Net metering sets returned electricity against used electricity, and the law ends it on a
 fixed day. The page names that day, and says that charging on the own solar surplus is then
-worth more than returning it.
+worth more than returning it. While the rules of that year are provisional, the page says so.

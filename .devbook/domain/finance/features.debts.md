@@ -27,6 +27,9 @@ The person compares two ways of repaying. On the regular schedule each loan runs
 end date. With the snowball, the payment of a paid-off loan goes to the next loan, so the
 debt ends sooner. Finance only forecasts: the person makes every payment at the lender.
 
+The monthly payment of a running loan also counts in the fixed costs of the month, as
+[Transactions](features.transactions.md#fixed-costs-per-category) describes.
+
 ### Loans table
 
 ```meta

@@ -94,7 +94,7 @@ demo: [.devbook/design/finance-app.demo.html#salary/rules]
 
 A table lists the bijtelling rules of the tax year with their percentages: the reduced rate
 for an electric car up to the cap, and the general rate above the cap and for every other
-car. The rate of an electric car follows its year of first admission.
+car. The rate and the cap follow from the car's month of first admission and the tax year.
 
 ### Estimate and its limits
 
@@ -105,4 +105,5 @@ demo: [.devbook/design/finance-app.demo.html#salary/rules]
 ```
 
 The page says that its figures are an estimate, and points the person to their payslip. The
-estimate leaves out what depends on the employer or on the rest of the tax return.
+estimate leaves out what depends on the employer or on the rest of the tax return. While the
+rules of the tax year are provisional, the page says that too.

@@ -9,7 +9,7 @@ type: domain
 ```meta
 type: aggregate
 aliases: [Contract]
-related: [.devbook/domain/finance/domain.subscription.invariants.md#subscription, .devbook/domain/finance/features.subscriptions.md#subscriptions, .devbook/domain/finance/domain.account.md#account, .devbook/domain/finance/domain.md#money, .devbook/domain/finance/tax-years.md]
+related: [.devbook/domain/finance/domain.subscription.invariants.md#subscription, .devbook/domain/finance/features.subscriptions.md#subscriptions, .devbook/domain/finance/domain.account.md#account, .devbook/domain/finance/domain.month-figures.md#month-figures, .devbook/domain/finance/context.md#rise-threshold, .devbook/domain/finance/domain.md#money, .devbook/domain/finance/tax-years.md]
 ```
 
 ```mermaid
@@ -38,6 +38,9 @@ The state is persisted. A draft is a subscription the person is still adding.
 | Change since the first year | Derived from the yearly prices. |
 | [Subscription Status](#subscription-status) | Derived for a given day. |
 | [Needs action](domain.md#needs-action) | Derived from the status. |
+
+The per-month amount of an active subscription counts in the fixed costs of the month, as
+[Month Figures](domain.month-figures.md#month-figures) works them out.
 
 Other aggregates refer to a subscription by its id only. The rules are on
 [the invariants page](domain.subscription.invariants.md#subscription).
@@ -146,4 +149,4 @@ cancelled subscription the column shows the state instead.
 | Out of contract | An energy contract ran past its end date. |
 | Monthly cancellable | A consumer subscription ran past its end date. The person can cancel it with a month's notice. |
 | Switch window open | A health insurance can be cancelled now for the coming year. |
-| Price jump | The per-month amount rose sharply on the year before. The list names that year. |
+| Price jump | The per-month amount rose on the year before by more than the [rise threshold](context.md#rise-threshold). The list names that year. |

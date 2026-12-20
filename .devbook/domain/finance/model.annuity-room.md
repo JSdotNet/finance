@@ -20,10 +20,9 @@ classDiagram
         +Money premiumsPaid
         +Money statementAmount
         +Money plannedDeposit
-        +Money deposited
         +premiumBase(taxYear) Money
         +room(taxYear) Money
-        +left(taxYear) Money
+        +left(taxYear, deposited) Money
     }
     class SchemeKind {
         <<enumeration>>
@@ -47,6 +46,10 @@ classDiagram
   [Scheme Kind](domain.annuity-room.md#scheme-kind). A room holds the one its scheme needs.
 - The premium base, the room, and the room left are methods, because they follow from the
   recorded figures and the tax year.
+- A room holds no deposit. What was deposited in a year comes from the bank transactions,
+  through [Annuity Deduction](domain.annuity-deduction.md#annuity-deduction), and the room
+  left takes it as input.
+- The scheme kind, factor A, and the premiums paid come from the imported pension overview.
 - The rooms of earlier years stay on record.
   [Annuity Deduction](domain.annuity-deduction.md#annuity-deduction) reads them for the
   reserve room.

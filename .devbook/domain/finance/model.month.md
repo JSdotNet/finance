@@ -28,12 +28,11 @@ classDiagram
     }
     class FixedCost {
         <<value object>>
-        +CostCategory category
+        +CostCategoryId category
         +Money amount
     }
     class MonthState {
         <<enumeration>>
-        Forecast
         Open
         Closed
     }
@@ -43,7 +42,7 @@ classDiagram
         TaxRefund
     }
     class CostCategory {
-        <<enumeration>>
+        <<aggregate>>
     }
     class YearMonth {
         <<value object>>
@@ -54,7 +53,7 @@ classDiagram
     Month --> YearMonth : identified by
     Month --> MonthState
     ExtraIncome --> ExtraIncomeKind
-    FixedCost --> CostCategory
+    FixedCost ..> CostCategory : by id
 ```
 
 ## Relationship notes
@@ -62,9 +61,13 @@ classDiagram
 - A month owns its [Extra Incomes](domain.month.md#extra-income) and its
   [Fixed Costs](domain.month.md#fixed-cost). They have no identity of their own and do not
   outlive the month.
-- A month holds at most one fixed cost per [Cost Category](domain.md#cost-category), and any
-  number of extra incomes.
+- A month holds at most one fixed cost per
+  [Cost Category](domain.cost-category.md#cost-category), and any number of extra incomes.
+  A fixed cost names its category by id.
 - A month is identified by its [Year Month](domain.md#year-month). Another aggregate that
   needs a month holds that value, and not the month itself.
 - Fixed costs and financial room are methods, because they are derived and not stored.
-- The values of Cost Category are on [its own chapter](domain.md#cost-category).
+- A month holds no transaction. [Month Figures](domain.month-figures.md#month-figures) works
+  out the fixed cost per category of the open month.
+- A month has no forecast state. A [forecast month](domain.md#forecast-month) is drawn by a
+  chart and is not stored.

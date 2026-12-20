@@ -20,15 +20,19 @@ the room, and the deposits of one year belong to one tax return.
 | Fact | Recorded or derived |
 |---|---|
 | Deduction year | Recorded: the year a deposit is deducted in, which identifies the room. |
-| [Scheme Kind](#scheme-kind) | Recorded: which pension rules the person's scheme fell under in the year before. |
+| [Scheme Kind](#scheme-kind) | Recorded from the imported pension overview: which pension rules the scheme fell under in the year before. |
 | Income of the year before | Recorded. |
-| [Factor A](domain.md#factor-a) | Recorded, for a scheme under the old pension rules. |
-| Pension premiums paid | Recorded, for a scheme under the new pension law. |
+| [Factor A](domain.md#factor-a) | Recorded from the imported pension overview, for a scheme under the old pension rules. |
+| Pension premiums paid | Recorded from the imported pension overview, for a scheme under the new pension law. |
 | Amount on the pension statement | Recorded, for a scheme whose premium rises with age. |
 | Planned deposit | Recorded: what the person means to deposit before the deadline. |
-| Deposited | Recorded: what the person paid into pension annuities in the deduction year. |
-| [Premium base](domain.md#premium-base), room, and room left | Derived, with the [Annuity Rule](domain.tax-year.md#annuity-rule) of the tax year. |
-| [Reserve room](domain.md#reserve-room), refund, and deadline | Derived by [Annuity Deduction](domain.annuity-deduction.md#annuity-deduction). |
+| [Premium base](domain.md#premium-base) and room | Derived, with the [Annuity Rule](domain.tax-year.md#annuity-rule) of the tax year. |
+| Room left | Derived from the room and what was deposited in the deduction year. |
+| Deposited, [reserve room](domain.md#reserve-room), refund, and deadline | Derived by [Annuity Deduction](domain.annuity-deduction.md#annuity-deduction). |
+
+The deposits are not typed in. They are the imported bank
+[transactions](domain.transaction.md#transaction) of the year that go into a pension
+annuity.
 
 The formulas and their values are those of the tax year, in
 [Annuity deduction 2026](tax-years.md#annuity-deduction-2026). The rules are on

@@ -194,6 +194,27 @@ Proved by: scenarios.md#the-subscriptions-that-need-action-are-found
 - **When** I open Subscriptions
 - **Then** the needs-action count is zero
 
+### Requirement: A rise above the rise threshold shows as a price jump
+
+```meta
+type: requirement
+related: [.devbook/domain/finance/features.subscriptions.md#needs-action, .devbook/domain/finance/context.md#rise-threshold, .devbook/domain/finance/domain.subscription.invariants.md#invariant-a-price-jump-is-a-rise-above-the-rise-threshold]
+```
+
+The system SHALL show an active subscription with the status Price jump when its per-month amount rose on the year before by more than the person's rise threshold.
+
+#### Scenario: A rise above the threshold
+
+- **Given** an active subscription whose per-month amount rose by more than the rise threshold on the year before
+- **When** I open Subscriptions
+- **Then** the list shows that subscription with the status Price jump
+
+#### Scenario: A rise up to the threshold
+
+- **Given** an active subscription whose per-month amount rose by exactly the rise threshold on the year before
+- **When** I open Subscriptions
+- **Then** the list does not show that subscription with the status Price jump
+
 ### Requirement: The checklist carries the subscriptions that need action
 
 ```meta
