@@ -11,7 +11,7 @@ and a requirement's happy path points at the part that proves it.
 
 ```meta
 type: scenario
-related: [.devbook/domain/finance/features.months.md#months]
+related: [.devbook/domain/finance/features.months.md#months, .devbook/domain/finance/features.subscriptions.md#subscriptions]
 actor: context.md#user
 ```
 
@@ -33,8 +33,10 @@ that its figures stay as they were.
 
 ### The subscriptions that need action are found
 
+- **Given** an active subscription that is out of contract
 - **When** I open Subscriptions
-- **Then** I see the subscriptions that need action
+- **Then** the page shows how many subscriptions need action
+- **And** the list shows that subscription with the status Out of contract
 
 ### The savings goals are at hand for the financial room
 

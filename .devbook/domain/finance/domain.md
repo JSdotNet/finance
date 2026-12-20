@@ -13,6 +13,9 @@ type: domain
 | [Month](domain.month.md#month) | Aggregate | One calendar month of income and expenses, and its state. |
 | [Year Summary](domain.year-summary.md#year-summary) | Domain service | The figures of a year, derived from its months. |
 | [Monthly Checklist](domain.monthly-checklist.md#monthly-checklist) | Domain service | The steps of the open month, in order. |
+| [Account](domain.account.md#account) | Aggregate | A bank account, sub-account, or payment card of the person. |
+| [Subscription](domain.subscription.md#subscription) | Aggregate | One contract that returns, with its prices, term, and state. |
+| [Subscription Summary](domain.subscription-summary.md#subscription-summary) | Domain service | The counts and totals over every subscription. |
 
 ## Shared Value Objects
 
@@ -151,6 +154,45 @@ related: [.devbook/domain/finance/domain.monthly-checklist.md#monthly-checklist]
 
 Said of a checklist step whose money movement has taken place this month. A step that is not
 booked is to do.
+
+### First Year on Record
+
+```meta
+type: term
+related: [.devbook/domain/finance/domain.year-summary.md#year-summary, .devbook/domain/finance/domain.subscription.md#subscription]
+```
+
+The earliest year Finance holds figures for. A change "since the first year" compares with
+that year.
+
+### Needs Action
+
+```meta
+type: term
+related: [.devbook/domain/finance/domain.subscription.md#subscription, .devbook/domain/finance/domain.subscription-summary.md#subscription-summary]
+```
+
+Said of an active subscription the person has to look at, because it is out of contract or
+its price jumped.
+
+### Price Jump
+
+```meta
+type: term
+related: [.devbook/domain/finance/domain.subscription.md#subscription, .devbook/domain/finance/domain.subscription.invariants.md#invariant-a-price-jump-is-a-rise-above-a-threshold]
+```
+
+A rise of a subscription's per-month amount on the year before that is large enough to need
+the person's attention.
+
+### Cashback
+
+```meta
+type: term
+related: [.devbook/domain/finance/domain.account.md#account, .devbook/domain/finance/domain.subscription-summary.md#subscription-summary]
+```
+
+Money a payment card pays back on what the person pays with it. Finance shows it per month.
 
 ### First Run
 

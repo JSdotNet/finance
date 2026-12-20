@@ -58,6 +58,51 @@ classDiagram
     class MonthlyChecklist {
         <<domain service>>
     }
+    class Account {
+        <<aggregate>>
+        +AccountId id
+        +String name
+    }
+    class Subscription {
+        <<aggregate>>
+        +SubscriptionId id
+        +String name
+        +SubscriptionType type
+        +ContractKind kind
+        +AccountId paidFrom
+        +SubscriptionState state
+        +change() Percentage
+        +status(day) SubscriptionStatus
+        +needsAction(day) Boolean
+    }
+    class ContractTerm {
+        <<value object>>
+        +Date endDate
+        +Renewal renewal
+    }
+    class YearlyPrice {
+        <<value object>>
+        +Year year
+        +Money perMonth
+    }
+    class SubscriptionState {
+        <<enumeration>>
+        Draft
+        Active
+        Cancelled
+    }
+    class SubscriptionStatus {
+        <<enumeration>>
+    }
+    class SubscriptionType {
+        <<enumeration>>
+    }
+    class ContractKind {
+        <<enumeration>>
+    }
+    class SubscriptionSummary {
+        <<domain service>>
+    }
 
     Month "1" *-- "0..*" ExtraIncome : owns
     Month "1" *-- "0..*" FixedCost : owns
@@ -67,6 +112,16 @@ classDiagram
     FixedCost --> CostCategory
     YearSummary ..> Month : reads the months of a year
     MonthlyChecklist ..> Month : reads the open month
+    Subscription "1" *-- "0..1" ContractTerm : owns
+    Subscription "1" *-- "0..*" YearlyPrice : owns
+    Subscription --> SubscriptionState
+    Subscription --> SubscriptionType
+    Subscription --> ContractKind
+    Subscription ..> SubscriptionStatus : derives
+    Subscription ..> Account : paid from, by id
+    SubscriptionSummary ..> Subscription : reads every subscription
+    SubscriptionSummary ..> Account : reads the cashback
+    MonthlyChecklist ..> SubscriptionSummary : asks for the needs-action count
 ```
 
 ## Relationship notes
@@ -83,4 +138,14 @@ classDiagram
   [Monthly Checklist](domain.monthly-checklist.md#monthly-checklist) read months and record
   nothing, so the dependency runs one way.
 - Fixed costs and financial room are methods in the diagram because they are derived, never
-  stored.
+  stored. The same holds for a subscription's change, status, and need for action.
+- [Subscription](domain.subscription.md#subscription) owns its contract term and its yearly
+  prices. It holds one yearly price per year it has a price for.
+- A subscription names the [Account](domain.account.md#account) it is paid from by id. An
+  account knows nothing of the subscriptions paid from it.
+- [Subscription Summary](domain.subscription-summary.md#subscription-summary) reads the
+  subscriptions and records nothing.
+  [Monthly Checklist](domain.monthly-checklist.md#monthly-checklist) asks it how many
+  subscriptions need action.
+- The diagram lists the values of an enum only where they are states. The other values are on
+  the enum's own chapter.
