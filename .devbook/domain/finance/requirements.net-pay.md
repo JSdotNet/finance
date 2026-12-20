@@ -158,18 +158,18 @@ The system SHALL work out the bijtelling of a fuel or hybrid car at the general 
 
 Proved by: scenarios.md#a-fuel-car-is-compared-at-the-same-value
 
-### Requirement: The reduced rate ends after sixty months
+### Requirement: The reduced rate ends after its term
 
 ```meta
 type: requirement
-related: [.devbook/domain/finance/features.net-pay.md#bijtelling-rules-of-the-tax-year, .devbook/domain/finance/domain.pay-estimate.invariants.md#invariant-the-rate-of-first-admission-holds-for-sixty-months, .devbook/domain/finance/tax-years.md]
+related: [.devbook/domain/finance/features.net-pay.md#bijtelling-rules-of-the-tax-year, .devbook/domain/finance/domain.pay-estimate.invariants.md#invariant-the-rate-of-first-admission-holds-for-a-fixed-term, .devbook/domain/finance/tax-years.md]
 ```
 
-The system SHALL apply to a car that is past sixty months since its first admission the rate the tax year gives for such a car.
+The system SHALL apply to a car that is past the term its first-admission rate holds for the rate the tax year gives for such a car.
 
-#### Scenario: An electric car past its sixty months
+#### Scenario: An electric car past its term
 
-- **Given** an electric car whose sixty months ended before the tax year
+- **Given** an electric car whose first-admission term ended before the tax year
 - **When** I look at the breakdown
 - **Then** the bijtelling uses the rate the tax year gives for a car past that term
 

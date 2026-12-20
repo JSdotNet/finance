@@ -28,6 +28,10 @@ type: domain
 | [Price Refresh](domain.price-refresh.md#price-refresh) | Domain service | Revalues the crypto holdings from current prices. |
 | [Tax Year](domain.tax-year.md#tax-year) | Aggregate | The published rules of one year for tax, pay, and pension. |
 | [Pay Estimate](domain.pay-estimate.md#pay-estimate) | Domain service | What a gross salary leaves net, with and without a lease car. |
+| [Pension Entitlement](domain.pension-entitlement.md#pension-entitlement) | Aggregate | One workplace pension at one fund, or the state pension. |
+| [Pension Forecast](domain.pension-forecast.md#pension-forecast) | Domain service | The expected pension, the target, the gap, and the own pension savings. |
+| [Annuity Room](domain.annuity-room.md#annuity-room) | Aggregate | The jaarruimte of one deduction year, with its inputs and deposits. |
+| [Annuity Deduction](domain.annuity-deduction.md#annuity-deduction) | Domain service | The reserve room, the refund of a deposit, and the deposit deadline. |
 
 ## Shared Value Objects
 
@@ -337,7 +341,7 @@ The Dutch list price of a car when it was first admitted. Bijtelling is a share 
 ```meta
 type: term
 aliases: [Date of first admission]
-related: [.devbook/domain/finance/domain.pay-estimate.md#lease-car, .devbook/domain/finance/domain.pay-estimate.invariants.md#invariant-the-rate-of-first-admission-holds-for-sixty-months]
+related: [.devbook/domain/finance/domain.pay-estimate.md#lease-car, .devbook/domain/finance/domain.pay-estimate.invariants.md#invariant-the-rate-of-first-admission-holds-for-a-fixed-term]
 ```
 
 The day a car was first allowed on the road. Its year decides which bijtelling rate an
@@ -374,6 +378,112 @@ related: [.devbook/domain/finance/domain.pay-estimate.md#pay-estimate, .devbook/
 
 The box 1 rate on the last euro of a taxable wage. An estimate shows it, and works the tax
 out through every bracket.
+
+### State Pension
+
+```meta
+type: term
+aliases: [AOW]
+related: [.devbook/domain/finance/domain.pension-entitlement.md#pension-kind, .devbook/domain/finance/domain.tax-year.md#state-pension-figures, .devbook/domain/finance/tax-years.md]
+```
+
+The pension the Dutch state pays from the state pension age, the AOW. Its amount and its
+starting age are published per year.
+
+### Transfer Value
+
+```meta
+type: term
+related: [.devbook/domain/finance/domain.pension-entitlement.md#pension-entitlement]
+```
+
+The amount a pension fund states for moving a pension to another fund.
+
+### Pension Target
+
+```meta
+type: term
+aliases: [Target pension]
+related: [.devbook/domain/finance/domain.pension-forecast.md#pension-forecast, .devbook/domain/finance/domain.pension-forecast.invariants.md#invariant-the-pension-target-is-a-share-of-the-net-income-of-today]
+```
+
+The net pension per month the person wants, as a share of their net income of today. The
+share is the person's own choice.
+
+### Pension Gap
+
+```meta
+type: term
+aliases: [Gap]
+related: [.devbook/domain/finance/domain.pension-forecast.md#pension-forecast, .devbook/domain/finance/domain.pension-forecast.invariants.md#invariant-the-pension-gap-is-the-target-less-the-expected-net]
+```
+
+What the expected net pension per month falls short of the pension target, before the
+person's own pension savings.
+
+### Pension Annuity
+
+```meta
+type: term
+aliases: [Lijfrente, Pension savings]
+related: [.devbook/domain/finance/domain.investment-account.md#investment-kind, .devbook/domain/finance/domain.annuity-room.md#annuity-room]
+```
+
+Savings for a pension that the person builds up themselves at a platform. A deposit into it
+is tax-deductible up to the annuity room, and the pay-out is taxed later.
+
+### Deduction Year
+
+```meta
+type: term
+related: [.devbook/domain/finance/domain.annuity-room.md#annuity-room, .devbook/domain/finance/tax-years.md]
+```
+
+The calendar year in whose tax return a deposit into a pension annuity is deducted. It is
+the year the deposit is paid in.
+
+### Premium Base
+
+```meta
+type: term
+aliases: [Premiegrondslag]
+related: [.devbook/domain/finance/domain.annuity-room.md#annuity-room, .devbook/domain/finance/domain.annuity-room.invariants.md#invariant-the-premium-base-is-the-capped-income-less-the-franchise]
+```
+
+The part of the income of the year before that the annuity room is a share of.
+
+### Factor A
+
+```meta
+type: term
+aliases: [Pension accrual]
+related: [.devbook/domain/finance/domain.annuity-room.md#annuity-room, .devbook/domain/finance/tax-years.md]
+```
+
+The pension a person built up in one year, as the pension fund reports it on the pension
+statement.
+
+### Pension Statement
+
+```meta
+type: term
+aliases: [UPO]
+related: [.devbook/domain/finance/domain.annuity-room.md#annuity-room, .devbook/domain/finance/tax-years.md]
+```
+
+The statement a pension fund sends each year, the Dutch UPO. It states factor A, and for
+some schemes the jaarruimte itself.
+
+### Reserve Room
+
+```meta
+type: term
+aliases: [Reserveringsruimte]
+related: [.devbook/domain/finance/domain.annuity-deduction.md#annuity-deduction, .devbook/domain/finance/domain.annuity-deduction.invariants.md#invariant-the-reserve-room-is-the-unused-room-of-the-years-the-tax-year-names]
+```
+
+The annuity room of earlier years that the person did not use, and can still use for a
+number of years.
 
 ### First Run
 

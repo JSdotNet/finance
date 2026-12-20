@@ -272,15 +272,45 @@ classDiagram
     class PayEstimate {
         <<domain service>>
     }
+    class PensionEntitlement {
+        <<aggregate>>
+    }
+    class PensionForecast {
+        <<domain service>>
+    }
+    class AnnuityRoom {
+        <<aggregate>>
+    }
+    class AnnuityDeduction {
+        <<domain service>>
+    }
+    class InvestmentAccount {
+        <<aggregate>>
+    }
     class Month {
         <<aggregate>>
     }
 
     PayEstimate ..> TaxYear : reads the rules of one year
     PayEstimate ..> Month : reads the net income of today
+    PensionForecast ..> PensionEntitlement : reads every entitlement
+    PensionForecast ..> Month : reads the net income of today
+    PensionForecast ..> InvestmentAccount : reads the pension annuity
+    PensionForecast ..> AnnuityRoom : reads the planned deposit
+    AnnuityRoom ..> TaxYear : same year, by id
+    AnnuityDeduction ..> AnnuityRoom : reads this year and earlier years
+    AnnuityDeduction ..> TaxYear : reads the rules of one year
+    AnnuityDeduction ..> PayEstimate : asks for the taxable wage
 ```
 
-- [Tax Year](model.tax-year.md) has a model page with its structure.
+- [Tax Year](model.tax-year.md), [Pension Entitlement](model.pension-entitlement.md), and
+  [Annuity Room](model.annuity-room.md) each have a model page with their structure.
+- [Pension Forecast](domain.pension-forecast.md#pension-forecast) and
+  [Annuity Deduction](domain.annuity-deduction.md#annuity-deduction) read and record
+  nothing.
+- An annuity room and its tax year share a year. Neither holds the other.
+- A pension annuity is an [Investment Account](model.investment-account.md) of the kind
+  Pension annuity. Pension reads it by its id.
 - [Pay Estimate](domain.pay-estimate.md#pay-estimate) reads one tax year and records
   nothing. Its [Pay Scenario](domain.pay-estimate.md#pay-scenario) is a value the person
   gives, not an aggregate.

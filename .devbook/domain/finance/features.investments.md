@@ -76,6 +76,7 @@ A product that was not imported yet says so.
 
 ```meta
 type: sub-feature
+related: [.devbook/domain/finance/features.pension.md#own-pension-savings]
 demo: [.devbook/design/finance-app.demo.html#investments/platforms]
 ```
 

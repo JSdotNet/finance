@@ -9,7 +9,7 @@ type: domain
 ```meta
 type: aggregate
 aliases: [TaxYear, Rules of the tax year, Tax rules]
-related: [.devbook/domain/finance/domain.tax-year.invariants.md#tax-year, .devbook/domain/finance/tax-years.md, .devbook/domain/finance/domain.pay-estimate.md#pay-estimate, .devbook/domain/finance/features.net-pay.md#net-pay, .devbook/domain/finance/domain.md#money]
+related: [.devbook/domain/finance/domain.tax-year.invariants.md#tax-year, .devbook/domain/finance/tax-years.md, .devbook/domain/finance/domain.pay-estimate.md#pay-estimate, .devbook/domain/finance/domain.annuity-room.md#annuity-room, .devbook/domain/finance/domain.annuity-deduction.md#annuity-deduction, .devbook/domain/finance/features.net-pay.md#net-pay, .devbook/domain/finance/features.pension.md#pension, .devbook/domain/finance/domain.md#money]
 ```
 
 The published rules of one calendar year for tax, pay, and pension. Finance reads them and
@@ -30,6 +30,8 @@ chapter says what a tax year holds, not what the numbers are.
 | [Tax Credits](#tax-credit) | Recorded: the general tax credit and the labour tax credit. |
 | [Bijtelling Rules](#bijtelling-rule) | Recorded. |
 | Holiday pay minimum | Recorded: the statutory minimum share of gross pay. |
+| [Annuity Rule](#annuity-rule) | Recorded. |
+| [State Pension Figures](#state-pension-figures) | Recorded. |
 | [Figure Status](#figure-status) | Recorded per figure. |
 | Box 1 tax on an income, and a tax credit for an income | Derived from the brackets and the credit steps. |
 
@@ -75,8 +77,39 @@ related: [.devbook/domain/finance/domain.md#bijtelling, .devbook/domain/finance/
 What a tax year charges as [bijtelling](domain.md#bijtelling) for one group of cars. It
 holds the group, a rate, and for a reduced rate the cap up to which that rate applies. A
 group is a kind of car and its year of
-[first admission](domain.md#first-admission), within or past its first 60 months. Two are
+[first admission](domain.md#first-admission), within or past the term its first rate holds
+for. Two are
 equal when group, rate, and cap are equal.
+
+### Annuity Rule
+
+```meta
+type: value-object
+aliases: [AnnuityRule]
+related: [.devbook/domain/finance/domain.annuity-room.md#annuity-room, .devbook/domain/finance/tax-years.md]
+```
+
+What a tax year gives for deducting deposits into a pension annuity. Two are equal when
+every figure is equal.
+
+| Figure | Used for |
+|---|---|
+| Room share, factor A multiplier, income ceiling, and franchise | The formula of the [Annuity Room](domain.annuity-room.md#annuity-room). |
+| Highest jaarruimte | The most a room can be. |
+| Reserve years and highest reserve | The [reserve room](domain.md#reserve-room). |
+| Deposit deadline | The last day a deposit counts for the year. |
+
+### State Pension Figures
+
+```meta
+type: value-object
+aliases: [StatePensionFigures]
+related: [.devbook/domain/finance/domain.md#state-pension, .devbook/domain/finance/tax-years.md]
+```
+
+What a tax year publishes on the [state pension](domain.md#state-pension): the gross amount
+per month for a single person and for a person with a partner, the holiday allowance, and
+the state pension age. Two are equal when every figure is equal.
 
 ### Figure Status
 

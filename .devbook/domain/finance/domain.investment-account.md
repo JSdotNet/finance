@@ -42,7 +42,7 @@ aliases: [InvestmentKind]
 | Value | Meaning |
 |---|---|
 | Investing | Money the person invests freely. It counts in the value of the investments. |
-| Pension annuity | Savings for a pension at a platform, the Dutch lijfrente. Pension shows its value and its forecast. |
+| Pension annuity | A [pension annuity](domain.md#pension-annuity) at a platform. Pension shows its value and its forecast. |
 
 ### Imported Value
 

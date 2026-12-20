@@ -174,6 +174,57 @@ Act.
 | Payment | In June by law, unless agreed otherwise. At least once a year. | [Minimum Wage Act art. 17(1)](https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0002638/2026-07-01_0/xml/BWBR0002638_2026-07-01_0.xml), [Rijksoverheid](https://www.rijksoverheid.nl/onderwerpen/vakantiedagen-en-vakantiegeld/vraag-en-antwoord/hoe-hoog-is-mijn-vakantiegeld) |
 | What counts | Overtime counts. A profit share and a year-end bonus do not. | [Rijksoverheid](https://www.rijksoverheid.nl/onderwerpen/vakantiedagen-en-vakantiegeld/vraag-en-antwoord/hoe-hoog-is-mijn-vakantiegeld) |
 
+### Annuity deduction 2026
+
+Jaarruimte is the room a person has in one year to deduct deposits into a pension annuity.
+Reserveringsruimte is the unused jaarruimte of earlier years. Factor A is the pension a
+person built up in a year, as the pension fund reports it. The UPO is the pension statement
+a fund sends each year.
+
+| Rule | Value | Source |
+|---|---|---|
+| Jaarruimte, scheme under the old pension rules | 30% of the premium base, less 6.27 times factor A. | [Income Tax Act art. 3.127(1) and 10a.25(1)](https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0011353/2026-02-21_0/xml/BWBR0011353_2026-02-21_0.xml), [Belastingdienst figures 2026](https://odb.belastingdienst.nl/wp-content/uploads/2026/01/20251218-Overzicht-cijfers-leven-2026-FsL.pdf) |
+| Jaarruimte, scheme under the new pension law | 30% of the premium base, less the premiums paid in for old-age and partner pension. | [Income Tax Act art. 3.127(4)](https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0011353/2026-02-21_0/xml/BWBR0011353_2026-02-21_0.xml) |
+| Jaarruimte, existing scheme whose premium rises with age | A separate conversion formula. The UPO states the amount under Jaarruimte. | [Income Tax Act art. 10a.25(2)](https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0011353/2026-02-21_0/xml/BWBR0011353_2026-02-21_0.xml), [Belastingdienst knowledge group](https://kennisgroepen.belastingdienst.nl/publicaties/kg07020243-vragen-en-antwoorden-over-de-jaarruimteberekening-en-de-opbouw-van-pensioenaanspraken/) |
+| Net pension premiums | Also taken off in the formula, divided by the net factor. | [Income Tax Act art. 3.127(4)](https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0011353/2026-02-21_0/xml/BWBR0011353_2026-02-21_0.xml) |
+| Premium base | The income of the year before, at most EUR 137,800, less EUR 19,172. | [Income Tax Act art. 3.127(3)](https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0011353/2026-02-21_0/xml/BWBR0011353_2026-02-21_0.xml) |
+| Highest premium base | EUR 118,628. | [Belastingdienst figures 2026](https://odb.belastingdienst.nl/wp-content/uploads/2026/01/20251218-Overzicht-cijfers-leven-2026-FsL.pdf) |
+| Highest jaarruimte | EUR 35,589. | [Belastingdienst figures 2026](https://odb.belastingdienst.nl/wp-content/uploads/2026/01/20251218-Overzicht-cijfers-leven-2026-FsL.pdf) |
+| Years used | The income and factor A are those of the year before the deduction year. | [Income Tax Act art. 3.127(3) and (4)](https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0011353/2026-02-21_0/xml/BWBR0011353_2026-02-21_0.xml), [Belastingdienst knowledge group](https://kennisgroepen.belastingdienst.nl/publicaties/kg07020243-vragen-en-antwoorden-over-de-jaarruimteberekening-en-de-opbouw-van-pensioenaanspraken/) |
+| Reserveringsruimte, years | The unused jaarruimte of the ten years before: 2016 to 2025. | [Belastingdienst](https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2026/uitgaven_voor_inkomensvoorzieningen) |
+| Reserveringsruimte, highest | EUR 42,753. | [Belastingdienst](https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2026/uitgaven_voor_inkomensvoorzieningen) |
+| Order inside the reserve | The oldest year first. | [Income Tax Act art. 3.127(2)](https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0011353/2026-02-21_0/xml/BWBR0011353_2026-02-21_0.xml) |
+| Which room first | The Belastingdienst advises the reserve first, then the jaarruimte. Both can be used in one year. | [Belastingdienst](https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/werk_en_inkomen/lijfrente/aftrekken-lijfrentepremies/aftrekken-lijfrentepremies) |
+| Deadline | A deposit is deducted in the year it is paid, so by 31 December. | [Income Tax Act art. 3.130(1)](https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0011353/2026-02-21_0/xml/BWBR0011353_2026-02-21_0.xml), [Belastingdienst](https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2026/uitgaven_voor_inkomensvoorzieningen) |
+| Carry-back | None for an employee. | [Income Tax Act art. 3.130(2)](https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0011353/2026-02-21_0/xml/BWBR0011353_2026-02-21_0.xml) |
+| Rate of the deduction | Annuity premiums are not on the closed list of deductions with a capped rate, so the full box 1 rate applies. | [Income Tax Act art. 2.10(3)](https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0011353/2026-02-21_0/xml/BWBR0011353_2026-02-21_0.xml), [Belastingdienst](https://www.belastingdienst.nl/wps/wcm/connect/nl/aftrek-en-kortingen/content/afbouw-tarief-aftrekposten-bij-hoog-inkomen) |
+| Pay-out | Taxed in box 1 when received. A surrender is taxed at once, usually with about 20% extra. | [Income Tax Act art. 3.100(1)(b)](https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0011353/2026-02-21_0/xml/BWBR0011353_2026-02-21_0.xml), [Belastingdienst](https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/werk_en_inkomen/lijfrente/waarover-betaalt-u-belasting/waarover-betaalt-u-belasting) |
+
+### State pension 2026
+
+AOW is the Dutch state pension.
+
+| Rule | Value | Source |
+|---|---|---|
+| Single, gross per month | EUR 1,662.16 from 1 July 2026, plus EUR 104.78 holiday allowance. | [Staatscourant 2026, 20221](https://zoek.officielebekendmakingen.nl/stcrt-2026-20221.html), [ministry calculation rules](https://open.overheid.nl/overheid/openbaarmakingen/api/v0/attachment/4c6f2253-fa8b-4c01-9fe3-422904ae0b6f) |
+| With a partner, gross per person per month | EUR 1,139.39 from 1 July 2026, plus EUR 74.85 holiday allowance. | [Staatscourant 2026, 20221](https://zoek.officielebekendmakingen.nl/stcrt-2026-20221.html), [ministry calculation rules](https://open.overheid.nl/overheid/openbaarmakingen/api/v0/attachment/4c6f2253-fa8b-4c01-9fe3-422904ae0b6f) |
+| State pension age | 67 years. | [Rijksoverheid](https://www.rijksoverheid.nl/themas/belastingen-uitkeringen-en-toeslagen/algemene-ouderdomswet-aow/aow-leeftijd) |
+| Accrual | 2% for each insured year in the 50 years before the state pension age. | [State Pension Act art. 13](https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0002221/2026-07-01_0/xml/BWBR0002221_2026-07-01_0.xml), [Rijksoverheid](https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/algemene-ouderdomswet-aow/krijg-ik-aow-als-ik-later-in-nederland-ben-komen-wonen) |
+| Link to the minimum wage | The net amount is 70% of the net minimum wage for a single person, and 50% per person with a partner. | [State Pension Act art. 9(5)](https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0002221/2026-07-01_0/xml/BWBR0002221_2026-07-01_0.xml) |
+
+### Pension overview 2026
+
+| Rule | Value | Source |
+|---|---|---|
+| Amounts on mijnpensioenoverzicht.nl | Providers send gross amounts per year. The site adds them up and shows a net amount per month. | [mijnpensioenoverzicht.nl](https://www.mijnpensioenoverzicht.nl/nl/mijn-overzicht/uitleg-berekening-bedragen) |
+| What its net amount assumes | Income tax, the tax credits from the state pension age, and the health insurance contribution. No deductions, allowances, or other income. | [mijnpensioenoverzicht.nl](https://www.mijnpensioenoverzicht.nl/nl/mijn-overzicht/uitleg-berekening-bedragen) |
+| Holiday pay | Inside the amount. | [mijnpensioenoverzicht.nl](https://www.mijnpensioenoverzicht.nl/nl/mijn-overzicht/uitleg-berekening-bedragen) |
+| How often | The amounts are usually worked out three to four times a year. | [mijnpensioenoverzicht.nl](https://www.mijnpensioenoverzicht.nl/nl/mijn-overzicht/uitleg-berekening-bedragen) |
+| Purchasing power | An amount is with or without future inflation, depending on the provider. | [mijnpensioenoverzicht.nl](https://www.mijnpensioenoverzicht.nl/nl/mijn-overzicht/uitleg-berekening-bedragen) |
+| Three scenarios | Expected, if things go badly, and if things go well, at the state pension age. They include inflation. | [mijnpensioenoverzicht.nl](https://www.mijnpensioenoverzicht.nl/nl/mijn-overzicht/als-het-mee-of-tegenzit) |
+| Download | A page with documents and files exists, behind a login. | [mijnpensioenoverzicht.nl](https://www.mijnpensioenoverzicht.nl/nl/downloads-pensioenoverzicht) |
+| New pension law | Every scheme moves by 1 January 2028. Each fund or employer picks its own earlier date. | [Rijksoverheid](https://www.rijksoverheid.nl/themas/werk/pensioen/overgang-naar-nieuwe-pensioenstelsel) |
+
 ## 2027
 
 The 2027 values are those of the tax plan the Senate adopted on
@@ -229,3 +280,26 @@ A zero-emission car first admitted from 2028 gets no reduced rate, per
 | Rule | Value | Source |
 |---|---|---|
 | Health insurance levy | The employer pays it: 6.27% up to a wage of EUR 82,543. It is not withheld from net pay. | [Payroll tables 2027](https://download.belastingdienst.nl/belastingdienst/docs/bijlage-nieuwsbrief-loonheffingen-2027-lh2091b71fd.pdf) |
+
+### Annuity deduction 2027
+
+| Rule | Value | Source |
+|---|---|---|
+| Income ceiling | EUR 137,800, from 2027 up to and including 2032. | [Rijksoverheid](https://www.rijksoverheid.nl/themas/belastingen-uitkeringen-en-toeslagen/belastingplan/plannen-kabinet-belastingen-voor-inkomen), [Payroll newsletter 2027](https://download.belastingdienst.nl/belastingdienst/docs/nieuwsbrief-loonheffingen-2027-lh2091t72fd.pdf) |
+| Franchise | EUR 19,892. Provisional. | [Belastingdienst pension desk](https://centraalaanspreekpuntpensioenen.belastingdienst.nl/publicaties/va-26-008-v261211/), [Payroll tables 2027](https://download.belastingdienst.nl/belastingdienst/docs/bijlage-nieuwsbrief-loonheffingen-2027-lh2091b71fd.pdf) |
+| Reserveringsruimte, years | The unused jaarruimte of the ten years before: 2017 to 2026. | [Belastingdienst](https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/uitgaven_voor_inkomensvoorzieningen) |
+| Reserveringsruimte, highest | EUR 43,287. | [Belastingdienst](https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/uitgaven_voor_inkomensvoorzieningen) |
+| Deadline | A deposit is deducted in the year it is paid, so by 31 December. | [Belastingdienst](https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/uitgaven_voor_inkomensvoorzieningen) |
+
+### State pension 2027
+
+| Rule | Value | Source |
+|---|---|---|
+| Single, gross per month | EUR 1,697.79 from 1 January 2027, plus EUR 111.81 holiday allowance. | [Staatscourant 2026, 43045](https://zoek.officielebekendmakingen.nl/stcrt-2026-43045.html), [ministry calculation rules](https://open.overheid.nl/overheid/openbaarmakingen/api/v0/attachment/1751a066-2828-41a4-9603-3750d0bc15e4) |
+| With a partner, gross per person per month | EUR 1,163.36 from 1 January 2027, plus EUR 79.87 holiday allowance. | [Staatscourant 2026, 43045](https://zoek.officielebekendmakingen.nl/stcrt-2026-43045.html), [ministry calculation rules](https://open.overheid.nl/overheid/openbaarmakingen/api/v0/attachment/1751a066-2828-41a4-9603-3750d0bc15e4) |
+| Single, net per month | EUR 1,612.56 without holiday allowance, and EUR 1,718.76 with it. | [ministry calculation rules](https://open.overheid.nl/overheid/openbaarmakingen/api/v0/attachment/1751a066-2828-41a4-9603-3750d0bc15e4) |
+| With a partner, net per person per month | EUR 1,104.96 without holiday allowance, and EUR 1,180.82 with it. | [ministry calculation rules](https://open.overheid.nl/overheid/openbaarmakingen/api/v0/attachment/1751a066-2828-41a4-9603-3750d0bc15e4) |
+| What the net amounts assume | The tax credits apply, so only the health insurance contribution of 5.02% is withheld. Other pension income changes this. | [ministry calculation rules](https://open.overheid.nl/overheid/openbaarmakingen/api/v0/attachment/1751a066-2828-41a4-9603-3750d0bc15e4), [Payroll tables 2027](https://download.belastingdienst.nl/belastingdienst/docs/bijlage-nieuwsbrief-loonheffingen-2027-lh2091b71fd.pdf) |
+| State pension age | 67 years. | [Rijksoverheid](https://www.rijksoverheid.nl/themas/belastingen-uitkeringen-en-toeslagen/algemene-ouderdomswet-aow/aow-leeftijd) |
+| State pension age, 2028 to 2032 | 67 years and 3 months. | [Rijksoverheid](https://www.rijksoverheid.nl/themas/belastingen-uitkeringen-en-toeslagen/algemene-ouderdomswet-aow/aow-leeftijd), [Rijksoverheid news](https://www.rijksoverheid.nl/actueel/nieuws/2026/11/13/aow-leeftijd-stijgt-niet-in-2032) |
+| State pension age after 2032 | Not fixed. It is set each year for five years ahead, from life expectancy at 65. | [Rijksoverheid](https://www.rijksoverheid.nl/themas/belastingen-uitkeringen-en-toeslagen/algemene-ouderdomswet-aow/aow-leeftijd), [State Pension Act art. 7a](https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0002221/2026-07-01_0/xml/BWBR0002221_2026-07-01_0.xml) |

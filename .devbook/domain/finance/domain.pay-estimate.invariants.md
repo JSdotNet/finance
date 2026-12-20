@@ -53,16 +53,16 @@ general rate the tax year gives for the car's first admission.
 
 Enforced at: Estimate()
 
-### Invariant: The rate of first admission holds for sixty months
+### Invariant: The rate of first admission holds for a fixed term
 
 ```meta
 type: invariant
 related: [.devbook/domain/finance/domain.md#first-admission, .devbook/domain/finance/tax-years.md]
 ```
 
-A car keeps the reduced rate of its first admission for sixty months, counted from the first
-day of the month after first admission, and then takes the rate the tax year gives for a car
-past that term.
+A car keeps the reduced rate of its first admission for the term the tax year gives, counted
+from the first day of the month after first admission, and then takes the rate the tax year
+gives for a car past that term.
 
 Enforced at: Estimate()
 

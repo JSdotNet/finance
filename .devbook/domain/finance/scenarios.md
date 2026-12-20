@@ -152,3 +152,28 @@ and what charging at home comes to.
 - **Then** the page shows what charging the lease car at home adds to the energy bill per month
 - **And** it shows what the employer reimburses
 - **And** it shows the net result per month
+
+## Use the jaarruimte before year end
+
+```meta
+type: scenario
+related: [.devbook/domain/finance/features.pension.md#pension]
+actor: context.md#user
+```
+
+The person sees that the year's room for a tax-deductible pension deposit runs out at the end
+of the year, and reads what a deposit would bring.
+
+### The overview lists the deposit deadline
+
+- **Given** an annuity room with room left for this year
+- **When** I open the overview
+- **Then** Coming up lists the last day to deposit for this year
+- **And** it shows the planned deposit
+
+### Pension shows the room left and the expected refund
+
+- **When** I open Pension
+- **Then** the page shows the annuity room left for this year
+- **And** it shows the planned deposit with the estimated tax refund
+- **And** it shows the last day a deposit counts for this year
