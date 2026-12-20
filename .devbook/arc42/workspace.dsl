@@ -12,7 +12,13 @@ workspace "finance" {
                 ui = component "Finance.UI" "Razor class library with every page and component, and no file access" "Razor"
                 domain = component "Finance.Domain" "The finance model and the store interface it needs" ".NET library"
                 storage = component "Finance.Storage" "Implements the store interface against JSON files in the data folder" ".NET library"
-                adapter = component "Integration adapter" "Anticipated: translates an external API's data into the finance model" ".NET library"
+                kernel = component "Finance.SharedKernel" "Proposed: Money, the one value object the finance and banking models share" ".NET library"
+                banking = component "Banking" "Proposed: the banking bounded context, which records bank lines as transactions and categorises them" ".NET library" {
+                    tags "Supporting"
+                }
+                bunqadapter = component "bunq adapter" "Proposed: fetches bunq payments through bunq's API and turns them into bank lines" ".NET library"
+                csvadapter = component "RegioBank CSV adapter" "Proposed: reads a RegioBank CSV export and turns its rows into bank lines" ".NET library"
+                adapter = component "Integration adapter" "Anticipated: translates another external API's data into the finance model" ".NET library"
                 defaults = component "Finance.ServiceDefaults" "Shared Aspire library that adds OpenTelemetry and health checks" ".NET library"
 
                 desktop -> ui "Hosts and renders"
@@ -22,6 +28,12 @@ workspace "finance" {
                 ui -> storage "Saves the affected file through"
                 storage -> domain "Implements the store interface of"
                 adapter -> domain "Translates into, when built"
+                domain -> banking "ACL: reads cost categories, bank accounts, categorised transactions, and Payment Match, when built"
+                domain -> kernel "Shared Kernel: holds amounts as Money, when built"
+                banking -> kernel "Shared Kernel: holds amounts as Money, when built"
+                bunqadapter -> banking "ACL: yields bunq payments as bank lines, when built"
+                csvadapter -> banking "ACL: yields CSV rows as bank lines, when built"
+                ui -> banking "Starts an import and files transactions through, when built"
                 tags "Core"
             }
             data = container "Data folder" "The JSON files that hold the records, in a folder under the user's OneDrive" "JSON files"
@@ -35,16 +47,22 @@ workspace "finance" {
         }
 
         onedrive = softwareSystem "OneDrive" "Microsoft's file service and its Windows client" "External"
-        extapi = softwareSystem "External finance API" "Anticipated, not chosen: for example a bank or market-data feed" "External"
+        bunqapi = softwareSystem "bunq API" "bunq's public REST API, read with the person's own API key" "External"
+        regiobank = softwareSystem "RegioBank" "The person's bank whose online banking exports transactions as a CSV file" "External"
+        extapi = softwareSystem "External finance API" "Anticipated, not chosen: for example a market-data feed" "External"
 
         me -> finance "Keeps and reviews their finance records"
         finance -> onedrive "Reads and writes JSON files in a OneDrive folder"
         finance -> extapi "May fetch data later" "not designed"
+        finance -> bunqapi "Reads the person's bunq accounts and payments, when built" "HTTPS"
+        me -> regiobank "Exports a CSV file of transactions"
 
         me -> finance.app.desktop "Starts Finance"
         me -> finance.app.ui "Edits records"
         finance.app.storage -> finance.data "Reads and writes atomically" "Windows file APIs"
         finance.app.adapter -> extapi "Fetches data from, when built" "HTTPS"
+        finance.app.bunqadapter -> bunqapi "Fetches accounts and payments on the person's command, when built" "HTTPS"
+        me -> finance.app.csvadapter "Picks a RegioBank CSV file"
         onedrive -> finance.data "Replicates to the user's other PCs" "OneDrive client"
 
         dev -> harness.apphost "Starts"
@@ -93,13 +111,19 @@ workspace "finance" {
     views {
         systemContext finance business-context {
             title "System Context: Finance"
-            include me onedrive extapi
+            include me onedrive extapi bunqapi regiobank
             autolayout lr
         }
 
         component finance.app level-1 {
             title "Building Blocks: Finance desktop application"
             include me finance.app.desktop finance.app.ui finance.app.domain finance.app.storage finance.app.adapter finance.data extapi
+        }
+
+        component finance.app banking {
+            title "Banking and the bank adapters"
+            include me finance.app.ui finance.app.domain finance.app.kernel finance.app.banking finance.app.bunqadapter finance.app.csvadapter bunqapi
+            autolayout tb
             autolayout tb
         }
 

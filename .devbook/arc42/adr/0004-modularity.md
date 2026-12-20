@@ -39,6 +39,52 @@ that interface, and architecture tests check the boundaries.
 | One project for model, storage, and UI | It leaves the boundaries to review alone, and the model could reach the file system without anyone noticing. |
 | Boundaries checked by review only | Review misses a stray project reference. A test fails the build instead. |
 
+## Proposed
+
+```meta
+related: [.devbook/domain/banking/context.md, .devbook/domain/finance/domain.md#money, .devbook/arc42/adr/0012-bank-connections.md]
+c4: [finance.app.banking, finance.app.kernel]
+c4-touches: [finance.app.domain]
+```
+
+Finance gets a second bounded context, [`banking`](../../domain/banking/context.md), and the
+standing choice becomes: one project per responsibility around **each** bounded context, the
+two contexts meeting only through a published contract and a shared kernel, all checked by
+architecture tests.
+
+| Project | Holds | References |
+| --- | --- | --- |
+| `Finance.SharedKernel` | [Money](../../domain/finance/domain.md#money), and nothing else until both contexts agree to add a type. | Nothing in Finance. |
+| `Finance.Domain` | The `finance` model and its store port, as now. | `Finance.SharedKernel`, `Finance.Banking.Contracts` |
+| `Finance.Storage` | The `finance` store, as now. | `Finance.Domain` |
+| `Finance.Banking.Domain` | The `banking` model, its store port, and the port that yields bank lines. | `Finance.SharedKernel` |
+| `Finance.Banking.Storage` | The `banking` store, in its own files in the same data folder. | `Finance.Banking.Domain` |
+| `Finance.Banking.Contracts` | Banking's published language: cost categories with their roles, bank accounts with their balance, categorised transactions, and Payment Match answers, as read-only records. | `Finance.SharedKernel` |
+| Bank adapters | One per bank, per [Bank Connections](0012-bank-connections.md). | `Finance.Banking.Domain` |
+
+- Finance reads Banking only through `Finance.Banking.Contracts`. The translation into
+  Finance's own terms is Finance's anti-corruption layer, in `Finance.Domain`, so a change
+  inside Banking does not reach a Finance rule.
+- `Finance.Banking.Domain` references nothing of Finance but the shared kernel, because
+  [Banking](../../domain/banking/context.md) knows nothing of Finance's model.
+- Money moves to `Finance.SharedKernel` because both models hold amounts and a copy per
+  context would drift. Its definition stays on
+  [Finance's domain page](../../domain/finance/domain.md#money), which Banking already
+  points at. The kernel stays this small on purpose: every type in it couples both contexts.
+- Each context writes only its own files, so the one-writer rule of
+  [the storage record](0002-storage.md) holds per context.
+- The architecture tests add a rule per row above, and one that no project but a bank
+  adapter references an HTTP or CSV library.
+
+Rejected for this proposal:
+
+| Alternative | Why it lost |
+| --- | --- |
+| Banking as folders inside `Finance.Domain` | Nothing would stop a Finance rule from reading a bank line, which the strategic rules of both contexts forbid. |
+| Money copied into each context | Two definitions of an amount drift, and Finance would translate an amount it already understands. |
+| Money in `Finance.Banking.Contracts` | Banking's model would then depend on its own published language, and Finance's model on Banking for every amount. |
+| Re-laying out now to the organization's module shape ([ADR 0003](https://github.com/JSdotNet/Project-Guidelines-MCP/blob/main/arc42/adr/0003-solution-structure.md): `src/<Module>/`, one project per module with `Domain/` and `Storage/` folders, a `.Contracts` project) | It also renames the `finance` context's planned projects, which open question O6 leaves to the first implementation. This proposal keeps the record's own pattern and adds what a second context needs. |
+
 ## History
 
 ```meta

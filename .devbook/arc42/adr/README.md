@@ -20,4 +20,5 @@ record's history.
 | [Error handling](0003-error-handling.md) | Expected outcomes cross the application boundary as `Result` or `Result<T>`, and technical faults stay exceptions. | proposed |
 | [Scripting](0009-scripting.md) | Repository automation as .NET 11 file-based apps under `scripts/`, run with `dotnet run`. | proposed |
 | [Styling](0010-styling.md) | Every colour, font, size, and spacing value is a CSS custom property declared once in `Finance.UI`, with values owned by `.devbook/design/`. | proposed |
+| [Bank connections](0012-bank-connections.md) | bunq through its REST API with a personal API key, on the person's command, secrets per PC under DPAPI; RegioBank through a CSV file. | proposed |
 | [Test stack](0011-test-stack.md) | xUnit v3 on Microsoft Testing Platform, NSubstitute, Bogus, AwesomeAssertions, NetArchTest, and `@playwright/test` under Aspire. | proposed |
