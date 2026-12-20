@@ -62,6 +62,44 @@ Health insurance follows its own act, in the table below.
 | End of a fixed ACM model contract, customer does nothing | It becomes a contract for an indefinite time with variable prices. | [ACM decision of 12 December 2025](https://www.acm.nl/system/files/documents/besluit-vaststelling-modelcontracten.pdf) |
 | Silent renewal of a supplier's own fixed contract | Cancellable at any time with at most one month's notice. | [Civil Code 6:236 j](https://wetten.overheid.nl/BWBR0005289) |
 
+### Net metering 2026
+
+Net metering is the Dutch salderen: the supplier sets the electricity a home returns to the
+grid against the electricity it takes. A kWh is a kilowatt-hour.
+
+| Rule | Value | Source |
+|---|---|---|
+| What it does | The supplier bills the delivered kWh less the returned kWh, at most down to zero. Energy tax and VAT are netted too. | [ACM](https://consument.acm.nl/elektriciteit-en-gas/duurzame-energie/wat-is-salderen), [Energiewet art. 2.31](https://zoek.officielebekendmakingen.nl/stb-2025-12.html) |
+| Netting period | Per year, according to the courts and the disputes committee. The act names no period. | [ACM](https://consument.acm.nl/elektriciteit-en-gas/duurzame-energie/wat-is-salderen) |
+| Last day | 31 December 2026. | [Rijksoverheid](https://www.rijksoverheid.nl/themas/klimaat-milieu-en-natuur/energie-thuis/salderingsregeling) |
+| Contract that runs across the last day | The supplier splits use and return into the part up to 31 December 2026 and the part from 1 January 2027. | [ACM](https://consument.acm.nl/elektriciteit-en-gas/duurzame-energie/wat-is-salderen) |
+| Return costs | Allowed, as a fixed amount or per returned kWh. A supplier may charge them to panel owners only, or spread them over all customers. | [ACM](https://consument.acm.nl/elektriciteit-en-gas/duurzame-energie/wat-is-salderen) |
+
+### Energy tax 2026
+
+Wbm is the Dutch Environmental Taxes Act.
+
+| Rule | Value | Source |
+|---|---|---|
+| Energy tax on electricity, up to 10,000 kWh a year | EUR 0.09161 per kWh, without VAT. | [Belastingdienst](https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/overige_belastingen/belastingen_op_milieugrondslag/energiebelasting/), [Wbm art. 59](https://wetten.overheid.nl/BWBR0007168) |
+| Energy tax on electricity, 10,001 to 50,000 kWh a year | EUR 0.06671 per kWh, without VAT. | [Belastingdienst](https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/overige_belastingen/belastingen_op_milieugrondslag/energiebelasting/), [Wbm art. 59](https://wetten.overheid.nl/BWBR0007168) |
+| Tax credit per connection | EUR 519.80 a year, without VAT. | [Rijksoverheid](https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/energie-thuis/opbouw-energierekening) |
+| VAT | 21% over the whole energy bill, the energy tax included. | [Rijksoverheid](https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/energie-thuis/opbouw-energierekening) |
+
+### Home charging 2026
+
+What an employer may pay back, untaxed, for the electricity an employee uses to charge a
+company car at home.
+
+| Rule | Value | Source |
+|---|---|---|
+| Paying back the real cost | The employer may pay back the employee's full cost per kWh untaxed. | [Payroll handbook 2026, par. 23.3.9](https://download.belastingdienst.nl/belastingdienst/docs/handboek-loonheffingen-lh0221t63fd.pdf) |
+| Full cost per kWh | The employee's variable and fixed electricity costs, divided by the kWh used. | [Payroll handbook 2026, par. 23.3.9](https://download.belastingdienst.nl/belastingdienst/docs/handboek-loonheffingen-lh0221t63fd.pdf) |
+| An agreed price | Employer and employee may agree a price for the power. It is not wage when its rate and term are at market level when agreed. | [Payroll handbook 2026, par. 23.3.9](https://download.belastingdienst.nl/belastingdienst/docs/handboek-loonheffingen-lh0221t63fd.pdf), [Belastingdienst knowledge group](https://kennisgroepen.belastingdienst.nl/publicaties/kg204202413-vergoeding-laadkosten-auto-van-de-zaak/) |
+| Standard rate per kWh | None exists. A fixed amount holds only when it is shown not to exceed the real cost, or as an agreed price. | [Belastingdienst knowledge group](https://kennisgroepen.belastingdienst.nl/publicaties/kg204202413-vergoeding-laadkosten-auto-van-de-zaak/) |
+| CBS average price | Not accepted as the basis. | [Payroll handbook 2026, par. 23.3.9](https://download.belastingdienst.nl/belastingdienst/docs/handboek-loonheffingen-lh0221t63fd.pdf), [Belastingdienst knowledge group](https://kennisgroepen.belastingdienst.nl/publicaties/kg204202413-vergoeding-laadkosten-auto-van-de-zaak/) |
+| Public charger | A cost the employee paid may be paid back untaxed. | [Payroll handbook 2026, par. 23.3.9](https://download.belastingdienst.nl/belastingdienst/docs/handboek-loonheffingen-lh0221t63fd.pdf) |
+
 ### Loans 2026
 
 AFM is the Dutch authority for the financial markets, and BGfo is the Dutch decree on the
@@ -303,3 +341,22 @@ A zero-emission car first admitted from 2028 gets no reduced rate, per
 | State pension age | 67 years. | [Rijksoverheid](https://www.rijksoverheid.nl/themas/belastingen-uitkeringen-en-toeslagen/algemene-ouderdomswet-aow/aow-leeftijd) |
 | State pension age, 2028 to 2032 | 67 years and 3 months. | [Rijksoverheid](https://www.rijksoverheid.nl/themas/belastingen-uitkeringen-en-toeslagen/algemene-ouderdomswet-aow/aow-leeftijd), [Rijksoverheid news](https://www.rijksoverheid.nl/actueel/nieuws/2026/11/13/aow-leeftijd-stijgt-niet-in-2032) |
 | State pension age after 2032 | Not fixed. It is set each year for five years ahead, from life expectancy at 65. | [Rijksoverheid](https://www.rijksoverheid.nl/themas/belastingen-uitkeringen-en-toeslagen/algemene-ouderdomswet-aow/aow-leeftijd), [State Pension Act art. 7a](https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0002221/2026-07-01_0/xml/BWBR0002221_2026-07-01_0.xml) |
+
+### Net metering 2027
+
+| Rule | Value | Source |
+|---|---|---|
+| End of net metering | Net metering ends on 1 January 2027, in one step and with no phase-out. | [Rijksoverheid](https://www.rijksoverheid.nl/themas/klimaat-milieu-en-natuur/energie-thuis/salderingsregeling), [Staatsblad 2025, 17](https://zoek.officielebekendmakingen.nl/stb-2025-17.html) |
+| Right to return power | A home with a small connection may return its own renewable power to its own supplier. | [Staatsblad 2025, 17](https://zoek.officielebekendmakingen.nl/stb-2025-17.html) |
+| Lowest compensation | At least 50% of the price agreed for delivered electricity, from 1 January 2027 until 1 January 2030. | [Staatsblad 2025, 17](https://zoek.officielebekendmakingen.nl/stb-2025-17.html) |
+| Price the compensation is measured on | The supply price alone, without energy tax and VAT. | [Rijksoverheid](https://www.rijksoverheid.nl/themas/klimaat-milieu-en-natuur/energie-thuis/salderingsregeling) |
+| Compensation from 2030 | No fixed share. A reasonable compensation stays required. | [Staatsblad 2025, 17](https://zoek.officielebekendmakingen.nl/stb-2025-17.html) |
+| Return costs | Charged only to customers who return power. | [Staatsblad 2025, 17](https://zoek.officielebekendmakingen.nl/stb-2025-17.html) |
+| Net result of returning | The compensation less the return costs can be zero or below zero. | [Rijksoverheid](https://www.rijksoverheid.nl/themas/klimaat-milieu-en-natuur/energie-thuis/salderingsregeling) |
+| Tax on power from the supplier | Energy tax and VAT are due on all power taken from the supplier. Power used straight from the own panels is not taxed. | [ACM](https://consument.acm.nl/elektriciteit-en-gas/duurzame-energie/wat-is-salderen) |
+
+### Energy tax 2027
+
+| Rule | Value | Source |
+|---|---|---|
+| Tax credit per connection | EUR 519.58 a year, without VAT. | [Rijksoverheid](https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/energie-thuis/opbouw-energierekening) |

@@ -9,10 +9,10 @@ type: domain
 ```meta
 type: aggregate
 aliases: [TaxYear, Rules of the tax year, Tax rules]
-related: [.devbook/domain/finance/domain.tax-year.invariants.md#tax-year, .devbook/domain/finance/tax-years.md, .devbook/domain/finance/domain.pay-estimate.md#pay-estimate, .devbook/domain/finance/domain.annuity-room.md#annuity-room, .devbook/domain/finance/domain.annuity-deduction.md#annuity-deduction, .devbook/domain/finance/features.net-pay.md#net-pay, .devbook/domain/finance/features.pension.md#pension, .devbook/domain/finance/domain.md#money]
+related: [.devbook/domain/finance/domain.tax-year.invariants.md#tax-year, .devbook/domain/finance/tax-years.md, .devbook/domain/finance/domain.pay-estimate.md#pay-estimate, .devbook/domain/finance/domain.annuity-room.md#annuity-room, .devbook/domain/finance/domain.annuity-deduction.md#annuity-deduction, .devbook/domain/finance/features.net-pay.md#net-pay, .devbook/domain/finance/features.pension.md#pension, .devbook/domain/finance/domain.charging-comparison.md#charging-comparison, .devbook/domain/finance/features.energy.md#energy, .devbook/domain/finance/domain.md#money]
 ```
 
-The published rules of one calendar year for tax, pay, and pension. Finance reads them and
+The published rules of one calendar year for tax, pay, pension, and home energy. Finance reads them and
 the person changes none of them. A tax year is identified by its year.
 
 - **Why an aggregate:** the rules of one year are published together, apply together, and are
@@ -32,6 +32,7 @@ chapter says what a tax year holds, not what the numbers are.
 | Holiday pay minimum | Recorded: the statutory minimum share of gross pay. |
 | [Annuity Rule](#annuity-rule) | Recorded. |
 | [State Pension Figures](#state-pension-figures) | Recorded. |
+| [Energy Rule](#energy-rule) | Recorded. |
 | [Figure Status](#figure-status) | Recorded per figure. |
 | Box 1 tax on an income, and a tax credit for an income | Derived from the brackets and the credit steps. |
 
@@ -110,6 +111,22 @@ related: [.devbook/domain/finance/domain.md#state-pension, .devbook/domain/finan
 What a tax year publishes on the [state pension](domain.md#state-pension): the gross amount
 per month for a single person and for a person with a partner, the holiday allowance, and
 the state pension age. Two are equal when every figure is equal.
+
+### Energy Rule
+
+```meta
+type: value-object
+aliases: [EnergyRule]
+related: [.devbook/domain/finance/domain.md#net-metering, .devbook/domain/finance/domain.md#return-compensation, .devbook/domain/finance/tax-years.md]
+```
+
+What a tax year gives for the electricity a home returns to the grid. It holds whether
+[net metering](domain.md#net-metering) applies in the year, and the lowest
+[return compensation](domain.md#return-compensation) a supplier owes, as a share of the
+supply price. Two are equal when both are equal.
+
+The values are in [Net metering 2026](tax-years.md#net-metering-2026) and
+[Net metering 2027](tax-years.md#net-metering-2027).
 
 ### Figure Status
 

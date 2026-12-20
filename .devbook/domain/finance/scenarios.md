@@ -120,7 +120,7 @@ value as they left it.
 
 ```meta
 type: scenario
-related: [.devbook/domain/finance/features.net-pay.md#net-pay]
+related: [.devbook/domain/finance/features.net-pay.md#net-pay, .devbook/domain/finance/features.energy.md#energy]
 actor: context.md#user
 ```
 

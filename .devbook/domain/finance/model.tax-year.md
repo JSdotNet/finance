@@ -55,6 +55,11 @@ classDiagram
         +Money holidayAllowance
         +Age statePensionAge
     }
+    class EnergyRule {
+        <<value object>>
+        +Boolean netMetering
+        +Percentage lowestReturnShare
+    }
     class FigureStatus {
         <<enumeration>>
         Final
@@ -66,13 +71,14 @@ classDiagram
     TaxYear "1" *-- "1..*" BijtellingRule : owns
     TaxYear "1" *-- "1" AnnuityRule : owns
     TaxYear "1" *-- "1" StatePensionFigures : owns
+    TaxYear "1" *-- "1" EnergyRule : owns
     TaxYear ..> FigureStatus : per figure
 ```
 
 ## Relationship notes
 
 - A tax year owns its brackets, its two tax credits, its bijtelling rules, its annuity rule,
-  and its state pension figures. They are values: a new figure replaces the old one, and
+  its state pension figures, and its energy rule. They are values: a new figure replaces the old one, and
   nothing refers to a single bracket.
 - The tax on an income and a tax credit for an income are methods, because they follow from
   the brackets and the credit steps.
@@ -83,3 +89,5 @@ classDiagram
 - [Annuity Room](domain.annuity-room.md#annuity-room) and
   [Annuity Deduction](domain.annuity-deduction.md#annuity-deduction) read the annuity rule of
   the deduction year in the same way.
+- [Charging Comparison](domain.charging-comparison.md#charging-comparison) reads the energy
+  rule of a tax year to know whether net metering applies.

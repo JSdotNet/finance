@@ -315,6 +315,53 @@ classDiagram
   nothing. Its [Pay Scenario](domain.pay-estimate.md#pay-scenario) is a value the person
   gives, not an aggregate.
 
+## Energy
+
+```mermaid
+classDiagram
+    class EnergyUsage {
+        <<aggregate>>
+    }
+    class ChargingProfile {
+        <<aggregate>>
+    }
+    class EnergySummary {
+        <<domain service>>
+    }
+    class ChargingComparison {
+        <<domain service>>
+    }
+    class Subscription {
+        <<aggregate>>
+    }
+    class TaxYear {
+        <<aggregate>>
+    }
+    class YearSummary {
+        <<domain service>>
+    }
+    class MonthlyChecklist {
+        <<domain service>>
+    }
+
+    EnergySummary ..> Subscription : reads the energy contract
+    EnergySummary ..> EnergyUsage : reads every contract year
+    EnergySummary ..> YearSummary : asks for energy and water per year
+    MonthlyChecklist ..> EnergySummary : asks for the contract status
+    ChargingComparison ..> ChargingProfile : reads the profile
+    ChargingComparison ..> TaxYear : reads the energy rule
+```
+
+- [Energy Usage](model.energy-usage.md) and [Charging Profile](model.charging-profile.md)
+  each have a model page with their structure.
+- [Energy Summary](domain.energy-summary.md#energy-summary) and
+  [Charging Comparison](domain.charging-comparison.md#charging-comparison) read and record
+  nothing.
+- The energy contract is a [Subscription](domain.subscription.md#subscription) with the
+  contract kind Energy contract. Energy holds no contract of its own.
+- Energy usage and the charging profile hold no reference to each other. The comparison
+  works with example prices, and not with the usage of the home.
+
 ## Relationship notes
 
 - Every amount in the diagram is a [Money](domain.md#money). The diagram draws no line to it,

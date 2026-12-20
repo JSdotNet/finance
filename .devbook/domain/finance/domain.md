@@ -26,12 +26,16 @@ type: domain
 | [Crypto Holding](domain.crypto-holding.md#crypto-holding) | Aggregate | One crypto asset at one platform, with its valuations and target price. |
 | [Crypto Portfolio](domain.crypto-portfolio.md#crypto-portfolio) | Domain service | The totals over every crypto holding, per platform, per year, and at target. |
 | [Price Refresh](domain.price-refresh.md#price-refresh) | Domain service | Revalues the crypto holdings from current prices. |
-| [Tax Year](domain.tax-year.md#tax-year) | Aggregate | The published rules of one year for tax, pay, and pension. |
+| [Tax Year](domain.tax-year.md#tax-year) | Aggregate | The published rules of one year for tax, pay, pension, and home energy. |
 | [Pay Estimate](domain.pay-estimate.md#pay-estimate) | Domain service | What a gross salary leaves net, with and without a lease car. |
 | [Pension Entitlement](domain.pension-entitlement.md#pension-entitlement) | Aggregate | One workplace pension at one fund, or the state pension. |
 | [Pension Forecast](domain.pension-forecast.md#pension-forecast) | Domain service | The expected pension, the target, the gap, and the own pension savings. |
 | [Annuity Room](domain.annuity-room.md#annuity-room) | Aggregate | The jaarruimte of one deduction year, with its inputs and deposits. |
 | [Annuity Deduction](domain.annuity-deduction.md#annuity-deduction) | Domain service | The reserve room, the refund of a deposit, and the deposit deadline. |
+| [Energy Usage](domain.energy-usage.md#energy-usage) | Aggregate | The electricity and gas of one contract year. |
+| [Energy Summary](domain.energy-summary.md#energy-summary) | Domain service | The contract status, the monthly payment, and the usage figures of Energy & EV. |
+| [Charging Profile](domain.charging-profile.md#charging-profile) | Aggregate | What the comparison of charging ways reckons with. |
+| [Charging Comparison](domain.charging-comparison.md#charging-comparison) | Domain service | The cost per way of charging, and home charging against the reimbursement. |
 
 ## Shared Value Objects
 
@@ -484,6 +488,58 @@ related: [.devbook/domain/finance/domain.annuity-deduction.md#annuity-deduction,
 
 The annuity room of earlier years that the person did not use, and can still use for a
 number of years.
+
+### Net Metering
+
+```meta
+type: term
+aliases: [Salderen]
+related: [.devbook/domain/finance/domain.tax-year.md#energy-rule, .devbook/domain/finance/domain.energy-usage.md#energy-usage, .devbook/domain/finance/tax-years.md]
+```
+
+The Dutch scheme, salderen, under which a supplier sets the electricity a home returns
+against the electricity it takes. The law ends it on a fixed day, in
+[Net metering 2027](tax-years.md#net-metering-2027).
+
+### Returned Electricity
+
+```meta
+type: term
+aliases: [Returned, Teruglevering]
+related: [.devbook/domain/finance/domain.energy-usage.md#energy-usage]
+```
+
+Electricity that the home's solar panels feed back to the grid.
+
+### Net Electricity
+
+```meta
+type: term
+related: [.devbook/domain/finance/domain.energy-usage.md#energy-usage, .devbook/domain/finance/domain.energy-usage.invariants.md#invariant-net-electricity-is-used-less-returned]
+```
+
+The electricity a home used in a contract year less the electricity it returned.
+
+### Return Compensation
+
+```meta
+type: term
+aliases: [Return tariff, Terugleververgoeding]
+related: [.devbook/domain/finance/domain.charging-profile.md#charging-prices, .devbook/domain/finance/tax-years.md]
+```
+
+What a supplier pays for a kilowatt-hour of returned electricity.
+
+### Charging Reimbursement
+
+```meta
+type: term
+aliases: [Employer reimbursement]
+related: [.devbook/domain/finance/domain.charging-profile.md#charging-profile, .devbook/domain/finance/domain.charging-comparison.md#charging-comparison, .devbook/domain/finance/tax-years.md]
+```
+
+What an employer pays back for charging a lease car at home. Its rate is agreed between the
+person and the employer.
 
 ### First Run
 

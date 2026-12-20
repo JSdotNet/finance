@@ -9,7 +9,7 @@ type: domain
 ```meta
 type: domain-service
 aliases: [MonthlyChecklist, Checklist]
-related: [.devbook/domain/finance/domain.monthly-checklist.invariants.md#monthly-checklist, .devbook/domain/finance/domain.month.md#month, .devbook/domain/finance/features.months.md#monthly-checklist, .devbook/domain/finance/domain.subscription-summary.md#subscription-summary, .devbook/domain/finance/domain.goal-progress.md#goal-progress]
+related: [.devbook/domain/finance/domain.monthly-checklist.invariants.md#monthly-checklist, .devbook/domain/finance/domain.month.md#month, .devbook/domain/finance/features.months.md#monthly-checklist, .devbook/domain/finance/domain.subscription-summary.md#subscription-summary, .devbook/domain/finance/domain.goal-progress.md#goal-progress, .devbook/domain/finance/domain.energy-summary.md#energy-summary]
 ```
 
 ```mermaid

@@ -24,7 +24,7 @@ model they share is on [domain.md](domain.md).
 | [Investments](features.investments.md#investments) and [crypto](features.crypto.md#crypto) | The invest plan, platform values, and holdings with the person's own target prices. |
 | [Net pay and lease car](features.net-pay.md#net-pay) | An estimate of net pay from a gross salary, with or without a lease car. |
 | [Pension and jaarruimte](features.pension.md#pension) | Expected pension income, and the room for tax-deductible pension deposits. |
-| Energy and EV | The energy contract, usage, and the cost of charging an electric vehicle (EV). |
+| [Energy and EV](features.energy.md#energy) | The energy contract, usage, and the cost of charging an electric vehicle (EV). |
 | Inflation | Income set against the consumer price index. |
 | Overview, wealth and planning | Net worth without the house, and the deadlines of the other subjects. |
 
@@ -65,7 +65,7 @@ data.
 
 ```meta
 type: user
-related: [.devbook/domain/finance/features.months.md#months, .devbook/domain/finance/features.subscriptions.md#subscriptions, .devbook/domain/finance/features.debts.md#debts, .devbook/domain/finance/features.savings-goals.md#savings-goals, .devbook/domain/finance/features.investments.md#investments, .devbook/domain/finance/features.crypto.md#crypto, .devbook/domain/finance/features.net-pay.md#net-pay, .devbook/domain/finance/features.pension.md#pension]
+related: [.devbook/domain/finance/features.months.md#months, .devbook/domain/finance/features.subscriptions.md#subscriptions, .devbook/domain/finance/features.debts.md#debts, .devbook/domain/finance/features.savings-goals.md#savings-goals, .devbook/domain/finance/features.investments.md#investments, .devbook/domain/finance/features.crypto.md#crypto, .devbook/domain/finance/features.net-pay.md#net-pay, .devbook/domain/finance/features.pension.md#pension, .devbook/domain/finance/features.energy.md#energy]
 ```
 
 The one person whose finances the app records. That person installs the desktop app, owns
@@ -85,6 +85,9 @@ The person estimates what a gross salary leaves net, and what a lease car costs,
 [Net pay](features.net-pay.md#net-pay) describes. The person imports their pension
 overview and plans deposits into a pension annuity, as
 [Pension](features.pension.md#pension) describes.
+
+The person follows their energy contract and usage, and compares the ways to charge an
+electric vehicle, as [Energy](features.energy.md#energy) describes.
 
 Because there is only ever one user, the model does not record who made a change.
 
