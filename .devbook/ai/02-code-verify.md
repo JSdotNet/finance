@@ -45,7 +45,7 @@ date: 2026-12-01
 ```
 
 Every change outside `.devbook/` runs `flow-code`: scope, plan, implement, a review loop, build
-and test, verify, and the spec check, to a pull request behind Personal Validation.
+and test, verify, and the spec check. It ends in a pull request behind Personal Validation.
 
 - **Used for** — CI and schedule configuration so far. The repository has no application code.
 - **Adopted by** — the maintainer, for three changes: the `devbook-validate` cadence (#30),

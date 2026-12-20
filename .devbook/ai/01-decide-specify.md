@@ -46,13 +46,13 @@ evidence: none
 date: 2026-12-15
 ```
 
-A change to the devbook was to be proposed ahead of its code, agreed, built step by step, and
-merged into the chapters when its last step landed. The lane was wired as OpenSpec on
+A change to the devbook was to be proposed ahead of its code, agreed, and built step by step.
+It would merge into the chapters when its last step landed. The lane was wired as OpenSpec on
 2026-10-21 (#19) and moved to `devbook-changes` on 2026-12-07 (#47).
 
 - **Used for** — nothing. No change was ever proposed through it.
 - **Retired** — on 2026-12-15. All three trial repositories now keep features, requirements, and
-  invariants in `domain/` and change chapters directly through `flow-spec`, so a separate change
+  invariants in `domain/` and change chapters directly through `flow-spec`. A separate change
   folder had nothing left to carry.
 
 ## Design Artifacts as Token Source
@@ -76,8 +76,8 @@ maps every board value onto a token and lists the mapping.
 - **Adopted by** — the maintainer, for this one design so far.
 - **Evidence** — #22 and #26.
 - **Moves up when** — a screen built on the tokens has been reviewed against its board.
-- **Limits** — the artifact link could not be read from the account the plan ran under, so
-  the run read a local copy of the artifact's files. A board's inline CSS is a sketch, not a
+- **Limits** — the artifact link could not be read from the account the plan ran under.
+  The run read a local copy of the artifact's files instead. A board's inline CSS is a sketch, not a
   token set, and an off-scale value is mapped rather than copied.
 
 ## Chapter Review in Backlog
@@ -102,7 +102,7 @@ objections as notes in the same store.
 - **Adopted by** — the maintainer, on the arc42 decision records so far. Eight remarks on the
   test-stack and package-management records were answered by #39, each thread with a reply.
 - **Evidence** — partial. The `finance-ai-review` entry ran the review over arc42 and design on
-  2026-10-21 (#23). Its 146 notes were written as annotation fences, which migration 038 removed
+  2026-10-21 (#23). Its 146 notes were written as annotation fences. Migration 038 removed those
   from the chapters in #24, when review notes left the chapter for Backlog's store. No run of
   `handle-remarks` is on record, and no chapter has been approved.
 - **Moves up when** — a round of viewer remarks has been resolved by `handle-remarks` and the

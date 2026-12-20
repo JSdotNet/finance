@@ -39,7 +39,7 @@ Rules:
   `@font-face`. Finance is local-first, so a web font service is not an option. Backlog
   declared its fonts and never loaded them; Finance MUST NOT repeat that.
 - Hanken Grotesk is bundled at weights 400, 500, 600, and 700, and IBM Plex Mono at 400 and
-  500: the weights the Finance App Design loads.
+  500. These are the weights the Finance App Design loads.
 - Headings keep their own token, with the base value, so a later display face changes one
   token and no component.
 - IBM Plex Mono is the amount font: every digit has one width, so columns of figures line
@@ -108,7 +108,7 @@ Rules:
 | Small | `font-size-sm` | `font-weight-normal` | `line-height-normal` | `letter-spacing-normal` | `font-family-base` |
 | Mono | `font-size-sm` | `font-weight-normal` | `line-height-relaxed` | `letter-spacing-normal` | `font-family-mono` |
 
-The ramp is compact, as the Finance App Design draws it: a page has one title, and below it
+The ramp is compact, as the Finance App Design draws it. A page has one title, and below it
 every card and section heading is `font-size-lg`. A label sits above the figure or field it
 names, in `color-text-secondary`, and table headers take the same style. A screen MUST NOT go
 deeper than H3. Backlog's H1 of `font-size-5xl`, and its H4 to H6, do not apply.
@@ -347,7 +347,7 @@ token it lands on. It covers:
 
 Colours are mapped in `color-scheme.md#finance-app-design-mapping`.
 
-A board value within one step of a token maps to the nearest token, a step being the gap
+A board value within one step of a token maps to the nearest token. A step is the gap
 between the two tokens either side of it. A value halfway between two tokens takes the
 larger for a font size, so no text drops below a minimum. It takes the smaller for spacing
 and radius, to keep the density compact. Spacing never rounds to zero. Twelve pixels of spacing,
