@@ -1,5 +1,14 @@
 {
   "id": "finance",
+  "bindings": {
+    "delivery.tracker": {
+      "provider": "github"
+    },
+    "delivery.sequencer": {
+      "provider": "mcp",
+      "server": "backlog"
+    }
+  },
   "phases": {
     "flow-code": {
       "phase-update-base": {
@@ -13,18 +22,19 @@
         "effort": "high"
       },
       "phase-implement": {
-        "model": "sonnet",
+        "model": "opus",
         "effort": "high"
       },
       "phase-review": {
         "model": "opus",
-        "effort": "high"
+        "effort": "xhigh"
       },
       "phase-build-test": {
-        "model": "sonnet"
+        "model": "opus",
+        "effort": "low"
       },
       "phase-verify": {
-        "model": "sonnet",
+        "model": "opus",
         "effort": "medium"
       },
       "phase-spec-check": {
@@ -34,7 +44,8 @@
       },
       "phase-create-pr": {},
       "phase-report-back": {
-        "model": "haiku"
+        "model": "opus",
+        "effort": "low"
       },
       "phase-summary": {
         "after": [
@@ -50,7 +61,7 @@
       },
       "phase-scope": {},
       "phase-drafting": {
-        "model": "sonnet",
+        "model": "opus",
         "effort": "medium"
       },
       "phase-drafting:arc42": {
@@ -58,7 +69,7 @@
         "effort": "high"
       },
       "phase-drafting:domain": {
-        "model": "opus",
+        "model": "fable",
         "effort": "high"
       },
       "phase-drafting:tech": {},
@@ -67,7 +78,8 @@
       "phase-check-review": {},
       "phase-create-pr": {},
       "phase-report-back": {
-        "model": "haiku"
+        "model": "opus",
+        "effort": "low"
       },
       "phase-summary": {
         "after": [
