@@ -23,6 +23,7 @@ value and the import that set that value belong together.
 | [Investment Kind](#investment-kind) | Recorded. |
 | Deposit per month | Recorded: what the person pays into this product each month. |
 | [Imported Value](#imported-value) | Recorded by a CSV import. An account has none until its first import. |
+| [Not updated](domain.md#not-updated) | Derived: whether the last import is older than the [staleness period](domain.md#staleness-period). |
 
 The value reaches Finance from the CSV export of the platform, through the adapter of the
 [Integration Seam](../../arc42/05-building-block-view.md#integration-seam). Finance does not

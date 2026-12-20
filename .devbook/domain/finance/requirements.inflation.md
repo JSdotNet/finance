@@ -215,14 +215,28 @@ type: requirement
 related: [.devbook/domain/finance/features.inflation.md#price-change-on-the-overview, .devbook/domain/finance/features.months.md#month-figures, .devbook/domain/finance/domain.price-index.md#yearly-rate]
 ```
 
-The system SHALL show on the overview, beside the change of the net income per month on the year before, the yearly rate of this year.
+The system SHALL show on the overview, beside the change of the net income per month on the year before, the latest official yearly rate of CBS.
 
-#### Scenario: A yearly rate for this year
+#### Scenario: An official rate for last year only
 
-- **Given** months of this year and of the year before
-- **And** a yearly rate for this year
+- **Given** an official yearly rate for last year and an estimated one for this year
 - **When** I open the overview
-- **Then** the net income per month shows its change on the year before with the yearly rate beside it
+- **Then** the official rate of last year stands beside the change of the net income per month
+
+### Requirement: The page shows the change of the gross pay
+
+```meta
+type: requirement
+related: [.devbook/domain/finance/features.inflation.md#keeping-pace, .devbook/domain/finance/domain.md#gross-pay, .devbook/domain/finance/features.net-pay.md#net-pay]
+```
+
+The system SHALL show on Inflation the change of the gross pay since the first year on record, from the gross salary the person gave on Net pay.
+
+#### Scenario: Gross pay in two years
+
+- **Given** a gross pay for the first year on record and for this year
+- **When** I open Inflation
+- **Then** the page shows the change of the gross pay since the first year
 
 ### Requirement: A CBS outage blocks nothing
 

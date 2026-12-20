@@ -64,22 +64,22 @@ The system SHALL show under the loans a total of the balances, the monthly payme
 
 ```meta
 type: requirement
-related: [.devbook/domain/finance/features.debts.md#debt-figures, .devbook/domain/finance/domain.md#outstanding-debt]
+related: [.devbook/domain/finance/features.debts.md#debt-figures, .devbook/domain/finance/domain.md#outstanding-debt, .devbook/domain/finance/domain.repayment-plan.invariants.md#invariant-the-change-in-debt-compares-with-the-start-of-the-year]
 ```
 
-The system SHALL show the outstanding debt, with its change since an earlier year on record, on Debts & loans and on the overview.
+The system SHALL show the outstanding debt, with its change since 1 January of this year, on Debts & loans and on the overview.
 
 #### Scenario: The debt on Debts & loans
 
-- **Given** running loans with balances in this year and an earlier year
+- **Given** running loans with a balance at the start of this year
 - **When** I open Debts & loans
-- **Then** the page shows the outstanding debt and its change since the earlier year
+- **Then** the page shows the outstanding debt and its change since 1 January of this year
 
 #### Scenario: The debt on the overview
 
-- **Given** running loans with balances in this year and an earlier year
+- **Given** running loans with a balance at the start of this year
 - **When** I open the overview
-- **Then** the key figures show the outstanding debt and its change
+- **Then** the key figures show the outstanding debt and its change since 1 January of this year
 
 ### Requirement: The monthly payment shows its interest
 
@@ -100,15 +100,21 @@ The system SHALL show the amount paid on the running loans each month and the pa
 
 ```meta
 type: requirement
-related: [.devbook/domain/finance/features.debts.md#repayment-strategy, .devbook/domain/finance/domain.repayment-plan.md#repayment-strategy]
+related: [.devbook/domain/finance/features.debts.md#repayment-strategy, .devbook/domain/finance/domain.repayment-plan.md#repayment-strategy, .devbook/domain/finance/context.md#picked-repayment-strategy]
 ```
 
-The system SHALL let the person switch Debts & loans between the regular schedule and the snowball.
+The system SHALL let the person pick the regular schedule or the snowball on Debts & loans, and keep that choice until the person picks the other.
 
 #### Scenario: From the snowball to the regular schedule
 
 - **Given** Debts & loans with the snowball picked
 - **When** I pick Regular schedule
+- **Then** the page shows the figures of the regular schedule
+
+#### Scenario: The choice stays
+
+- **Given** I picked Regular schedule on Debts & loans
+- **When** I open Debts & loans again
 - **Then** the page shows the figures of the regular schedule
 
 ### Requirement: The interest left follows the strategy
@@ -212,6 +218,28 @@ The system SHALL forecast the snowball by adding the monthly payment of each pai
 - **Given** a snowball forecast in which one loan is paid off before another
 - **When** I read the stage after that payoff
 - **Then** the freed monthly payment is added to the payment of the loan that is left
+
+### Requirement: The snowball adds the extra the person set
+
+```meta
+type: requirement
+related: [.devbook/domain/finance/features.debts.md#snowball, .devbook/domain/finance/context.md#snowball-extra, .devbook/domain/finance/domain.repayment-plan.invariants.md#invariant-the-snowball-starts-with-the-payments-of-loans-already-paid-off]
+```
+
+The system SHALL add the snowball extra the person set to the payments of paid-off loans in every month of the snowball forecast.
+
+#### Scenario: An extra amount is set
+
+- **Given** two running loans and a snowball extra per month
+- **When** I pick Snowball
+- **Then** the first stage puts that extra on the loan with the smaller balance
+
+#### Scenario: No extra amount
+
+- **Given** two running loans of which none is paid off
+- **And** no snowball extra
+- **When** I pick Snowball
+- **Then** the first stage adds nothing to the payment of either loan
 
 ### Requirement: The snowball stages are listed
 

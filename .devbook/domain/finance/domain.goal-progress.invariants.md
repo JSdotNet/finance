@@ -78,9 +78,9 @@ type: invariant
 ```
 
 The needed monthly amount of a goal equals its amount to go divided by the number of months
-up to and including its target date.
+from next month up to and including the month of its target date.
 
-Enforced at: open
+Enforced at: Progress()
 
 ### Invariant: The reach month follows from the monthly amount
 
@@ -89,9 +89,32 @@ type: invariant
 ```
 
 The reach month of a goal is the first month in which its saved amount, plus its monthly
-amount for every month from now, is at least its target.
+amount for every month from next month on, is at least its target.
 
-Enforced at: open
+Enforced at: Progress()
+
+### Invariant: A goal is behind when it needs more than its monthly amount
+
+```meta
+type: invariant
+related: [.devbook/domain/finance/domain.savings-goal.md#goal-status]
+```
+
+A linked goal below its target is behind when its needed monthly amount is above its
+monthly amount, and on track otherwise.
+
+Enforced at: Progress()
+
+### Invariant: The suggested monthly amount is the needed monthly amount
+
+```meta
+type: invariant
+```
+
+The monthly amount Finance suggests for a goal that is behind equals its needed monthly
+amount.
+
+Enforced at: Progress()
 
 ### Invariant: The share of the room uses the per-month financial room
 

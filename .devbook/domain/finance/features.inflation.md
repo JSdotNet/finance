@@ -81,8 +81,8 @@ demo: [.devbook/design/finance-app.demo.html#inflation/worth]
 ```
 
 The page shows what the net income of the first year has to be today to buy the same, beside
-what the person earns now. It also shows the raise that holds purchasing power, and the
-average real raise so far.
+what the person earns now. It also shows the raise that holds purchasing power, the average
+real raise so far, and how the gross pay changed since the first year.
 
 ### Price change on the overview
 
@@ -92,5 +92,5 @@ related: [.devbook/domain/finance/features.months.md#month-figures]
 demo: [.devbook/design/finance-app.demo.html#overview/kpis]
 ```
 
-On the overview, the price change of the year stands beside the change of the net income on
-the year before.
+On the overview, the latest official price change of CBS stands beside the change of the
+net income on the year before.

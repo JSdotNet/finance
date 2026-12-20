@@ -42,6 +42,7 @@ It records nothing. A figure that rests on an estimated yearly rate is itself an
 | [Net raise](domain.md#net-raise) and real raise per year | The net income per month of a year against the year before, and that year's yearly rate. |
 | Amount that keeps pace | The net income per month of the first year on record and the price change. |
 | Raise that holds purchasing power | The latest yearly rate. |
+| Gross pay change | The [gross pay](domain.md#gross-pay) of this year against the first year on record. |
 | Average real raise | The real raises of every year after the first year on record. |
 
 Invocation semantics: query/composition-oriented. Inflation asks it for every figure, and

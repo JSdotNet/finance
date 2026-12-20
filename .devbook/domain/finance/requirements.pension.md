@@ -265,21 +265,21 @@ Proved by: scenarios.md#pension-shows-the-room-left-and-the-expected-refund
 
 ```meta
 type: requirement
-related: [.devbook/domain/finance/features.pension.md#annuity-room, .devbook/domain/finance/features.transactions.md#bank-import, .devbook/domain/finance/domain.annuity-deduction.invariants.md#invariant-the-deposits-of-a-year-are-its-bank-transactions-into-a-pension-annuity]
+related: [.devbook/domain/finance/features.pension.md#annuity-room, .devbook/domain/banking/features.transactions.md#category-roles, .devbook/domain/finance/domain.annuity-deduction.invariants.md#invariant-the-deposits-of-a-year-are-its-bank-transactions-into-a-pension-annuity, .devbook/domain/finance/domain.annuity-deduction.invariants.md#invariant-a-category-marks-a-transaction-as-a-deposit-into-a-pension-annuity]
 ```
 
-The system SHALL count as deposited in a deduction year the imported bank transactions of that year that are categorised as a deposit into a pension annuity.
+The system SHALL count as deposited in a deduction year the bank transactions of that year in the cost category with the role Pension deposit.
 
 #### Scenario: A deposit is imported
 
 - **Given** an annuity room with room left for this year
-- **And** an imported transaction of this year that is categorised as a deposit into a pension annuity
+- **And** a transaction of this year in the cost category with the role Pension deposit
 - **When** I open Pension
 - **Then** the room left is lower by the amount of that transaction
 
 #### Scenario: A transaction of another category
 
-- **Given** an imported transaction of this year that is not categorised as a deposit into a pension annuity
+- **Given** a transaction of this year in a cost category without the role Pension deposit
 - **When** I open Pension
 - **Then** the room left does not count that transaction
 

@@ -152,6 +152,27 @@ The system SHALL list each investment account with its platform, its product, it
 - **When** I open Investments
 - **Then** its row shows the platform, product, deposit per month, value and day of last import
 
+### Requirement: An account whose import is old says so
+
+```meta
+type: requirement
+related: [.devbook/domain/finance/features.investments.md#platforms, .devbook/domain/finance/domain.md#not-updated, .devbook/domain/finance/domain.investment-account.invariants.md#invariant-an-account-is-not-updated-once-its-import-is-older-than-the-staleness-period]
+```
+
+The system SHALL show an investment account as Not updated when its last import is older than the staleness period.
+
+#### Scenario: An old import
+
+- **Given** an investment account whose last import is older than the staleness period
+- **When** I open Investments
+- **Then** its row shows Not updated
+
+#### Scenario: A recent import
+
+- **Given** an investment account whose last import lies within the staleness period
+- **When** I open Investments
+- **Then** its row does not show Not updated
+
 ### Requirement: An account that was never imported says so
 
 ```meta

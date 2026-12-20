@@ -61,9 +61,10 @@ related: [.devbook/domain/finance/domain.md#price-change, .devbook/domain/financ
 ```
 
 The price change from one year to a later year equals the product of one plus the yearly
-rate of every year after the first, up to and including the last, less one.
+rate of every year after the first, up to and including the last, less one. The yearly rates
+are the ones CBS published.
 
-Enforced at: open
+Enforced at: Change()
 
 ### Invariant: The person changes no rate of the price index
 

@@ -171,10 +171,10 @@ The system SHALL list under Coming up the end date of an active subscription who
 
 ```meta
 type: requirement
-related: [.devbook/domain/finance/features.overview.md#coming-up, .devbook/domain/finance/features.debts.md#snowball, .devbook/domain/finance/domain.repayment-plan.md#repayment-plan]
+related: [.devbook/domain/finance/features.overview.md#coming-up, .devbook/domain/finance/features.debts.md#repayment-strategy, .devbook/domain/finance/domain.repayment-plan.md#repayment-plan, .devbook/domain/finance/domain.deadlines.invariants.md#invariant-the-loan-payoff-is-the-next-one-under-the-strategy-the-person-picked]
 ```
 
-The system SHALL list under Coming up the month the next loan is paid off under the snowball, with the balance left and the loan its payment rolls into.
+The system SHALL list under Coming up the month the next loan is paid off under the picked repayment strategy, with the balance left.
 
 #### Scenario: The snowball is picked
 
@@ -182,6 +182,12 @@ The system SHALL list under Coming up the month the next loan is paid off under 
 - **When** I open the overview
 - **Then** Coming up lists the payoff month of the loan with the smallest balance
 - **And** the row shows the balance left and names the loan that receives its payment next
+
+#### Scenario: The regular schedule is picked
+
+- **Given** two running loans and the regular schedule as repayment strategy
+- **When** I open the overview
+- **Then** Coming up lists the first payoff month under the regular schedule
 
 ### Requirement: A group page shows a tile for each screen of its group
 

@@ -38,7 +38,7 @@ It records nothing.
 | [Net electricity](domain.md#net-electricity) and gas use | The latest energy usage on record. |
 | Gas change | The gas used in the latest energy usage against an earlier one. |
 | Reading gap | The month the latest energy usage ended, while that month lies in the past. |
-| Energy and water per year | The per-month amount of the cost category that holds energy and water, from [Year Summary](domain.year-summary.md#year-summary). |
+| Energy and water per year | The per-month amount of the cost category with the role [Energy & water](../banking/domain.cost-category.md#category-role), from [Year Summary](domain.year-summary.md#year-summary). |
 
 The Energy & EV page calls a contract that is out of contract expired. The rules on ending
 and renewing an energy contract are in

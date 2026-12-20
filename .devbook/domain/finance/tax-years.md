@@ -287,12 +287,15 @@ and the method. The rates themselves are data.
 
 ## 2027
 
-> **Provisional.** Every value in this section is provisional until it is checked against
-> the text published in the Staatsblad, the Dutch bulletin of acts. An estimate that uses a
-> 2027 value says that it is provisional.
+> **Provisional.** A 2027 value is provisional while no published official text confirms
+> it, or while it is derived from other values. Each table says which of its values are. An
+> estimate that uses a provisional value says that it is provisional.
 
-The 2027 values are those of the tax plan the Senate adopted on
-[15 December 2026](https://www.eerstekamer.nl/wetsvoorstel/37022_belastingplan_2027).
+The 2027 tax values are those of the tax plan the Senate adopted on
+[15 December 2026](https://www.eerstekamer.nl/wetsvoorstel/37022_belastingplan_2027). They
+are provisional until they are checked against the text published in the Staatsblad, the
+Dutch bulletin of acts. A value that is not confirmed or is derived is written here with
+the mark, and is not left out.
 
 ### Box 1 2027
 
@@ -339,7 +342,7 @@ own contribution, and the 60 months are those of [Company car 2026](#company-car
 | Zero-emission, first admitted in 2022 | 16% up to EUR 35,000 within the 60 months. After them, 20% up to EUR 30,000. | [Payroll tables 2027](https://download.belastingdienst.nl/belastingdienst/docs/bijlage-nieuwsbrief-loonheffingen-2027-lh2091b71fd.pdf) |
 | Zero-emission, first admitted in 2021 | 12% up to EUR 40,000 within the 60 months. After them, 20% up to EUR 30,000. | [Payroll tables 2027](https://download.belastingdienst.nl/belastingdienst/docs/bijlage-nieuwsbrief-loonheffingen-2027-lh2091b71fd.pdf) |
 | Zero-emission, first admitted in 2017 to 2020 | 20% up to EUR 30,000. | [Payroll tables 2027](https://download.belastingdienst.nl/belastingdienst/docs/bijlage-nieuwsbrief-loonheffingen-2027-lh2091b71fd.pdf) |
-| Old car | A car older than 17 years: 35% of its market value. | [Payroll tables 2027](https://download.belastingdienst.nl/belastingdienst/docs/bijlage-nieuwsbrief-loonheffingen-2027-lh2091b71fd.pdf), [Payroll newsletter 2027](https://download.belastingdienst.nl/belastingdienst/docs/nieuwsbrief-loonheffingen-2027-lh2091t72fd.pdf) |
+| Old car | A car older than 17 years: 35% of its market value. Provisional: the payroll handbook of October 2026 and a knowledge group text still say 25 years. | [Payroll tables 2027](https://download.belastingdienst.nl/belastingdienst/docs/bijlage-nieuwsbrief-loonheffingen-2027-lh2091b71fd.pdf), [Payroll newsletter 2027](https://download.belastingdienst.nl/belastingdienst/docs/nieuwsbrief-loonheffingen-2027-lh2091t72fd.pdf), [Belastingdienst knowledge group](https://kennisgroepen.belastingdienst.nl/publicaties/kg21320261-heretikettering-bij-wetswijziging-privegebruik-auto/) |
 | Levy on fossil cars | 12% of the list price per year. The employer pays it and may not pass it on. | [Rijksoverheid](https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/belastingen-op-auto-en-motor/ik-krijg-een-auto-van-de-zaak.-welke-belastingen-moet-ik-betalen), [Payroll newsletter 2027](https://download.belastingdienst.nl/belastingdienst/docs/nieuwsbrief-loonheffingen-2027-lh2091t72fd.pdf) |
 
 A zero-emission car first admitted from 2028 gets no reduced rate, per
@@ -361,13 +364,15 @@ Provisional, as [2027](#2027) says.
 |---|---|---|
 | Income ceiling | EUR 137,800, from 2027 up to and including 2032. | [Rijksoverheid](https://www.rijksoverheid.nl/themas/belastingen-uitkeringen-en-toeslagen/belastingplan/plannen-kabinet-belastingen-voor-inkomen), [Payroll newsletter 2027](https://download.belastingdienst.nl/belastingdienst/docs/nieuwsbrief-loonheffingen-2027-lh2091t72fd.pdf) |
 | Franchise | EUR 19,892. Provisional. | [Belastingdienst pension desk](https://centraalaanspreekpuntpensioenen.belastingdienst.nl/publicaties/va-26-008-v261211/), [Payroll tables 2027](https://download.belastingdienst.nl/belastingdienst/docs/bijlage-nieuwsbrief-loonheffingen-2027-lh2091b71fd.pdf) |
+| Highest jaarruimte | About EUR 35,372. Provisional: derived as 30% of the income ceiling less the franchise, and no official figure is published. | Derived from the two rows above. |
 | Reserveringsruimte, years | The unused jaarruimte of the ten years before: 2017 to 2026. | [Belastingdienst](https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/uitgaven_voor_inkomensvoorzieningen) |
 | Reserveringsruimte, highest | EUR 43,287. | [Belastingdienst](https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/uitgaven_voor_inkomensvoorzieningen) |
 | Deadline | A deposit is deducted in the year it is paid, so by 31 December. | [Belastingdienst](https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/uitgaven_voor_inkomensvoorzieningen) |
 
 ### State pension 2027
 
-Provisional, as [2027](#2027) says.
+The net amounts are provisional, as [2027](#2027) says, because they rest on the 2027 tax
+credits. The gross amounts and the ages are published, and are not provisional.
 
 | Rule | Value | Source |
 |---|---|---|
@@ -382,7 +387,8 @@ Provisional, as [2027](#2027) says.
 
 ### Net metering 2027
 
-Provisional, as [2027](#2027) says.
+Not provisional. The act is published, in
+[Staatsblad 2025, 17](https://zoek.officielebekendmakingen.nl/stb-2025-17.html).
 
 | Rule | Value | Source |
 |---|---|---|
@@ -401,4 +407,14 @@ Provisional, as [2027](#2027) says.
 
 | Rule | Value | Source |
 |---|---|---|
+| Energy tax on electricity, up to 10,000 kWh a year | 8.80 eurocent per kWh, without VAT, rounded. Provisional: the rate to five decimals is not published. | [Rijksfinancien key table 2027](https://www.rijksfinancien.nl/sites/default/files/bestanden/belastingplan-2027/pakket-belastingplan-2027/Fiscale-sleuteltabel-2027-incl-correctie-tarieven-energiebelasting-zelfstandigenaftrek.pdf) |
+| Energy tax on electricity, 10,001 to 50,000 kWh a year | 6.78 eurocent per kWh, without VAT. Provisional: the rate to five decimals is not published. | [Rijksfinancien key table 2027](https://www.rijksfinancien.nl/sites/default/files/bestanden/belastingplan-2027/pakket-belastingplan-2027/Fiscale-sleuteltabel-2027-incl-correctie-tarieven-energiebelasting-zelfstandigenaftrek.pdf) |
 | Tax credit per connection | EUR 519.58 a year, without VAT. | [Rijksoverheid](https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/energie-thuis/opbouw-energierekening) |
+
+### Home charging 2027
+
+Provisional, as [2027](#2027) says.
+
+| Rule | Value | Source |
+|---|---|---|
+| Paying back charging costs | The rules of [Home charging 2026](#home-charging-2026) carry over. Provisional: no payroll handbook for 2027 is published yet, and no change was found. | [Payroll handbook 2026, par. 23.3.9](https://download.belastingdienst.nl/belastingdienst/docs/handboek-loonheffingen-lh0221t63fd.pdf) |

@@ -22,7 +22,8 @@ related: [.devbook/domain/finance/domain.year-summary.md#year-summary]
 type: invariant
 ```
 
-A year's total of a figure equals the sum of that figure over the months of that year.
+A year's total of a figure equals the sum of that figure over the months on record of that
+year.
 
 Enforced at: Summarise()
 
@@ -43,10 +44,10 @@ Enforced at: Summarise()
 type: invariant
 ```
 
-A year's per-month amount of a figure equals the mean of that figure over the months of that
-year, extra income left out.
+A year's per-month amount of a figure equals the mean of that figure over the months on
+record of that year, extra income left out.
 
-Enforced at: open
+Enforced at: Summarise()
 
 ### Invariant: One rise threshold applies to every cost category
 
@@ -89,6 +90,6 @@ type: invariant
 related: [.devbook/domain/finance/domain.md#forecast-month]
 ```
 
-The figures of a forecast month are derived from the open and closed months of its year.
+The figures of a forecast month are derived from the months on record of its year.
 
 Enforced at: open

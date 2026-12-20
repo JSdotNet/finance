@@ -84,9 +84,9 @@ related: [.devbook/domain/finance/domain.md#return-compensation, .devbook/domain
 
 A kWh charged from the own solar panels costs what that kWh would have brought when
 returned: the price of a delivered kWh while it is netted, and the return compensation
-otherwise.
+once net metering has ended.
 
-Enforced at: open
+Enforced at: Compare()
 
 ### Invariant: Home charging costs the electricity charged at the home price
 

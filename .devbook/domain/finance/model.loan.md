@@ -18,7 +18,9 @@ classDiagram
         +String lender
         +InterestRate rate
         +Money monthlyPayment
-        +YearMonth endDate
+        +String counterparty
+        +CostCategoryId costCategory
+        +endDate() YearMonth
         +outstanding() Money
         +state() LoanState
     }
@@ -45,7 +47,10 @@ classDiagram
 
 - A loan owns its [Loan Balances](domain.loan.md#loan-balance), one per month.
 - Its outstanding balance and its [Loan State](domain.loan.md#loan-state) are methods,
-  because they follow from the latest balance.
+  because they follow from the latest balance. Its end date is a method, because it follows
+  from its own schedule.
+- A loan names the [Cost Category](../banking/domain.cost-category.md#cost-category) of
+  Banking its payment counts in by id, and holds the counterparty as the bank names it.
 - A loan holds no forecast. [Repayment Plan](domain.repayment-plan.md#repayment-plan) reads
   the loans and works out one forecast per
   [Repayment Strategy](domain.repayment-plan.md#repayment-strategy).

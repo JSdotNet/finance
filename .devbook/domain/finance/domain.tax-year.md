@@ -141,4 +141,4 @@ aliases: [FigureStatus]
 | Value | Meaning |
 |---|---|
 | Final | The figure is fixed for the year. |
-| Provisional | The official source still calls the figure provisional, or the figure is not yet checked against the published text of the law. A final figure can replace it. |
+| Provisional | The official source still calls the figure provisional, the figure is not yet checked against the published text of the law, or it is derived from other figures. A final figure can replace it. |

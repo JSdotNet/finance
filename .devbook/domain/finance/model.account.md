@@ -15,15 +15,20 @@ classDiagram
         <<aggregate>>
         +AccountId id
         +String name
-        +Money balance
+        +BankAccountId bankAccount
         +Buffer buffer
+        +balance() Money
         +filled() Percentage
     }
     class Buffer {
         <<value object>>
     }
+    class BankAccount {
+        <<aggregate, Banking>>
+    }
 
     Account "1" *-- "0..1" Buffer : owns
+    Account ..> BankAccount : by id
 ```
 
 ## Relationship notes
@@ -32,5 +37,8 @@ classDiagram
   appears in no buffer table.
 - How far the buffer is filled is a method, because it follows from the balance and the
   buffer.
-- An account knows nothing of the subscriptions paid from it, of the savings goals linked to
-  it, or of the transactions booked on it. Those name the account by id.
+- An account knows nothing of the subscriptions paid from it or of the savings goals linked
+  to it. Those name the account by id.
+- An account names the [Bank Account](../banking/domain.bank-account.md#bank-account) of
+  Banking by id, where Banking brings one. The balance is a method, because it is the one
+  the latest import reported.

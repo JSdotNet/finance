@@ -43,11 +43,11 @@ Enforced at: Summarise()
 
 ```meta
 type: invariant
-related: [.devbook/domain/finance/domain.year-summary.md#year-summary, .devbook/domain/finance/domain.cost-category.md#cost-category]
+related: [.devbook/domain/finance/domain.year-summary.md#year-summary, .devbook/domain/banking/domain.cost-category.md#cost-category]
 ```
 
 The energy and water payment of a year equals the per-month amount that Year Summary gives
-for the cost category that holds energy and water in that year.
+for the cost category that carries the role Energy & water.
 
 Enforced at: Summarise()
 
@@ -55,13 +55,13 @@ Enforced at: Summarise()
 
 ```meta
 type: invariant
-related: [.devbook/domain/finance/domain.cost-category.md#cost-category]
+related: [.devbook/domain/banking/domain.cost-category.md#category-role]
 ```
 
-Finance knows which one of the person's cost categories holds energy and water, also after
-the person renames it.
+The cost category that holds energy and water is the one that carries the role Energy &
+water, also after the person renames it.
 
-Enforced at: open
+Enforced at: Summarise()
 
 ### Invariant: The summary follows one energy contract
 

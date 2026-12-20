@@ -14,17 +14,7 @@ type: invariants
 related: [.devbook/domain/finance/domain.month.md#month]
 ```
 
-> The invariants of the Month aggregate and of the value objects it owns.
-
-### Invariant: A closed month does not change
-
-```meta
-type: invariant
-```
-
-No figure of a closed month changes until the month is reopened (`month-closed`).
-
-Enforced at: all mutations
+> The invariants of the Month aggregate.
 
 ### Invariant: Only an open month closes
 
@@ -46,48 +36,26 @@ A month reopens only from the state Closed (`month-not-closed`).
 
 Enforced at: Reopen()
 
-### Invariant: A month holds one fixed cost per cost category
+### Invariant: A closed month keeps the figures it had at closing
 
 ```meta
 type: invariant
-related: [.devbook/domain/finance/domain.cost-category.md#cost-category]
+related: [.devbook/domain/finance/domain.month-figures.md#month-figures]
 ```
 
-A month holds at most one fixed cost for each cost category, so setting a category's amount
-replaces the amount it had.
+The figures of a closed month are the ones it had at closing, whatever is imported or
+changed afterwards, until the month is reopened.
 
-Enforced at: SetFixedCost()
+Enforced at: open
 
-### Invariant: Fixed costs are the sum of the cost categories
+### Invariant: A month is on record once a transaction counts in it
 
 ```meta
 type: invariant
+related: [.devbook/domain/banking/domain.transaction.invariants.md#invariant-a-transaction-counts-in-the-month-of-its-booking-date]
 ```
 
-A month's fixed costs equal the sum of its fixed cost amounts. The sum is derived on every
-read and never stored.
-
-Enforced at: all mutations
-
-### Invariant: Financial room follows from the month's figures
-
-```meta
-type: invariant
-related: [.devbook/domain/finance/domain.md#financial-room]
-```
-
-A month's financial room equals its net income plus its extra income, less its fixed costs,
-its living budget, and its invest transfer. It is derived on every read and never stored.
-
-Enforced at: all mutations
-
-### Invariant: Only one month is open at a time
-
-```meta
-type: invariant
-```
-
-At most one month is in the state Open, so starting a new month and reopening a closed one
-both depend on the state of the others.
+A month comes to exist, in the state Open, when the first transaction that counts in it is
+imported.
 
 Enforced at: open

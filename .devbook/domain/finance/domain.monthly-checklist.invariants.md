@@ -17,14 +17,14 @@ related: [.devbook/domain/finance/domain.monthly-checklist.md#monthly-checklist]
 
 > The invariants of the Monthly Checklist domain service.
 
-### Invariant: A money step is booked once the person confirms its amount
+### Invariant: A money step is booked once a matching transaction is imported
 
 ```meta
 type: invariant
-related: [.devbook/domain/finance/domain.md#booked]
+related: [.devbook/domain/finance/domain.md#booked, .devbook/domain/banking/domain.transaction.md#transaction]
 ```
 
-A step for a money movement is booked once the person has confirmed that month's amount for
-it, and is to do until then.
+A step for a money movement is booked once a transaction of the month that matches the
+movement is on record, and is to do until then.
 
-Enforced at: open
+Enforced at: Steps()

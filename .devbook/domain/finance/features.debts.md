@@ -28,7 +28,7 @@ end date. With the snowball, the payment of a paid-off loan goes to the next loa
 debt ends sooner. Finance only forecasts: the person makes every payment at the lender.
 
 The monthly payment of a running loan also counts in the fixed costs of the month, as
-[Transactions](features.transactions.md#fixed-costs-per-category) describes.
+[Months](features.months.md#fixed-costs-per-category) describes.
 
 ### Loans table
 
@@ -48,9 +48,9 @@ type: sub-feature
 demo: [.devbook/design/finance-app.demo.html#debts, .devbook/design/finance-app.demo.html#debts/debt-free, .devbook/design/finance-app.demo.html#overview/kpis]
 ```
 
-Above the table, Finance shows the outstanding debt and how it changed, the amount paid each
-month with the interest in it, the interest left, and the year the person is debt-free. The
-overview shows the outstanding debt as well.
+Above the table, Finance shows the outstanding debt and how it changed since the start of
+the year, the amount paid each month with the interest in it, the interest left, and the
+year the person is debt-free. The overview shows the outstanding debt as well.
 
 ### Repayment strategy
 
@@ -59,9 +59,9 @@ type: sub-feature
 demo: [.devbook/design/finance-app.demo.html#debts/repay, .devbook/design/finance-app.demo.html#debts-regular/repay, .devbook/design/finance-app.demo.html#debts-regular/snowball]
 ```
 
-The person switches the page between the regular schedule and the snowball. The interest
-left, the debt-free year, and the forecast follow the strategy picked, and the debt-free
-year of the other strategy stays beside it for comparison.
+The person picks the regular schedule or the snowball, and Finance keeps that choice. The
+interest left, the debt-free year, and the forecast follow the strategy picked, and the
+debt-free year of the other strategy stays beside it for comparison.
 
 ### Repayment forecast
 
@@ -83,6 +83,6 @@ demo: [.devbook/design/finance-app.demo.html#debts/snowball, .devbook/design/fin
 ```
 
 With the snowball, the loan with the smallest balance is paid off first. Its payment then
-rolls into the next loan. Finance lists these stages in time order, ending with the
-debt-free year and the years won on the regular schedule. The loans table adds the year the
+rolls into the next loan, with any extra the person set. Finance lists these stages in time
+order, ending with the debt-free year and the years won. The loans table adds the year the
 snowball pays each loan off.

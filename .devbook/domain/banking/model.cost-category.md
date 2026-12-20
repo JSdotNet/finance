@@ -16,14 +16,18 @@ classDiagram
         +CostCategoryId id
         +String name
         +CategoryState state
+        +CategoryRole role
         +rename(name)
         +retire()
+        +restore()
         +addRule(rule)
+        +setRole(role)
     }
     class CategorisationRule {
         <<value object>>
         +MatchField field
         +String text
+        +matches(transaction) Boolean
     }
     class MatchField {
         <<enumeration>>
@@ -35,9 +39,16 @@ classDiagram
         Active
         Retired
     }
+    class CategoryRole {
+        <<enumeration>>
+        EnergyAndWater
+        PensionDeposit
+        InvestTransfer
+    }
 
     CostCategory "1" *-- "0..*" CategorisationRule : owns
     CostCategory --> CategoryState
+    CostCategory --> "0..1" CategoryRole
     CategorisationRule --> MatchField
 ```
 
@@ -46,7 +57,8 @@ classDiagram
 - A cost category owns its
   [Categorisation Rules](domain.cost-category.md#categorisation-rule). A rule has no
   identity of its own and does not outlive its category.
-- A [Month](model.month.md) names a cost category by id in each of its fixed costs, and a
-  [Transaction](model.transaction.md) names the one it is filed under. A cost category knows
-  nothing of either.
+- A [Transaction](model.transaction.md) names the cost category it is filed under by id. A
+  cost category knows nothing of it.
 - A name is a fact and not the identity, so renaming a category changes no reference to it.
+- The [Category Role](domain.cost-category.md#category-role) is optional. Finance finds a
+  category by its role, and not by its name.

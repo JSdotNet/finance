@@ -71,7 +71,7 @@ related: [.devbook/domain/finance/tax-years.md]
 The expected net per month is the net amount the person's pension overview gives for the
 expected gross, and Finance does not work it out from the gross amount.
 
-Enforced at: open
+Enforced at: Forecast()
 
 ### Invariant: The pension date follows the state pension age
 

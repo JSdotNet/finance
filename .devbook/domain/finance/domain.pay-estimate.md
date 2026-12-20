@@ -74,6 +74,9 @@ The what-if the person looks at. It holds a gross salary per month, the employee
 contribution per month, and a [Lease Car](#lease-car) or none. Two are equal when all three
 are equal.
 
+The gross salary the person gives as their payslip states it is also their
+[gross pay](domain.md#gross-pay), which Finance keeps.
+
 ### Lease Car
 
 ```meta

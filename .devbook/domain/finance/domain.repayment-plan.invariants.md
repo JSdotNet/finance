@@ -93,18 +93,31 @@ type: invariant
 The interest of a month equals the balance at the start of that month times one twelfth of
 the loan's yearly interest rate.
 
-Enforced at: open
+Enforced at: Forecast()
 
 ### Invariant: The snowball starts with the payments of loans already paid off
 
 ```meta
 type: invariant
+related: [.devbook/domain/finance/context.md#snowball-extra]
 ```
 
 The first extra payment of the snowball equals the monthly payments of the loans that were
-paid off before today.
+paid off before today, plus the snowball extra the person set.
 
-Enforced at: open
+Enforced at: Forecast()
+
+### Invariant: The change in debt compares with the start of the year
+
+```meta
+type: invariant
+related: [.devbook/domain/finance/domain.md#outstanding-debt]
+```
+
+The change in debt equals the outstanding debt of today against the outstanding debt on
+1 January of this year.
+
+Enforced at: Summarise()
 
 ### Invariant: A forecast counts no early-repayment fee
 

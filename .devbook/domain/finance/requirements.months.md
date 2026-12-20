@@ -13,10 +13,11 @@ related: [.devbook/domain/finance/features.months.md#months]
 
 > What the [Months](features.months.md#months) feature promises. The figures are the terms of
 > [domain.md](domain.md), and the sums behind them are invariants of
-> [Month](domain.month.invariants.md#month) and
-> [Year Summary](domain.year-summary.invariants.md#year-summary). What a bank import records,
-> and how the fixed costs follow from it, is promised under
-> [Transactions](requirements.transactions.md#transactions).
+> [Month Figures](domain.month-figures.invariants.md#month-figures) and
+> [Year Summary](domain.year-summary.invariants.md#year-summary). What a bank import records
+> is promised by Banking, under
+> [Transactions](../banking/requirements.transactions.md#transactions). How a month is set
+> against the budget is promised under [Budget](requirements.budget.md#budget).
 
 ### Requirement: A first run offers the import
 
@@ -25,7 +26,7 @@ type: requirement
 related: [.devbook/domain/finance/features.months.md#first-import, .devbook/design/interaction-guidelines.md#empty-states]
 ```
 
-The system SHALL show an empty overview that offers the Monthly.xlsx import and the bank CSV import while no month exists.
+The system SHALL show an empty overview that offers the Monthly.xlsx import and the bank import while no month exists.
 
 #### Scenario: Nothing is imported yet
 
@@ -42,9 +43,9 @@ The system SHALL offer the Monthly.xlsx import only while no month exists.
 
 #### Scenario: Months exist
 
-- **Given** months have been imported
+- **Given** a month on record
 - **When** I open the overview
-- **Then** the overview offers the bank CSV import and no Monthly.xlsx import
+- **Then** the overview offers the bank import and no Monthly.xlsx import
 
 ### Requirement: A first import fills the screens
 
@@ -53,12 +54,12 @@ type: requirement
 related: [.devbook/domain/finance/features.months.md#first-import]
 ```
 
-The system SHALL show the imported months on the overview and in Income & expenses once a first import has finished.
+The system SHALL show the months on record on the overview and in Income & expenses once a first import has finished.
 
 #### Scenario: The first import finishes
 
 - **Given** nothing is imported
-- **When** I import my Monthly.xlsx workbook
+- **When** I bring in the lines of my bank for the first time
 - **Then** the overview shows the key figures in place of the empty state
 
 ### Requirement: The overview shows the year's key figures
@@ -70,7 +71,7 @@ related: [.devbook/domain/finance/features.months.md#month-figures, .devbook/dom
 
 The system SHALL show on the overview the current year's net income per month, fixed costs per month, financial room per month, and room for the whole year.
 
-#### Scenario: Months are imported
+#### Scenario: Months are on record
 
 Proved by: scenarios.md#the-overview-shows-the-key-figures
 
@@ -119,20 +120,90 @@ The system SHALL list each month on record of the current year with net income, 
 - **When** I open the months of the year in Income & expenses
 - **Then** the table shows one row per month on record and one year row
 
-#### Scenario: The months after the open month
+#### Scenario: The months after the latest month on record
 
-- **Given** a year whose open month is not its last month
+- **Given** a year whose latest month on record is not its last month
 - **When** I open the months of the year in Income & expenses
-- **Then** the table lists no month after the open month
+- **Then** the table lists no month after that month
 
-### Requirement: Extra income counts in the month the person sets
+### Requirement: Transactions make up the fixed cost of their category
 
 ```meta
 type: requirement
-related: [.devbook/domain/finance/features.months.md#extra-income, .devbook/domain/finance/domain.month.md#extra-income]
+related: [.devbook/domain/finance/features.months.md#fixed-costs-per-category, .devbook/domain/finance/domain.month-figures.invariants.md#invariant-a-categorised-transaction-counts-in-the-fixed-cost-of-its-category]
 ```
 
-The system SHALL count an extra income in the financial room of the month the person set for it and of no other month.
+The system SHALL count each categorised transaction of a month in that month's fixed cost of its cost category.
+
+#### Scenario: Two transactions in one category
+
+- **Given** an open month with two transactions in one cost category
+- **When** I read the month's fixed costs
+- **Then** the fixed cost of that category includes both amounts
+
+#### Scenario: An uncategorised transaction
+
+- **Given** an open month with an uncategorised transaction
+- **When** I read the month's fixed costs
+- **Then** no cost category includes its amount
+
+### Requirement: Subscriptions and loans feed the category they name
+
+```meta
+type: requirement
+related: [.devbook/domain/finance/features.months.md#fixed-costs-per-category, .devbook/domain/finance/domain.month-figures.invariants.md#invariant-an-active-subscription-feeds-the-fixed-costs-of-the-month, .devbook/domain/finance/domain.month-figures.invariants.md#invariant-a-running-loan-feeds-the-fixed-costs-of-the-month, .devbook/domain/finance/domain.month-figures.invariants.md#invariant-a-subscription-and-a-loan-each-feed-the-cost-category-they-name]
+```
+
+The system SHALL count the per-month amount of each active subscription and the monthly payment of each running loan in the month's fixed cost of the cost category it names.
+
+#### Scenario: An active subscription
+
+- **Given** an open month and an active subscription that no transaction of the month pays
+- **When** I read the month's fixed costs
+- **Then** the fixed cost of the category the subscription names includes its per-month amount
+
+#### Scenario: A running loan
+
+- **Given** an open month and a running loan that no transaction of the month pays
+- **When** I read the month's fixed costs
+- **Then** the fixed cost of the category the loan names includes its monthly payment
+
+#### Scenario: A cancelled subscription
+
+- **Given** an open month and a cancelled subscription
+- **When** I read the month's fixed costs
+- **Then** they include nothing for that subscription
+
+### Requirement: A payment counts once
+
+```meta
+type: requirement
+related: [.devbook/domain/finance/features.months.md#fixed-costs-per-category, .devbook/domain/finance/domain.month-figures.invariants.md#invariant-a-payment-counts-once-in-a-month, .devbook/domain/finance/domain.month-figures.invariants.md#invariant-a-payment-is-found-by-counterparty-and-cost-category-within-the-month]
+```
+
+The system SHALL count a subscription amount or a loan payment once in a month's fixed costs when a transaction of that month to its counterparty and in its cost category already pays it.
+
+#### Scenario: A subscription the bank already booked
+
+- **Given** an active subscription that names a counterparty and a cost category
+- **And** a transaction of an open month to that counterparty in that category
+- **When** I read the month's fixed costs
+- **Then** they count that payment once
+
+#### Scenario: A transaction to another counterparty
+
+- **Given** an active subscription and a transaction of an open month in its category to another counterparty
+- **When** I read the month's fixed costs
+- **Then** they include both the transaction and the per-month amount of the subscription
+
+### Requirement: Extra income counts in the month the bank booked it
+
+```meta
+type: requirement
+related: [.devbook/domain/finance/features.months.md#extra-income, .devbook/domain/finance/domain.month-figures.md#extra-income]
+```
+
+The system SHALL count an extra income in the financial room of the month its transaction counts in and of no other month.
 
 #### Scenario: Holiday pay in one month
 
@@ -140,7 +211,7 @@ Proved by: scenarios.md#the-month-table-shows-the-holiday-pay-as-extra-income
 
 #### Scenario: A month without extra income
 
-- **Given** holiday pay recorded in one month of a year
+- **Given** a transaction with holiday pay that counts in one month of a year
 - **When** I read another month of that year
 - **Then** its financial room holds no part of the holiday pay
 
@@ -148,10 +219,10 @@ Proved by: scenarios.md#the-month-table-shows-the-holiday-pay-as-extra-income
 
 ```meta
 type: requirement
-related: [.devbook/domain/finance/features.months.md#extra-income]
+related: [.devbook/domain/finance/features.months.md#extra-income, .devbook/domain/finance/domain.month-figures.invariants.md#invariant-extra-income-takes-its-kind-from-its-cost-category]
 ```
 
-The system SHALL name under the room chart each extra income of the year with its kind and its month.
+The system SHALL name under the room chart each extra income of the year with its cost category and its month.
 
 #### Scenario: Holiday pay stands out
 
@@ -164,13 +235,13 @@ type: requirement
 related: [.devbook/domain/finance/features.months.md#forecast-months, .devbook/domain/finance/domain.md#forecast-month, .devbook/domain/finance/domain.year-summary.invariants.md#invariant-a-forecast-month-is-never-a-month-on-record]
 ```
 
-The system SHALL draw each month after the open month in the room chart as a forecast, lighter than an actual month.
+The system SHALL draw each month after the latest month on record in the room chart as a forecast, lighter than an actual month.
 
 #### Scenario: Forecast in the room chart
 
-- **Given** a year whose open month is not its last month
+- **Given** a year whose latest month on record is not its last month
 - **When** I open the overview
-- **Then** the room chart draws every month after the open month lighter than the months before it
+- **Then** the room chart draws every month after that month lighter than the months before it
 
 ### Requirement: Closing is offered in two places
 
@@ -179,7 +250,7 @@ type: requirement
 related: [.devbook/domain/finance/features.months.md#close-and-reopen-a-month]
 ```
 
-The system SHALL offer closing the open month on the overview and on the Monthly page.
+The system SHALL offer closing an open month on the overview and on the Monthly page.
 
 #### Scenario: Closing from the Monthly page
 
@@ -222,7 +293,7 @@ type: requirement
 related: [.devbook/domain/finance/features.months.md#close-and-reopen-a-month, .devbook/domain/finance/domain.month.md#month]
 ```
 
-The system SHALL set the open month to Closed when the person confirms, whether or not checklist steps are still open.
+The system SHALL set an open month to Closed when the person confirms, whether or not checklist steps are still open.
 
 #### Scenario: The person confirms
 
@@ -260,7 +331,7 @@ The system SHALL leave the month open and its figures unchanged when the person 
 
 #### Scenario: The person answers Not yet
 
-- **Given** the close confirmation for the open month
+- **Given** the close confirmation for an open month
 - **When** I choose Not yet
 - **Then** the month table still lists the month as Open
 
@@ -268,16 +339,16 @@ The system SHALL leave the month open and its figures unchanged when the person 
 
 ```meta
 type: requirement
-related: [.devbook/domain/finance/features.months.md#close-and-reopen-a-month, .devbook/domain/finance/domain.month.invariants.md#invariant-a-closed-month-does-not-change]
+related: [.devbook/domain/finance/features.months.md#close-and-reopen-a-month, .devbook/domain/finance/domain.month.invariants.md#invariant-a-closed-month-keeps-the-figures-it-had-at-closing]
 ```
 
 The system SHALL keep every figure of a closed month as it was at closing until the person reopens the month.
 
-#### Scenario: A change reaches a closed month
+#### Scenario: A change after closing
 
 - **Given** a closed month
-- **When** a change to one of its figures is attempted
-- **Then** Finance refuses the change with the reason that the month is closed
+- **When** something that feeds one of its figures changes
+- **Then** the month table shows the figures the month had at closing
 
 ### Requirement: A closed month can be reopened
 
@@ -301,13 +372,34 @@ type: requirement
 related: [.devbook/domain/finance/features.months.md#monthly-checklist, .devbook/domain/finance/domain.monthly-checklist.md#monthly-checklist]
 ```
 
-The system SHALL list for the open month the steps salary received, fixed costs paid, living budget moved, and invest transfer made, in that order, each with its amount and its state.
+The system SHALL list for an open month the steps salary received, fixed costs paid, living budget moved, and invest transfer made, in that order, each with its amount and its state.
 
-#### Scenario: The steps of the open month
+#### Scenario: The steps of an open month
 
 - **Given** an open month
 - **When** I open the Monthly page
 - **Then** the checklist lists the four money steps in that order
+
+### Requirement: A money step is booked by its transaction
+
+```meta
+type: requirement
+related: [.devbook/domain/finance/features.months.md#monthly-checklist, .devbook/domain/finance/domain.md#booked, .devbook/domain/finance/domain.monthly-checklist.invariants.md#invariant-a-money-step-is-booked-once-a-matching-transaction-is-imported]
+```
+
+The system SHALL show a money step of the checklist as booked once a matching transaction of the month is imported, and as to do until then.
+
+#### Scenario: No transaction yet
+
+- **Given** an open month with no transaction in the cost category with the role Invest transfer
+- **When** I open the Monthly page
+- **Then** the step invest transfer made is to do
+
+#### Scenario: The transaction is imported
+
+- **Given** an open month whose step invest transfer made is to do
+- **When** a transaction of that month in the category with the role Invest transfer is imported
+- **Then** the step invest transfer made is booked
 
 ### Requirement: A checklist step links to its screen
 
@@ -320,7 +412,7 @@ The system SHALL link a checklist step to the screen that handles it, where such
 
 #### Scenario: From a step to its screen
 
-- **Given** the checklist of the open month
+- **Given** the checklist of an open month
 - **When** I follow the link of the step salary received
 - **Then** Income & expenses opens
 
@@ -337,6 +429,21 @@ The system SHALL show for every year on record the per-month net income, each co
 
 Proved by: scenarios.md#the-financial-room-is-compared-with-the-year-before
 
+### Requirement: A per-month amount is the mean of the months on record
+
+```meta
+type: requirement
+related: [.devbook/domain/finance/features.months.md#year-view, .devbook/domain/finance/domain.year-summary.invariants.md#invariant-a-per-month-amount-is-the-mean-of-the-years-months]
+```
+
+The system SHALL show as a year's per-month amount the mean of that figure over the year's months on record.
+
+#### Scenario: A year that is not over
+
+- **Given** a year with three months on record
+- **When** I open the year view
+- **Then** each per-month amount of that year is the mean over those three months
+
 ### Requirement: The year view adds extra income to the room per year
 
 ```meta
@@ -344,11 +451,11 @@ type: requirement
 related: [.devbook/domain/finance/features.months.md#year-view, .devbook/domain/finance/domain.year-summary.md#year-summary]
 ```
 
-The system SHALL show for every year the extra income of each kind and the room per year below the per-month financial room.
+The system SHALL show for every year the extra income of each cost category and the room per year below the per-month financial room.
 
 #### Scenario: A year with holiday pay
 
-- **Given** a year with holiday pay recorded in one month
+- **Given** a year with holiday pay booked in one month
 - **When** I open the year view
 - **Then** that year shows the holiday pay on its own row above the room per year
 

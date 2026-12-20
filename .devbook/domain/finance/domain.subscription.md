@@ -9,7 +9,7 @@ type: domain
 ```meta
 type: aggregate
 aliases: [Contract]
-related: [.devbook/domain/finance/domain.subscription.invariants.md#subscription, .devbook/domain/finance/features.subscriptions.md#subscriptions, .devbook/domain/finance/domain.account.md#account, .devbook/domain/finance/domain.month-figures.md#month-figures, .devbook/domain/finance/context.md#rise-threshold, .devbook/domain/finance/domain.md#money, .devbook/domain/finance/tax-years.md]
+related: [.devbook/domain/finance/domain.subscription.invariants.md#subscription, .devbook/domain/finance/features.subscriptions.md#subscriptions, .devbook/domain/finance/domain.account.md#account, .devbook/domain/finance/domain.month-figures.md#month-figures, .devbook/domain/banking/domain.cost-category.md#cost-category, .devbook/domain/banking/domain.payment-match.md#payment-match, .devbook/domain/finance/context.md#rise-threshold, .devbook/domain/finance/domain.md#money, .devbook/domain/finance/tax-years.md]
 ```
 
 ```mermaid
@@ -29,18 +29,23 @@ The state is persisted. A draft is a subscription the person is still adding.
 |---|---|
 | Name | Recorded. |
 | [Subscription Type](#subscription-type) | Recorded. |
-| [Contract Kind](#contract-kind) | Recorded. |
+| [Contract Kind](#contract-kind) | Derived from the subscription type. |
 | Paid from | Recorded: the id of an [Account](domain.account.md#account). |
-| Per-month amount | Recorded per year as a [Yearly Price](#yearly-price). The current year's price is the per-month amount. |
+| Counterparty | Recorded: who is paid, as the bank names it on a transaction. |
+| Cost category | Recorded: the id of the [Cost Category](../banking/domain.cost-category.md#cost-category) of Banking the payment counts in. |
+| Per-month amount | Recorded as [Dated Prices](#dated-price). The amount that holds today is the per-month amount. |
+| [Yearly Price](#yearly-price) | Derived per year from the dated prices. |
 | [Contract Term](#contract-term) | Recorded. |
 | Provider link | Recorded: the web address of the provider's own site. |
 | When it stopped | Recorded once the subscription is cancelled. |
 | Change since the first year | Derived from the yearly prices. |
+| Notice period | Derived: the one of the contract kind, or a shorter one the contract term holds. |
 | [Subscription Status](#subscription-status) | Derived for a given day. |
 | [Needs action](domain.md#needs-action) | Derived from the status. |
 
-The per-month amount of an active subscription counts in the fixed costs of the month, as
-[Month Figures](domain.month-figures.md#month-figures) works them out.
+The per-month amount of an active subscription counts in the fixed cost of its cost
+category, as [Month Figures](domain.month-figures.md#month-figures) works it out. A
+transaction of the month to the counterparty, in that category, is its payment.
 
 Other aggregates refer to a subscription by its id only. The rules are on
 [the invariants page](domain.subscription.invariants.md#subscription).
@@ -69,9 +74,9 @@ aliases: [ContractKind]
 related: [.devbook/domain/finance/tax-years.md]
 ```
 
-Which published rule on cancelling and renewing applies to the contract. The type does not
-say this: a health insurance and a car insurance are both of the type Insurance, and follow
-different rules. The rules of the year in which a day falls apply to that day.
+Which published rule on cancelling and renewing applies to the contract. It follows from
+the [Subscription Type](#subscription-type), and the person sets none. The rules of the
+year in which a day falls apply to that day.
 
 | Value | Meaning | Published rule |
 |---|---|---|
@@ -89,10 +94,12 @@ aliases: [ContractTerm, Contract end]
 ```
 
 When the contract ends and how it goes on. It holds an end date, a [Renewal](#renewal),
-both, or neither. Two are equal when both parts are equal.
+both, or neither. It can also hold a notice period of the contract's own. Two are equal
+when every part is equal.
 
 An end date with a renewal is the day the contract renews. An end date without one is the
-day a fixed term ends.
+day a fixed term ends. The end date of a health insurance is not typed: it is the
+cancelling deadline of its year.
 
 ### Renewal
 
@@ -105,6 +112,19 @@ type: enum
 | Monthly | The contract runs on from month to month. |
 | Yearly | The contract runs on for a year at a time. |
 
+### Dated Price
+
+```meta
+type: value-object
+aliases: [DatedPrice]
+```
+
+A new per-month amount of a subscription, with the day from which it holds. Two are equal
+when day and amount are equal.
+
+The dated prices are the price history of the contract. The latest one that has started
+gives the per-month amount of today.
+
 ### Yearly Price
 
 ```meta
@@ -113,7 +133,7 @@ aliases: [YearlyPrice, Per month]
 ```
 
 The per-month amount a subscription cost in one year. It holds a year and an amount, and two
-are equal when both are equal.
+are equal when both are equal. Finance derives it from the [dated prices](#dated-price).
 
 The yearly prices let Finance compare a subscription with the first year on record and with
 the year before.

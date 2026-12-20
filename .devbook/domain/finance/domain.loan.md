@@ -9,7 +9,7 @@ type: domain
 ```meta
 type: aggregate
 aliases: [Debt]
-related: [.devbook/domain/finance/domain.loan.invariants.md#loan, .devbook/domain/finance/features.debts.md#debts, .devbook/domain/finance/domain.month-figures.md#month-figures, .devbook/domain/finance/domain.md#money, .devbook/domain/finance/domain.md#year-month]
+related: [.devbook/domain/finance/domain.loan.invariants.md#loan, .devbook/domain/finance/features.debts.md#debts, .devbook/domain/finance/domain.month-figures.md#month-figures, .devbook/domain/banking/domain.cost-category.md#cost-category, .devbook/domain/banking/domain.payment-match.md#payment-match, .devbook/domain/finance/domain.md#money, .devbook/domain/finance/domain.md#year-month]
 ```
 
 ```mermaid
@@ -27,16 +27,19 @@ contract and change together.
 |---|---|
 | Name | Recorded. |
 | Lender | Recorded: the lender's name. |
+| Counterparty | Recorded: who is paid, as the bank names it on a transaction. |
+| Cost category | Recorded: the id of the [Cost Category](../banking/domain.cost-category.md#cost-category) of Banking the payment counts in. |
 | [Interest Rate](#interest-rate) | Recorded. |
 | Monthly payment | Recorded: one amount for interest and repayment together. |
-| End date | Recorded: the month the loan ends on its own schedule. |
+| End date | Derived: the month the loan ends on its own schedule. |
 | [Loan Balance](#loan-balance) | Recorded per month. The latest is the outstanding balance. |
 | [Loan State](#loan-state) | Derived from the outstanding balance. |
 | Months left | Derived from the end date. |
 | Interest left, and the month the snowball pays the loan off | Derived by [Repayment Plan](domain.repayment-plan.md#repayment-plan). |
 
-The monthly payment of a running loan counts in the fixed costs of the month, as
-[Month Figures](domain.month-figures.md#month-figures) works them out.
+The monthly payment of a running loan counts in the fixed cost of its cost category, as
+[Month Figures](domain.month-figures.md#month-figures) works it out. A transaction of the
+month to the counterparty, in that category, is its payment.
 
 Other aggregates refer to a loan by its id only. The rules are on
 [the invariants page](domain.loan.invariants.md#loan).

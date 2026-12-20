@@ -51,16 +51,64 @@ A subscription in the state Cancelled holds the day or the year it stopped
 
 Enforced at: Cancel()
 
-### Invariant: A subscription holds one yearly price per year
+### Invariant: A subscription holds one dated price per day
 
 ```meta
 type: invariant
+related: [.devbook/domain/finance/domain.subscription.md#dated-price]
 ```
 
-A subscription holds at most one yearly price for each year, so setting a year's price
-replaces the price it had.
+A subscription holds at most one dated price for each day, so setting the price of a day
+replaces the price that day had.
+
+Enforced at: SetPrice()
+
+### Invariant: A year has one yearly price
+
+```meta
+type: invariant
+related: [.devbook/domain/finance/domain.subscription.md#yearly-price]
+```
+
+The yearly price of a year is one per-month amount, also when the price changed during that
+year.
 
 Enforced at: open
+
+### Invariant: The contract kind follows from the subscription type
+
+```meta
+type: invariant
+related: [.devbook/domain/finance/domain.subscription.md#contract-kind, .devbook/domain/finance/domain.subscription.md#subscription-type]
+```
+
+The contract kind of a subscription is derived from its subscription type, and the person
+sets none.
+
+Enforced at: ContractKind()
+
+### Invariant: A subscription type gives one contract kind
+
+```meta
+type: invariant
+related: [.devbook/domain/finance/domain.subscription.md#contract-kind, .devbook/domain/finance/domain.subscription.md#subscription-type]
+```
+
+Every subscription type leads to exactly one contract kind.
+
+Enforced at: open
+
+### Invariant: The notice period is the statutory one unless the contract gives a shorter one
+
+```meta
+type: invariant
+related: [.devbook/domain/finance/domain.subscription.md#contract-term, .devbook/domain/finance/tax-years.md]
+```
+
+The notice period of a subscription is the one the published rule of its contract kind
+gives, unless its contract term holds a shorter one.
+
+Enforced at: NoticePeriod()
 
 ### Invariant: A draft becomes active once its main facts are filled
 
@@ -91,10 +139,10 @@ type: invariant
 related: [.devbook/domain/finance/tax-years.md]
 ```
 
-The end date of a health insurance is the last day for cancelling that the
+The end date of a health insurance is derived: it is the last day for cancelling that the
 [health insurance rules](tax-years.md#health-insurance-2026) of the year give.
 
-Enforced at: open
+Enforced at: EndDate()
 
 ### Invariant: The switch window opens when the next premium is due
 
@@ -107,4 +155,4 @@ A health insurance has the status Switch window open from the day the
 [health insurance rules](tax-years.md#health-insurance-2026) of the year give for announcing
 the next premium, until its end date.
 
-Enforced at: open
+Enforced at: Status()

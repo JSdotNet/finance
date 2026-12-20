@@ -89,13 +89,13 @@ Enforced at: open
 
 ```meta
 type: invariant
-related: [.devbook/domain/finance/domain.repayment-plan.md#repayment-strategy]
+related: [.devbook/domain/finance/domain.repayment-plan.md#repayment-strategy, .devbook/domain/finance/context.md#picked-repayment-strategy]
 ```
 
-The loan payoff that is listed is the first payoff month still ahead under the repayment
-strategy the person picked.
+The loan payoff that is listed is the first payoff month still ahead under the
+[picked repayment strategy](context.md#picked-repayment-strategy).
 
-Enforced at: open
+Enforced at: List()
 
 ### Invariant: The review amount is the raise over the net income
 

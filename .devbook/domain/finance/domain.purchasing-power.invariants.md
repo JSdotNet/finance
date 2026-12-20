@@ -108,3 +108,15 @@ The average real raise equals the mean of the real raises of every year after th
 on record.
 
 Enforced at: open
+
+### Invariant: The gross pay change compares with the first year on record
+
+```meta
+type: invariant
+related: [.devbook/domain/finance/domain.md#gross-pay, .devbook/domain/finance/domain.md#first-year-on-record]
+```
+
+The gross pay change equals the gross pay of this year against the gross pay of the first
+year on record, as a percentage.
+
+Enforced at: Assess()

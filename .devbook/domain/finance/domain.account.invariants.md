@@ -16,6 +16,30 @@ related: [.devbook/domain/finance/domain.account.md#account]
 
 > The invariants of the Account aggregate and of the value object it owns.
 
+### Invariant: An account exists once an import names it
+
+```meta
+type: invariant
+related: [.devbook/domain/banking/domain.bank-account.md#bank-account, .devbook/domain/finance/features.months.md#first-import]
+```
+
+An account comes to exist when Banking brings its bank account or when the Monthly.xlsx
+workbook names it.
+
+Enforced at: Register()
+
+### Invariant: The balance of an account comes from the import
+
+```meta
+type: invariant
+related: [.devbook/domain/banking/domain.bank-account.invariants.md#invariant-the-balance-is-the-one-the-latest-import-reported]
+```
+
+The balance of an account is the balance the latest import reported for it, and the person
+types none.
+
+Enforced at: Balance()
+
 ### Invariant: Filled is the balance against the buffer
 
 ```meta

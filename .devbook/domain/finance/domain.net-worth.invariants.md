@@ -70,31 +70,31 @@ type: invariant
 related: [.devbook/domain/finance/domain.investment-account.md#investment-kind, .devbook/domain/finance/domain.md#pension-annuity]
 ```
 
-The value of a pension annuity counts in one group of assets only, and not in both the
-investments and the pension pots.
+The value of a pension annuity counts under the pension pots, and not under the
+investments.
 
-Enforced at: open
+Enforced at: Calculate()
 
-### Invariant: The savings are the total saved on the goals
+### Invariant: The savings are the balances of all accounts
 
 ```meta
 type: invariant
-related: [.devbook/domain/finance/domain.md#saved-amount, .devbook/domain/finance/domain.goal-progress.md#goal-progress]
+related: [.devbook/domain/finance/domain.account.md#account]
 ```
 
-The savings in the assets equal the total saved of the active savings goals, and the balance
-of an account that no goal is linked to does not count.
+The savings in the assets equal the sum of the balances of all accounts, whether or not a
+savings goal is linked to an account.
 
-Enforced at: open
+Enforced at: Calculate()
 
 ### Invariant: The debt-free year follows the strategy the person picked
 
 ```meta
 type: invariant
-related: [.devbook/domain/finance/domain.repayment-plan.md#repayment-strategy, .devbook/domain/finance/domain.md#debt-free]
+related: [.devbook/domain/finance/domain.repayment-plan.md#repayment-strategy, .devbook/domain/finance/domain.md#debt-free, .devbook/domain/finance/context.md#picked-repayment-strategy]
 ```
 
-The debt-free year is the year of the debt-free month under the repayment strategy the
-person picked on Debts & loans.
+The debt-free year is the year of the debt-free month under the
+[picked repayment strategy](context.md#picked-repayment-strategy).
 
-Enforced at: open
+Enforced at: Calculate()

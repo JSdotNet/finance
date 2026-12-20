@@ -54,7 +54,7 @@ Enforced at: open
 type: invariant
 ```
 
-A running loan's end date is the month in which its balance reaches zero at its own interest
-rate and monthly payment.
+A running loan's end date is derived: it is the month in which its balance reaches zero at
+its own interest rate and monthly payment.
 
-Enforced at: open
+Enforced at: EndDate()

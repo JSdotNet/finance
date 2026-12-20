@@ -70,7 +70,8 @@ demo: [.devbook/design/finance-app.demo.html#investments/platforms]
 
 A table lists each product at each platform with its deposit per month, its value, and the
 day of its last import. The person imports a platform's CSV export from the product's row.
-A product that was not imported yet says so.
+A product that was not imported yet says so, and so does a product whose import is older
+than the staleness period.
 
 ### Pension annuity among the platforms
 

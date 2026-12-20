@@ -33,9 +33,9 @@ It records nothing.
 |---|---|
 | [Saved amount](domain.md#saved-amount) | The balance of the goal's linked account. |
 | Amount to go | The goal's target and its saved amount. |
-| [Goal Status](domain.savings-goal.md#goal-status) | Whether the goal is linked, its saved amount, and its plan. |
-| Needed monthly amount | The amount to go and the target date. |
-| Suggested monthly amount | A goal that is behind. |
+| [Goal Status](domain.savings-goal.md#goal-status) | Whether the goal is linked, its saved amount, and its needed monthly amount against its monthly amount. |
+| Needed monthly amount | The amount to go, spread over the months from next month to the target date. |
+| Suggested monthly amount | The needed monthly amount of a goal that is behind. |
 | Reach month | The amount to go and a monthly amount. |
 | Share of the room | A monthly amount against the financial room. |
 | [Assigned to goals](domain.md#assigned-to-goals) | The monthly amounts of the active goals. |

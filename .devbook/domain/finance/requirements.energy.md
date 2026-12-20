@@ -53,14 +53,14 @@ The system SHALL show on Energy & EV the per-month amount of the energy contract
 
 ```meta
 type: requirement
-related: [.devbook/domain/finance/features.energy.md#monthly-payment, .devbook/domain/finance/domain.cost-category.md#cost-category, .devbook/domain/finance/domain.year-summary.md#year-summary]
+related: [.devbook/domain/finance/features.energy.md#monthly-payment, .devbook/domain/banking/domain.cost-category.md#category-role, .devbook/domain/finance/domain.year-summary.md#year-summary, .devbook/domain/finance/domain.energy-summary.invariants.md#invariant-one-cost-category-holds-energy-and-water]
 ```
 
-The system SHALL chart on Energy & EV, for each year on record, the per-month amount of the cost category that holds energy and water.
+The system SHALL chart on Energy & EV, for each year on record, the per-month amount of the cost category with the role Energy & water.
 
 #### Scenario: Several years on record
 
-- **Given** months of several years with a fixed cost in the category that holds energy and water
+- **Given** months of several years with a fixed cost in the category with the role Energy & water
 - **When** I open Energy & EV
 - **Then** the chart shows one per-month amount for each year
 
@@ -150,7 +150,7 @@ related: [.devbook/domain/finance/features.energy.md#energy-contract, .devbook/d
 
 The system SHALL list on the Monthly checklist, while the energy contract is out of contract, a step that names since when, shows its per-month amount, and links to Energy & EV.
 
-#### Scenario: The step of the open month
+#### Scenario: The step of an open month
 
 - **Given** an open month and an energy contract that is out of contract
 - **When** I open the Monthly page

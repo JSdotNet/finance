@@ -45,9 +45,14 @@ classDiagram
     class GoalProgress {
         <<domain service>>
     }
+    class MonthFigures {
+        <<domain service>>
+    }
 
     YearSummary ..> Month : reads the months of a year
-    MonthlyChecklist ..> Month : reads the open month
+    YearSummary ..> MonthFigures : asks for the figures of each month
+    MonthlyChecklist ..> Month : reads an open month
+    MonthlyChecklist ..> MonthFigures : asks for the amounts of its steps
     Subscription ..> Account : paid from, by id
     SavingsGoal ..> Account : linked, by id
     SubscriptionSummary ..> Subscription : reads every subscription
@@ -55,7 +60,7 @@ classDiagram
     RepaymentPlan ..> Loan : reads every loan
     GoalProgress ..> SavingsGoal : reads every goal
     GoalProgress ..> Account : reads the balance
-    GoalProgress ..> Month : reads the room and the fixed costs
+    GoalProgress ..> MonthFigures : asks for the room and the fixed costs
     MonthlyChecklist ..> SubscriptionSummary : asks for the needs-action count
     MonthlyChecklist ..> GoalProgress : asks for the amount assigned
 ```
@@ -68,23 +73,19 @@ classDiagram
   [Repayment Plan](domain.repayment-plan.md#repayment-plan), and
   [Goal Progress](domain.goal-progress.md#goal-progress) read and record nothing, so each
   dependency runs one way.
-- [Monthly Checklist](domain.monthly-checklist.md#monthly-checklist) reads the open month,
+- [Monthly Checklist](domain.monthly-checklist.md#monthly-checklist) reads an open month,
   and asks the summary services for the figures of its steps.
+- A month holds no figure. [Month Figures](domain.month-figures.md#month-figures) works them
+  out, as the next section shows.
 - A subscription and a savings goal name an account by id. An account knows nothing of
   either.
 - A loan stands alone. No other aggregate refers to it.
 
-## Transactions and cost categories
+## Budget, month figures and Banking
 
 ```mermaid
 classDiagram
-    class Transaction {
-        <<aggregate>>
-    }
-    class CostCategory {
-        <<aggregate>>
-    }
-    class Account {
+    class Budget {
         <<aggregate>>
     }
     class Month {
@@ -96,35 +97,50 @@ classDiagram
     class Loan {
         <<aggregate>>
     }
-    class TransactionImport {
-        <<domain service>>
+    class Account {
+        <<aggregate>>
     }
     class MonthFigures {
         <<domain service>>
     }
+    class Transaction {
+        <<aggregate, Banking>>
+    }
+    class CostCategory {
+        <<aggregate, Banking>>
+    }
+    class BankAccount {
+        <<aggregate, Banking>>
+    }
+    class PaymentMatch {
+        <<domain service, Banking>>
+    }
 
-    Transaction ..> Account : booked on, by id
-    Transaction ..> CostCategory : filed under, by id
-    Month ..> CostCategory : fixed cost per category, by id
-    TransactionImport ..> Transaction : records the new lines
-    TransactionImport ..> CostCategory : reads the rules
-    MonthFigures ..> Transaction : reads the transactions of a month
+    Budget ..> CostCategory : monthly amount per category, by id
+    Subscription ..> CostCategory : counts in, by id
+    Loan ..> CostCategory : counts in, by id
+    Account ..> BankAccount : by id
+    MonthFigures ..> Month : works out the figures of
+    MonthFigures ..> Budget : reads the budget amount of the month
+    MonthFigures ..> Transaction : reads the categorised transactions of a month
     MonthFigures ..> Subscription : reads the active subscriptions
     MonthFigures ..> Loan : reads the running loans
-    MonthFigures ..> Month : works out the fixed costs
+    MonthFigures ..> PaymentMatch : asks which transactions pay a subscription or loan
 ```
 
-- [Transaction](model.transaction.md) and [Cost Category](model.cost-category.md) each have
-  a model page with their structure.
-- [Transaction Import](domain.transaction-import.md#transaction-import) is the one service
-  that creates transactions. It reads the rules of the cost categories and changes none.
-- [Month Figures](domain.month-figures.md#month-figures) reads the transactions, the
-  subscriptions, and the loans, and works out the fixed cost per category of the open
-  month. It records nothing of its own.
-- A transaction, and each fixed cost of a month, name a cost category by id. A cost category
-  knows nothing of either, so renaming one changes no reference.
-- A transaction holds no month and no subscription or loan. Which month it counts in, and
-  which payment it books, is worked out by Month Figures.
+- [Budget](model.budget.md) has a model page with its structure.
+- [Transaction](../banking/model.transaction.md),
+  [Cost Category](../banking/model.cost-category.md), Bank Account, and Payment Match are
+  [Banking](../banking/model.md)'s. Finance reads them through its anti-corruption layer and
+  changes none.
+- A budget line, a subscription, and a loan each name a cost category by id. An account
+  names a bank account by id. Banking knows nothing of any of them.
+- [Month Figures](domain.month-figures.md#month-figures) works out the figures of a month:
+  the fixed cost per category, the financial room, and the difference with the budget. It
+  records nothing of its own.
+- A transaction holds no month and no subscription or loan. Which month it counts in is its
+  booking date. Which payment it makes is asked of Payment Match, by counterparty and cost
+  category.
 
 ## Investments and crypto
 
@@ -199,17 +215,17 @@ classDiagram
     class InvestmentAccount {
         <<aggregate>>
     }
-    class Month {
-        <<aggregate>>
+    class MonthFigures {
+        <<domain service>>
     }
     class Transaction {
-        <<aggregate>>
+        <<aggregate, Banking>>
     }
 
     PayEstimate ..> TaxYear : reads the rules of one year
-    PayEstimate ..> Month : reads the net income of today
+    PayEstimate ..> MonthFigures : asks for the net income of today
     PensionForecast ..> PensionEntitlement : reads every entitlement
-    PensionForecast ..> Month : reads the net income of today
+    PensionForecast ..> MonthFigures : asks for the net income of today
     PensionForecast ..> InvestmentAccount : reads the pension annuity
     PensionForecast ..> AnnuityRoom : reads the planned deposit
     AnnuityRoom ..> TaxYear : same year, by id
@@ -225,8 +241,9 @@ classDiagram
   [Annuity Deduction](domain.annuity-deduction.md#annuity-deduction) read and record
   nothing.
 - An annuity room and its tax year share a year. Neither holds the other.
-- An annuity room holds no deposit. Annuity Deduction reads the deposits of a year from the
-  bank [transactions](model.transaction.md).
+- An annuity room holds no deposit. Annuity Deduction reads the deposits of a year from
+  Banking's [transactions](../banking/model.transaction.md) in the cost category with the
+  role Pension deposit.
 - A pension annuity is an [Investment Account](model.investment-account.md) of the kind
   Pension annuity. Pension reads it by its id.
 - [Pay Estimate](domain.pay-estimate.md#pay-estimate) reads one tax year and records
@@ -325,6 +342,9 @@ classDiagram
     class GoalProgress {
         <<domain service>>
     }
+    class Account {
+        <<aggregate>>
+    }
     class PensionForecast {
         <<domain service>>
     }
@@ -346,7 +366,7 @@ classDiagram
 
     NetWorth ..> InvestmentForecast : asks for the value
     NetWorth ..> CryptoPortfolio : asks for the portfolio value
-    NetWorth ..> GoalProgress : asks for the total saved
+    NetWorth ..> Account : reads the balances
     NetWorth ..> PensionForecast : asks for the pension pots
     NetWorth ..> RepaymentPlan : asks for the outstanding debt
     Deadlines ..> SubscriptionSummary : asks for contract ends
@@ -370,10 +390,10 @@ classDiagram
   because every class would have one.
 - Aggregates refer to each other by id only. Another aggregate that needs a month holds its
   [Year Month](domain.md#year-month), and not the month itself.
-- A domain service reads aggregates and asks other services. Two change an aggregate:
-  [Price Refresh](domain.price-refresh.md#price-refresh) adds a valuation, and
-  [Transaction Import](domain.transaction-import.md#transaction-import) records
-  transactions.
+- A domain service reads aggregates and asks other services. One changes an aggregate:
+  [Price Refresh](domain.price-refresh.md#price-refresh) adds a valuation.
+- An aggregate of Banking is named by id and read through the anti-corruption layer. A
+  diagram marks it with Banking.
 - A figure that is derived is a method on its model page, and not a field.
 - A model page lists the values of an enum only where there are few. The other values are on
   the enum's own chapter.

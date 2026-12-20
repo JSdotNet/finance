@@ -30,9 +30,9 @@ the room, and the deposits of one year belong to one tax return.
 | Room left | Derived from the room and what was deposited in the deduction year. |
 | Deposited, [reserve room](domain.md#reserve-room), refund, and deadline | Derived by [Annuity Deduction](domain.annuity-deduction.md#annuity-deduction). |
 
-The deposits are not typed in. They are the imported bank
-[transactions](domain.transaction.md#transaction) of the year that go into a pension
-annuity.
+The deposits are not typed in. They are Banking's
+[transactions](../banking/domain.transaction.md#transaction) of the year in the cost
+category with the role [Pension deposit](../banking/domain.cost-category.md#category-role).
 
 The formulas and their values are those of the tax year, in
 [Annuity deduction 2026](tax-years.md#annuity-deduction-2026). The rules are on

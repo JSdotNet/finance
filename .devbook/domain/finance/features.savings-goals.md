@@ -59,8 +59,9 @@ demo: [.devbook/design/finance-app.demo.html#savings/goals]
 ```
 
 For a goal with a target, Finance shows the amount still to go and the month the target is
-reached at the goal's monthly amount. For a goal that is behind, it suggests a monthly
-amount and shows the month that amount reaches the target.
+reached at the goal's monthly amount. A goal is behind when it needs more per month than its
+monthly amount. Finance then suggests the needed amount and shows the month it reaches the
+target.
 
 ### Target in months of fixed costs
 
@@ -81,7 +82,7 @@ demo: [.devbook/design/finance-app.demo.html#savings, .devbook/design/finance-ap
 ```
 
 The page opens with the financial room per month and the amount assigned to goals. The
-Monthly checklist carries both as a step of the open month, so the person looks at the goals
+Monthly checklist carries both as a step of an open month, so the person looks at the goals
 before closing the month.
 
 ### New goal

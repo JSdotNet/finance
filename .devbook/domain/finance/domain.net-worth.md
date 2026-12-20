@@ -16,7 +16,7 @@ related: [.devbook/domain/finance/domain.net-worth.invariants.md#net-worth, .dev
 flowchart LR
     I[Value of the investments] --> A[Assets]
     C[Value of the crypto portfolio] --> A
-    S[Total saved on the goals] --> A
+    S[Balances of the accounts] --> A
     P[Pension pots] --> A
     A --> N[Net worth without the house]
     L[Outstanding debt] --> N
@@ -32,11 +32,11 @@ It records nothing, and it works out no part itself.
 
 | It derives | From |
 |---|---|
-| [Assets](domain.md#assets) | The value from [Investment Forecast](domain.investment-forecast.md#investment-forecast), the portfolio value from [Crypto Portfolio](domain.crypto-portfolio.md#crypto-portfolio), the total saved from [Goal Progress](domain.goal-progress.md#goal-progress), and the pension pots from [Pension Forecast](domain.pension-forecast.md#pension-forecast). |
+| [Assets](domain.md#assets) | The value from [Investment Forecast](domain.investment-forecast.md#investment-forecast), the portfolio value from [Crypto Portfolio](domain.crypto-portfolio.md#crypto-portfolio), the balances of the [accounts](domain.account.md#account), and the pension pots from [Pension Forecast](domain.pension-forecast.md#pension-forecast). |
 | Debts | The [outstanding debt](domain.md#outstanding-debt) and its change, from [Repayment Plan](domain.repayment-plan.md#repayment-plan). |
 | Net worth without the house | The assets and the debts. |
 | [Balance sheet](domain.md#balance-sheet) | One line per group of assets and per running loan, with its value and a note on its latest change. |
-| Debt-free year | The [debt-free](domain.md#debt-free) month of Repayment Plan, under the repayment strategy the person picked. |
+| Debt-free year | The [debt-free](domain.md#debt-free) month of Repayment Plan, under the [picked repayment strategy](context.md#picked-repayment-strategy). |
 
 The house is in no figure, because Finance holds no value for it. The mortgage is a
 [loan](domain.loan.md#loan) and counts among the debts. Net worth can therefore be below

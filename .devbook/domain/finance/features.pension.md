@@ -80,14 +80,14 @@ the pension date, with a range and the amount paid in.
 
 ```meta
 type: sub-feature
-related: [.devbook/domain/finance/tax-years.md, .devbook/domain/finance/domain.annuity-room.md#annuity-room, .devbook/domain/finance/features.transactions.md#bank-import]
+related: [.devbook/domain/finance/tax-years.md, .devbook/domain/finance/domain.annuity-room.md#annuity-room, .devbook/domain/banking/features.transactions.md#category-roles]
 demo: [.devbook/design/finance-app.demo.html#pension/jaarruimte, .devbook/design/finance-app.demo.html#pension/jaarruimte-kpi]
 ```
 
 The page shows the annuity room of the deduction year, what is left of it, and the deposit
 the person plans. The room follows from the income and the pension accrual of the year
 before, by the formula that fits the person's pension scheme. What was deposited this year
-comes from the imported bank transactions.
+comes from the bank transactions the person filed as pension deposits.
 
 ### Reserve room
 

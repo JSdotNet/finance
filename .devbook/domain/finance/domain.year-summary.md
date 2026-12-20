@@ -15,7 +15,7 @@ related: [.devbook/domain/finance/domain.year-summary.invariants.md#year-summary
 ```mermaid
 flowchart LR
     M[Months of one year] --> P[Per-month amounts]
-    M --> E[Extra income per kind]
+    M --> E[Extra income per category]
     M --> T[Year totals]
     P --> C[Change on the year before]
     C --> R[Rise mark per cost category]
@@ -23,7 +23,7 @@ flowchart LR
 ```
 
 Year Summary derives the figures of one year from that year's
-[months](domain.month.md#month), and sets them beside the other years. No single month can
+[months](domain.month.md#month) on record, and sets them beside the other years. No single month can
 answer a question about a year, so the derivation does not belong on the aggregate.
 
 It records nothing. Every figure it gives is worked out again from the months. That holds
@@ -32,12 +32,12 @@ never a month on record.
 
 | It derives | From |
 |---|---|
-| Per-month amount | Net income, each cost category, fixed costs, living budget, invest transfer, and financial room of the year's months. |
-| Extra income per kind | The extra income of the year's months. |
+| Per-month amount | The mean over the year's months on record of net income, each cost category, fixed costs, living budget, invest transfer, and financial room. |
+| Extra income per category | The [extra income](domain.month-figures.md#extra-income) of the year's months, per cost category. |
 | Year total | The sum of a figure over the year's months. |
 | Change | A per-month amount against the year before, or against the first year on record. |
 | Rise mark | A cost category whose change on the year before is above the person's [rise threshold](context.md#rise-threshold). |
-| Forecast month | The months of the year after the open month, projected from the months on record. |
+| Forecast month | The months of the year after the latest month on record, projected from the months on record. |
 
 Invocation semantics: query/composition-oriented. The overview and Income & expenses ask it
 whenever they show a year.

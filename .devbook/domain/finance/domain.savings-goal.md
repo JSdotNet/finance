@@ -92,5 +92,5 @@ Where an active goal stands on a given day. Goal Progress derives it.
 |---|---|
 | Not linked | No account is linked, so Finance knows no saved amount. |
 | Funded | The saved amount has reached the target. |
-| On track | The goal is linked and is saved for as planned. |
-| Behind | The goal is linked and falls short of its plan. |
+| On track | The goal is linked, and its monthly amount covers its needed monthly amount. |
+| Behind | The goal is linked, and its needed monthly amount is above its monthly amount. |

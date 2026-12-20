@@ -361,3 +361,75 @@ The system SHALL offer the person's accounts as the choices for the paid-from ac
 - **Given** two accounts and a draft subscription
 - **When** I open the paid-from choice of the draft
 - **Then** it offers both accounts
+
+### Requirement: A subscription names its counterparty and cost category
+
+```meta
+type: requirement
+related: [.devbook/domain/finance/features.subscriptions.md#subscriptions, .devbook/domain/finance/domain.subscription.md#subscription, .devbook/domain/finance/domain.month-figures.invariants.md#invariant-a-payment-is-found-by-counterparty-and-cost-category-within-the-month]
+```
+
+The system SHALL let the person record for a subscription the counterparty that is paid and the cost category its payment counts in.
+
+#### Scenario: Counterparty and category are recorded
+
+- **Given** a subscription without a counterparty and a cost category
+- **When** I record its counterparty and pick its cost category
+- **Then** the subscription holds both
+
+### Requirement: The price of a subscription is kept with its start day
+
+```meta
+type: requirement
+related: [.devbook/domain/finance/features.subscriptions.md#subscription-list, .devbook/domain/finance/domain.subscription.md#dated-price, .devbook/domain/finance/domain.subscription.invariants.md#invariant-a-subscription-holds-one-dated-price-per-day]
+```
+
+The system SHALL keep each price of a subscription with the day from which its per-month amount holds.
+
+#### Scenario: A new price that lies ahead
+
+- **Given** an active subscription with a per-month amount
+- **When** I record a new per-month amount from a day that lies ahead
+- **Then** the list shows the present per-month amount until that day
+
+### Requirement: The contract kind follows from the type
+
+```meta
+type: requirement
+related: [.devbook/domain/finance/features.subscriptions.md#contract-end-and-status, .devbook/domain/finance/domain.subscription.md#contract-kind, .devbook/domain/finance/domain.subscription.invariants.md#invariant-the-contract-kind-follows-from-the-subscription-type]
+```
+
+The system SHALL derive the contract kind of a subscription from its subscription type, and ask the person for none.
+
+#### Scenario: Adding a subscription
+
+- **Given** the list of subscriptions
+- **When** I add a subscription and pick its type
+- **Then** the row asks for no contract kind
+
+### Requirement: A health insurance shows its switch window
+
+```meta
+type: requirement
+related: [.devbook/domain/finance/features.subscriptions.md#contract-end-and-status, .devbook/domain/finance/domain.subscription.invariants.md#invariant-the-switch-window-opens-when-the-next-premium-is-due, .devbook/domain/finance/domain.subscription.invariants.md#invariant-a-health-insurance-ends-on-the-cancelling-deadline-of-its-year, .devbook/domain/finance/tax-years.md]
+```
+
+The system SHALL show an active health insurance as Switch window open from the day the next premium must be announced until the last day for cancelling.
+
+#### Scenario: Inside the switch window
+
+- **Given** an active health insurance and a day inside the switch window of the year
+- **When** I open Subscriptions on that day
+- **Then** its row shows the status Switch window open
+
+#### Scenario: Before the switch window
+
+- **Given** an active health insurance and a day before the next premium must be announced
+- **When** I open Subscriptions on that day
+- **Then** its row does not show the status Switch window open
+
+#### Scenario: The end date of a health insurance
+
+- **Given** an active health insurance
+- **When** I open Subscriptions
+- **Then** its contract end shows the last day for cancelling of the year

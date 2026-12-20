@@ -6,17 +6,16 @@ type: domain
 
 > What more than one part of the model shares: value objects, and the terms that have no
 > chapter of their own. Each aggregate and domain service has its own page, with its rules
-> on the invariants page beside it.
+> on the invariants page beside it. Transactions, cost categories, and bank accounts are on
+> the pages of [Banking](../banking/domain.md).
 
 | Page | Kind | Holds |
 |---|---|---|
+| [Budget](domain.budget.md#budget) | Aggregate | What the person plans for one year, as a monthly amount per cost category. |
 | [Month](domain.month.md#month) | Aggregate | One calendar month of income and expenses, and its state. |
-| [Month Figures](domain.month-figures.md#month-figures) | Domain service | A month's fixed costs per category, from transactions, subscriptions, and loans. |
-| [Transaction](domain.transaction.md#transaction) | Aggregate | One line of a bank account, with its cost category or none. |
-| [Transaction Import](domain.transaction-import.md#transaction-import) | Domain service | Records the lines of a bank file, skips duplicates, and applies the rules. |
-| [Cost Category](domain.cost-category.md#cost-category) | Aggregate | One group the person files costs under, with its categorisation rules. |
+| [Month Figures](domain.month-figures.md#month-figures) | Domain service | A month's figures from Banking's transactions, the subscriptions, and the loans, set against the budget. |
 | [Year Summary](domain.year-summary.md#year-summary) | Domain service | The figures of a year, derived from its months. |
-| [Monthly Checklist](domain.monthly-checklist.md#monthly-checklist) | Domain service | The steps of the open month, in order. |
+| [Monthly Checklist](domain.monthly-checklist.md#monthly-checklist) | Domain service | The steps of an open month, in order. |
 | [Account](domain.account.md#account) | Aggregate | A bank account, sub-account, or payment card of the person, with its balance and buffer. |
 | [Subscription](domain.subscription.md#subscription) | Aggregate | One contract that returns, with its prices, term, and state. |
 | [Subscription Summary](domain.subscription-summary.md#subscription-summary) | Domain service | The counts and totals over every subscription. |
@@ -69,7 +68,8 @@ An amount can be below zero, because a derived figure such as a
 [financial room](#financial-room) can be. A recorded amount takes its direction from what it
 is: an income comes in and a cost goes out.
 
-Every aggregate that holds an amount uses Money. How a person types an amount and how it is
+Every aggregate that holds an amount uses Money. Banking shares it, for the amount of a
+transaction and the balance of a bank account. How a person types an amount and how it is
 shown is [Entering Amounts](../../design/interaction-guidelines.md#entering-amounts).
 
 ### Year Month
@@ -101,8 +101,8 @@ type: term
 related: [.devbook/domain/finance/domain.month.md#month]
 ```
 
-The pay the person receives in a month, after tax and deductions. A month records it as one
-amount.
+The pay the person receives in a month, after tax and deductions. A month shows it as one
+amount, which follows from the transactions of the month.
 
 ### Living Budget
 
@@ -119,10 +119,11 @@ The amount the person sets aside each month for daily spending.
 ```meta
 type: term
 aliases: [Invest]
-related: [.devbook/domain/finance/domain.month.md#month, .devbook/domain/finance/domain.invest-plan.md#invest-plan]
+related: [.devbook/domain/finance/domain.month.md#month, .devbook/domain/finance/domain.invest-plan.md#invest-plan, .devbook/domain/finance/domain.month-figures.invariants.md#invariant-the-invest-transfer-is-what-the-month-booked-in-its-category]
 ```
 
-The amount the person moves to their investments in a month. The amount the person intends
+The amount the person moves to their investments in a month. It is what the month booked in
+the cost category with the role Invest transfer. The amount the person intends
 to move each month is the monthly deposit of the [Invest Plan](domain.invest-plan.md#invest-plan).
 
 ### Financial Room
@@ -130,12 +131,12 @@ to move each month is the monthly deposit of the [Invest Plan](domain.invest-pla
 ```meta
 type: term
 aliases: [Room, Free room]
-related: [.devbook/domain/finance/domain.month.md#month, .devbook/domain/finance/domain.month.invariants.md#invariant-financial-room-follows-from-the-months-figures]
+related: [.devbook/domain/finance/domain.month.md#month, .devbook/domain/finance/domain.month-figures.invariants.md#invariant-financial-room-follows-from-the-months-figures]
 ```
 
 What a month's income leaves after its fixed costs, living budget, and invest transfer.
 Finance derives it and never records it. The exact sum is the invariant
-[Financial room follows from the month's figures](domain.month.invariants.md#invariant-financial-room-follows-from-the-months-figures).
+[Financial room follows from the month's figures](domain.month-figures.invariants.md#invariant-financial-room-follows-from-the-months-figures).
 
 ### Forecast Month
 
@@ -145,8 +146,8 @@ aliases: [Forecast, Projected month]
 related: [.devbook/domain/finance/domain.year-summary.md#year-summary, .devbook/domain/finance/features.months.md#forecast-months]
 ```
 
-A month after the open month, as a chart draws it. It is a projection from the months on
-record. Finance stores, opens, and closes none.
+A month after the latest month on record, as a chart draws it. It is a projection from the
+months on record. Finance stores, opens, and closes none.
 
 ### Booked
 
@@ -155,8 +156,8 @@ type: term
 related: [.devbook/domain/finance/domain.monthly-checklist.md#monthly-checklist]
 ```
 
-Said of a checklist step whose money movement has taken place this month. A step that is not
-booked is to do.
+Said of a checklist step whose money movement the bank shows: a matching transaction of the
+month is on record. A step that is not booked is to do.
 
 ### First Year on Record
 
@@ -583,21 +584,34 @@ related: [.devbook/domain/finance/features.months.md#first-import]
 
 The state of Finance before anything is imported. No month exists yet.
 
-### Uncategorised
+
+### Staleness Period
 
 ```meta
 type: term
-related: [.devbook/domain/finance/domain.transaction.md#transaction, .devbook/domain/finance/features.transactions.md#manual-pick]
+related: [.devbook/domain/finance/domain.investment-account.md#investment-account, .devbook/domain/finance/domain.net-worth.md#net-worth]
 ```
 
-Said of a transaction that holds no cost category yet. It waits for the person to pick one.
+How long an imported figure counts as up to date, counted from the day of its import.
 
-### Duplicate
+### Not Updated
 
 ```meta
 type: term
-related: [.devbook/domain/finance/domain.transaction-import.md#transaction-import, .devbook/domain/finance/domain.transaction-import.invariants.md#invariant-a-duplicate-line-records-no-transaction]
+aliases: [Stale]
+related: [.devbook/domain/finance/domain.investment-account.invariants.md#invariant-an-account-is-not-updated-once-its-import-is-older-than-the-staleness-period]
 ```
 
-A line of a bank file that is on record already as a transaction. An import skips it and
-counts it.
+Said of an imported figure whose last import is older than the
+[staleness period](#staleness-period). The figure still shows, with this mark beside it.
+
+### Gross Pay
+
+```meta
+type: term
+aliases: [Gross salary]
+related: [.devbook/domain/finance/domain.pay-estimate.md#pay-scenario, .devbook/domain/finance/domain.purchasing-power.md#purchasing-power]
+```
+
+The pay of a month before tax and deductions, as the payslip states it. The person gives it
+on Net pay, and Finance keeps it. Inflation sets it against the first year on record.

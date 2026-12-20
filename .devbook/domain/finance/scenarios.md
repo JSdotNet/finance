@@ -11,16 +11,17 @@ and a requirement's happy path points at the part that proves it.
 
 ```meta
 type: scenario
-related: [.devbook/domain/finance/features.months.md#months, .devbook/domain/finance/features.subscriptions.md#subscriptions, .devbook/domain/finance/features.savings-goals.md#savings-goals]
+related: [.devbook/domain/finance/features.months.md#months, .devbook/domain/finance/features.budget.md#budget, .devbook/domain/finance/features.subscriptions.md#subscriptions, .devbook/domain/finance/features.savings-goals.md#savings-goals]
 actor: context.md#user
 ```
 
-The person reviews the open month, deals with what still needs attention, and closes it so
-that its figures stay as they were.
+The person reviews an open month, deals with what still needs attention, and closes it so
+that its figures stay as they were. The person then updates the budget where the month lay
+away from it.
 
 ### The overview shows the key figures
 
-- **Given** months are imported and one month is open
+- **Given** months are on record and one month is open
 - **When** I open Finance
 - **Then** the overview shows the net income per month, the fixed costs per month and the financial room per month
 - **And** it shows the room for the whole year
@@ -51,6 +52,15 @@ that its figures stay as they were.
 - **When** I confirm
 - **Then** the month table in Income & expenses lists the month as Closed
 
+### The budget is adjusted on the differences
+
+- **Given** the month I just closed spent more in one cost category than its budget amount
+- **When** I read the differences Finance shows on closing
+- **Then** that category shows its budget amount, its fixed cost, and the difference
+- **And** Finance offers to update its monthly amount
+- **When** I update the monthly amount of that category
+- **Then** the budget of the year holds the new monthly amount for it
+
 ## A month with holiday pay
 
 ```meta
@@ -64,7 +74,7 @@ counts in it as extra income.
 
 ### The room chart shows the month standing out
 
-- **Given** a year with holiday pay recorded as extra income in one month
+- **Given** a year with a transaction of holiday pay that counts in one month
 - **When** I open the overview
 - **Then** the room chart shows that month above the months around it
 - **And** a note under the chart names the holiday pay and its month
@@ -91,7 +101,7 @@ already keep.
 - **Given** nothing is imported
 - **When** I open Finance
 - **Then** the overview says that there are no months yet
-- **And** it offers to import Monthly.xlsx or a bank CSV
+- **And** it offers the Monthly.xlsx import and the bank import
 - **And** it shows no figures
 
 ## A price refresh fails

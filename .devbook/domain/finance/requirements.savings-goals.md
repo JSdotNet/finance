@@ -117,16 +117,37 @@ The system SHALL show for a linked goal with a target and a monthly amount the a
 
 ```meta
 type: requirement
-related: [.devbook/domain/finance/features.savings-goals.md#pace-of-a-goal, .devbook/domain/finance/domain.savings-goal.md#goal-status]
+related: [.devbook/domain/finance/features.savings-goals.md#pace-of-a-goal, .devbook/domain/finance/domain.savings-goal.md#goal-status, .devbook/domain/finance/domain.goal-progress.invariants.md#invariant-the-suggested-monthly-amount-is-the-needed-monthly-amount]
 ```
 
-The system SHALL suggest a monthly amount for a goal that is behind, with the month the goal reaches its target at that amount.
+The system SHALL suggest its needed monthly amount for a goal that is behind, with the month the goal reaches its target at that amount.
 
 #### Scenario: A goal that is behind
 
 - **Given** a goal with the status Behind
 - **When** I open Savings goals
-- **Then** the goal shows a suggested monthly amount and the month it would reach its target
+- **Then** the goal shows its needed monthly amount as the suggestion and the month it would reach its target
+
+### Requirement: A goal is behind when it needs more than its monthly amount
+
+```meta
+type: requirement
+related: [.devbook/domain/finance/features.savings-goals.md#pace-of-a-goal, .devbook/domain/finance/domain.savings-goal.md#goal-status, .devbook/domain/finance/domain.goal-progress.invariants.md#invariant-a-goal-is-behind-when-it-needs-more-than-its-monthly-amount]
+```
+
+The system SHALL show a linked goal below its target as Behind when its needed monthly amount is above its monthly amount, and as On track otherwise.
+
+#### Scenario: The monthly amount falls short
+
+- **Given** a linked goal whose needed monthly amount is above its monthly amount
+- **When** I open Savings goals
+- **Then** the goal shows the status Behind
+
+#### Scenario: The monthly amount covers the need
+
+- **Given** a linked goal whose monthly amount equals its needed monthly amount
+- **When** I open Savings goals
+- **Then** the goal shows the status On track
 
 ### Requirement: A target in months shows what it comes to
 
@@ -165,7 +186,7 @@ related: [.devbook/domain/finance/features.savings-goals.md#room-and-assigned-am
 
 The system SHALL list on the Monthly checklist a step that shows the financial room and the amount assigned to goals, and links to Savings goals.
 
-#### Scenario: The step of the open month
+#### Scenario: The step of an open month
 
 - **Given** an open month and an active goal with a monthly amount
 - **When** I open the Monthly page

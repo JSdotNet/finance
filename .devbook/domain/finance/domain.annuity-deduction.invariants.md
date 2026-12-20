@@ -104,11 +104,11 @@ Enforced at: open
 
 ```meta
 type: invariant
-related: [.devbook/domain/finance/domain.md#pension-annuity, .devbook/domain/finance/domain.transaction.md#transaction, .devbook/domain/finance/domain.annuity-room.md#annuity-room]
+related: [.devbook/domain/finance/domain.md#pension-annuity, .devbook/domain/banking/domain.transaction.md#transaction, .devbook/domain/finance/domain.annuity-room.md#annuity-room]
 ```
 
-The amount deposited in a deduction year equals the sum of the imported bank transactions
-that are categorised as a deposit into a pension annuity.
+The amount deposited in a deduction year equals the sum of Banking's transactions of that
+year in the cost category with the role Pension deposit.
 
 Enforced at: Deposited()
 
@@ -128,13 +128,13 @@ Enforced at: Deposited()
 
 ```meta
 type: invariant
-related: [.devbook/domain/finance/domain.cost-category.md#cost-category, .devbook/domain/finance/domain.transaction.md#transaction]
+related: [.devbook/domain/banking/domain.cost-category.md#category-role, .devbook/domain/banking/domain.transaction.md#transaction]
 ```
 
-Finance tells from the category of a transaction whether it is a deposit into a pension
-annuity.
+A transaction is a deposit into a pension annuity when its cost category carries the role
+Pension deposit.
 
-Enforced at: open
+Enforced at: Deposited()
 
 ### Invariant: A refund of a provisional tax year is provisional
 

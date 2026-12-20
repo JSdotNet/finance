@@ -16,9 +16,13 @@ classDiagram
         +SubscriptionId id
         +String name
         +SubscriptionType type
-        +ContractKind kind
         +AccountId paidFrom
+        +String counterparty
+        +CostCategoryId costCategory
         +SubscriptionState state
+        +contractKind() ContractKind
+        +yearlyPrice(year) YearlyPrice
+        +noticePeriod() Period
         +change() Percentage
         +status(day) SubscriptionStatus
         +needsAction(day) Boolean
@@ -27,11 +31,20 @@ classDiagram
         <<value object>>
         +Date endDate
         +Renewal renewal
+        +Period noticePeriod
+    }
+    class DatedPrice {
+        <<value object>>
+        +Date from
+        +Money perMonth
     }
     class YearlyPrice {
         <<value object>>
         +Year year
         +Money perMonth
+    }
+    class CostCategory {
+        <<aggregate, Banking>>
     }
     class SubscriptionState {
         <<enumeration>>
@@ -50,19 +63,25 @@ classDiagram
     }
 
     Subscription "1" *-- "0..1" ContractTerm : owns
-    Subscription "1" *-- "0..*" YearlyPrice : owns
+    Subscription "1" *-- "0..*" DatedPrice : owns
+    Subscription ..> YearlyPrice : derives
     Subscription --> SubscriptionState
     Subscription --> SubscriptionType
-    Subscription --> ContractKind
+    Subscription ..> ContractKind : derives
+    Subscription ..> CostCategory : counts in, by id
     Subscription ..> SubscriptionStatus : derives
 ```
 
 ## Relationship notes
 
 - A subscription owns its [Contract Term](domain.subscription.md#contract-term) and its
-  [Yearly Prices](domain.subscription.md#yearly-price). It holds one yearly price per year
-  it has a price for.
-- A subscription names the [Account](model.account.md) it is paid from by id.
+  [Dated Prices](domain.subscription.md#dated-price). A
+  [Yearly Price](domain.subscription.md#yearly-price) is derived from them.
+- A subscription names the [Account](model.account.md) it is paid from by id. It names the
+  [Cost Category](../banking/domain.cost-category.md#cost-category) of Banking it counts in
+  by id, and holds the counterparty as the bank names it.
+- The contract kind and the notice period are methods, because they follow from the type,
+  the contract term, and the published rules.
 - Its change, its status, and its need for action are methods, because they are derived and
   not stored. [Subscription Status](domain.subscription.md#subscription-status) is a result,
   and not a field.

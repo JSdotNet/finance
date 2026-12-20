@@ -28,8 +28,9 @@ Finance adds up the active subscriptions and points out the ones that need actio
 contract ran out or a price jumped. The person then goes to the provider and acts there.
 Finance itself cancels and renews nothing.
 
-What an active subscription costs per month also counts in the fixed costs of the month, as
-[Transactions](features.transactions.md#fixed-costs-per-category) describes.
+What an active subscription costs per month also counts in the fixed cost of the cost
+category it names, as [Months](features.months.md#fixed-costs-per-category) describes. A
+bank transaction to its counterparty is its payment.
 
 ### Subscription list
 
@@ -74,7 +75,7 @@ demo: [.devbook/design/finance-app.demo.html#subscriptions/needs-action, .devboo
 
 Finance counts the subscriptions that need action: those that are out of contract and those
 whose price jumped. A price jumped when it rose by more than the person's rise threshold.
-The Monthly checklist carries the count as a step of the open month, so the person meets it
+The Monthly checklist carries the count as a step of an open month, so the person meets it
 before closing the month.
 
 ### Contract end and status

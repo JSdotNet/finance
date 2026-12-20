@@ -20,7 +20,7 @@ related: [.devbook/domain/finance/domain.month-figures.md#month-figures]
 
 ```meta
 type: invariant
-related: [.devbook/domain/finance/domain.transaction.md#transaction, .devbook/domain/finance/domain.month.md#fixed-cost]
+related: [.devbook/domain/banking/domain.transaction.md#transaction, .devbook/domain/finance/domain.month-figures.md#fixed-cost]
 ```
 
 The fixed cost of a cost category in a month includes the amount of every transaction of
@@ -32,7 +32,7 @@ Enforced at: Derive()
 
 ```meta
 type: invariant
-related: [.devbook/domain/finance/domain.transaction.md#transaction]
+related: [.devbook/domain/banking/domain.md#uncategorised]
 ```
 
 A transaction without a cost category adds to the fixed cost of no cost category.
@@ -63,72 +63,134 @@ month.
 
 Enforced at: Derive()
 
+### Invariant: A subscription and a loan each feed the cost category they name
+
+```meta
+type: invariant
+related: [.devbook/domain/banking/domain.cost-category.md#cost-category, .devbook/domain/finance/domain.subscription.md#subscription, .devbook/domain/finance/domain.loan.md#loan]
+```
+
+A subscription amount and a loan payment each count in the fixed cost of the one cost
+category that subscription or loan names.
+
+Enforced at: Derive()
+
+### Invariant: A payment is found by counterparty and cost category within the month
+
+```meta
+type: invariant
+related: [.devbook/domain/banking/domain.payment-match.md#payment-match, .devbook/domain/banking/domain.payment-match.invariants.md#invariant-a-payment-is-a-transaction-to-the-counterparty-in-the-category-within-the-month]
+```
+
+A transaction pays a subscription or a loan in a month when Payment Match gives it for the
+counterparty and the cost category that subscription or loan names.
+
+Enforced at: Derive()
+
 ### Invariant: A payment counts once in a month
 
 ```meta
 type: invariant
-related: [.devbook/domain/finance/domain.transaction.md#transaction, .devbook/domain/finance/domain.subscription.md#subscription, .devbook/domain/finance/domain.loan.md#loan]
+related: [.devbook/domain/banking/domain.transaction.md#transaction, .devbook/domain/finance/domain.subscription.md#subscription, .devbook/domain/finance/domain.loan.md#loan]
 ```
 
-A subscription amount or a loan payment that a transaction of the month already books adds
+A subscription amount or a loan payment that a transaction of the month already pays adds
 nothing more to that month's fixed costs.
 
 Enforced at: Derive()
 
-### Invariant: A transaction is matched to the payment it books
+### Invariant: Fixed costs are the sum of the cost categories
 
 ```meta
 type: invariant
+related: [.devbook/domain/finance/domain.month-figures.md#fixed-cost]
 ```
 
-Finance tells from a transaction which subscription amount or loan payment of the month it
-books.
+A month's fixed costs equal the sum of its fixed cost amounts. The sum is derived on every
+read and never stored.
 
-Enforced at: open
+Enforced at: Derive()
 
-### Invariant: A subscription and a loan each feed one cost category
+### Invariant: Financial room follows from the month's figures
 
 ```meta
 type: invariant
-related: [.devbook/domain/finance/domain.cost-category.md#cost-category]
+related: [.devbook/domain/finance/domain.md#financial-room]
 ```
 
-A subscription amount and a loan payment each count in the fixed cost of exactly one cost
-category.
+A month's financial room equals its net income plus its extra income, less its fixed costs,
+its living budget, and its invest transfer. It is derived on every read and never stored.
 
-Enforced at: open
+Enforced at: Derive()
 
-### Invariant: A transaction counts in the month of its booking date
+### Invariant: The invest transfer is what the month booked in its category
 
 ```meta
 type: invariant
-related: [.devbook/domain/finance/domain.md#year-month]
+related: [.devbook/domain/finance/domain.md#invest-transfer, .devbook/domain/banking/domain.cost-category.md#category-role]
 ```
 
-A transaction counts in the month its booking date falls in, and in no other month.
+A month's invest transfer equals the sum of its transactions in the cost category that
+carries the role Invest transfer.
 
-Enforced at: open
+Enforced at: Derive()
 
-### Invariant: The other month figures follow from the transactions
+### Invariant: Extra income takes its kind from its cost category
 
 ```meta
 type: invariant
-related: [.devbook/domain/finance/domain.md#net-income, .devbook/domain/finance/domain.md#living-budget, .devbook/domain/finance/domain.md#invest-transfer]
+related: [.devbook/domain/finance/domain.month-figures.md#extra-income, .devbook/domain/banking/domain.cost-category.md#cost-category]
 ```
 
-A month's net income, extra income, living budget, and invest transfer are derived from the
-transactions of that month.
+The kind of an extra income is the cost category of the transaction that brought it in, and
+Finance keeps no list of kinds of its own.
+
+Enforced at: Derive()
+
+### Invariant: A budget difference sets the fixed cost against the budget amount of the month
+
+```meta
+type: invariant
+related: [.devbook/domain/finance/domain.month-figures.md#budget-difference, .devbook/domain/finance/domain.budget.md#budget]
+```
+
+The budget difference of a cost category in a month is the amount between that month's
+fixed cost of the category and the monthly amount the budget of its year holds for it.
+
+Enforced at: Derive()
+
+### Invariant: Net income, extra income, and living budget follow from the transactions
+
+```meta
+type: invariant
+related: [.devbook/domain/finance/domain.md#net-income, .devbook/domain/finance/domain.md#living-budget, .devbook/domain/finance/domain.month-figures.md#extra-income]
+```
+
+A month's net income, extra income, and living budget are derived from the transactions of
+that month.
 
 Enforced at: open
 
-### Invariant: A month from the workbook keeps the figures of the workbook
+### Invariant: Income and the invest transfer count in no fixed cost
+
+```meta
+type: invariant
+related: [.devbook/domain/finance/domain.month-figures.md#fixed-cost]
+```
+
+A transaction that brings income in, or that sits in the category with the role Invest
+transfer, adds to no fixed cost.
+
+Enforced at: open
+
+### Invariant: A month from the workbook shows the figures of the workbook
 
 ```meta
 type: invariant
 related: [.devbook/domain/finance/features.months.md#first-import]
 ```
 
-A month the first import brought from the workbook keeps the workbook's fixed costs, also
-when transactions of that month are imported later.
+A month the Monthly.xlsx workbook holds figures for shows those figures, also when
+transactions of that month are imported.
 
 Enforced at: open

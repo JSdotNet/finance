@@ -259,7 +259,7 @@ The system SHALL show per month the gross salary, the bijtelling with the rates 
 
 ```meta
 type: requirement
-related: [.devbook/domain/finance/features.net-pay.md#year-figures-and-holiday-pay, .devbook/domain/finance/domain.month.md#extra-income-kind, .devbook/domain/finance/tax-years.md]
+related: [.devbook/domain/finance/features.net-pay.md#year-figures-and-holiday-pay, .devbook/domain/finance/domain.month-figures.md#extra-income, .devbook/domain/finance/tax-years.md]
 ```
 
 The system SHALL show per year the gross salary including holiday pay, the holiday pay with the month it is paid, and the taxable wage including the bijtelling.

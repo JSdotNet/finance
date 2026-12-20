@@ -40,3 +40,26 @@ An import whose file cannot be read as the platform's export leaves the imported
 was (`investment-import-unreadable`).
 
 Enforced at: open
+
+### Invariant: An account is not updated once its import is older than the staleness period
+
+```meta
+type: invariant
+related: [.devbook/domain/finance/domain.md#not-updated, .devbook/domain/finance/domain.md#staleness-period]
+```
+
+An investment account is not updated when the day of its last import lies further back than
+the staleness period.
+
+Enforced at: NotUpdated()
+
+### Invariant: One staleness period holds for every import
+
+```meta
+type: invariant
+related: [.devbook/domain/finance/domain.md#staleness-period]
+```
+
+The staleness period is one length of time, the same for every imported figure.
+
+Enforced at: open

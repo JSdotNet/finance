@@ -31,20 +31,51 @@ The system SHALL show on Wealth the assets as one amount, and name the investmen
 - **Then** the page shows the assets as the four groups together
 - **And** it names the four groups
 
+### Requirement: The savings are the balances of the accounts
+
+```meta
+type: requirement
+related: [.devbook/domain/finance/features.wealth.md#net-worth-without-the-house, .devbook/domain/finance/domain.account.md#account, .devbook/domain/finance/domain.net-worth.invariants.md#invariant-the-savings-are-the-balances-of-all-accounts]
+```
+
+The system SHALL count as savings on Wealth the balances of all accounts, whether or not a savings goal is linked to an account.
+
+#### Scenario: An account without a goal
+
+- **Given** two accounts of which one is linked to a savings goal
+- **When** I open Wealth
+- **Then** the savings equal the balances of both accounts together
+
+### Requirement: A pension annuity counts under the pension pots
+
+```meta
+type: requirement
+related: [.devbook/domain/finance/features.wealth.md#net-worth-without-the-house, .devbook/domain/finance/domain.md#pension-annuity, .devbook/domain/finance/domain.net-worth.invariants.md#invariant-a-pension-annuity-counts-once]
+```
+
+The system SHALL count the value of a pension annuity on Wealth under the pension pots and not under the investments.
+
+#### Scenario: A pension annuity at a platform
+
+- **Given** an investment account of the kind Pension annuity with an imported value
+- **When** I open Wealth
+- **Then** the pension pots include that value
+- **And** the investments do not include it
+
 ### Requirement: The page shows the debts with their change
 
 ```meta
 type: requirement
-related: [.devbook/domain/finance/features.wealth.md#net-worth-without-the-house, .devbook/domain/finance/domain.md#outstanding-debt, .devbook/domain/finance/domain.repayment-plan.md#repayment-plan]
+related: [.devbook/domain/finance/features.wealth.md#net-worth-without-the-house, .devbook/domain/finance/domain.md#outstanding-debt, .devbook/domain/finance/domain.repayment-plan.md#repayment-plan, .devbook/domain/finance/domain.repayment-plan.invariants.md#invariant-the-change-in-debt-compares-with-the-start-of-the-year]
 ```
 
-The system SHALL show on Wealth the outstanding debt, with its change since an earlier year on record.
+The system SHALL show on Wealth the outstanding debt, with its change since 1 January of this year.
 
-#### Scenario: Running loans in two years
+#### Scenario: Running loans since the start of the year
 
-- **Given** running loans with balances in this year and an earlier year
+- **Given** running loans with a balance at the start of this year
 - **When** I open Wealth
-- **Then** the page shows the outstanding debt and its change since the earlier year
+- **Then** the page shows the outstanding debt and its change since 1 January of this year
 
 ### Requirement: The page shows the net worth without the house
 
@@ -75,7 +106,7 @@ type: requirement
 related: [.devbook/domain/finance/features.wealth.md#debt-free-year, .devbook/domain/finance/domain.md#debt-free, .devbook/domain/finance/domain.repayment-plan.md#repayment-strategy]
 ```
 
-The system SHALL show on Wealth the year in which the last loan is paid off under the repayment strategy the person picked, and name that strategy.
+The system SHALL show on Wealth the year in which the last loan is paid off under the picked repayment strategy, and name that strategy.
 
 #### Scenario: The snowball is picked
 
@@ -119,6 +150,21 @@ The system SHALL show beside each asset line and each loan line of the balance s
 - **Given** a running loan with a balance for this month
 - **When** I open Wealth
 - **Then** its line says the balance changed this month
+
+### Requirement: A stale balance sheet line is marked
+
+```meta
+type: requirement
+related: [.devbook/domain/finance/features.wealth.md#balance-sheet, .devbook/domain/finance/domain.md#not-updated, .devbook/domain/finance/domain.md#staleness-period]
+```
+
+The system SHALL mark an asset line of the balance sheet as Not updated when the import behind it is older than the staleness period.
+
+#### Scenario: Pension pots imported long ago
+
+- **Given** pension pots whose import is older than the staleness period
+- **When** I open Wealth
+- **Then** the pension pots line shows Not updated
 
 ### Requirement: A balance sheet line opens its screen
 
