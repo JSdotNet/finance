@@ -18,7 +18,7 @@ type: tool
 The AI coding host every session here runs in, from the desktop app.
 
 - **Used for** — every change since the first pull request, by hand and through the Backlog
-  app's unattended plan runs, each session in its own git worktree.
+  app's unattended plan runs. Each session runs in its own git worktree.
 - **Why** — the devbook and delivery plugins load in it, and its local scheduled tasks run the
   routines.
 - **Alternatives** — GitHub Copilot reads the same rules and skills, but no change here was
@@ -119,8 +119,8 @@ type: platform
 The CI host that runs the repository's two workflows.
 
 - **Used for** — the devbook check on a change to the devbook folders, in
-  `.github/workflows/devbook-meta.yml`, and merging a pull request marked ready once its
-  other checks finish green, in `.github/workflows/auto-merge.yml`.
+  `.github/workflows/devbook-meta.yml`. `.github/workflows/auto-merge.yml` merges a pull
+  request marked ready once its other checks finish green.
 
 ## Dependabot
 
