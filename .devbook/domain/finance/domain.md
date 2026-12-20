@@ -38,6 +38,8 @@ type: domain
 | [Charging Comparison](domain.charging-comparison.md#charging-comparison) | Domain service | The cost per way of charging, and home charging against the reimbursement. |
 | [Price Index](domain.price-index.md#price-index) | Aggregate | The official price change of each year, from CBS. |
 | [Purchasing Power](domain.purchasing-power.md#purchasing-power) | Domain service | Income and fixed costs set against prices. |
+| [Net Worth](domain.net-worth.md#net-worth) | Domain service | Assets, debts, and the net worth without the house. |
+| [Deadlines](domain.deadlines.md#deadlines) | Domain service | What comes up in the other subjects, as one list. |
 
 ## Shared Value Objects
 
@@ -573,6 +575,26 @@ related: [.devbook/domain/finance/domain.purchasing-power.md#purchasing-power, .
 
 What an income rose on top of the price change of the same period. Over one year it is the
 real raise, and below zero it is a loss of purchasing power.
+
+### Assets
+
+```meta
+type: term
+related: [.devbook/domain/finance/domain.net-worth.md#net-worth, .devbook/domain/finance/domain.net-worth.invariants.md#invariant-the-assets-are-the-four-asset-groups-together]
+```
+
+What the person owns, as Finance counts it: the investments, the crypto holdings, the
+savings, and the pension pots. The house is not among them.
+
+### Balance Sheet
+
+```meta
+type: term
+related: [.devbook/domain/finance/domain.net-worth.md#net-worth, .devbook/domain/finance/features.wealth.md#balance-sheet]
+```
+
+The list of the groups of assets and the running loans, each with its value, that ends with
+the net worth.
 
 ### First Run
 

@@ -157,7 +157,7 @@ and what charging at home comes to.
 
 ```meta
 type: scenario
-related: [.devbook/domain/finance/features.pension.md#pension]
+related: [.devbook/domain/finance/features.pension.md#pension, .devbook/domain/finance/features.overview.md#overview]
 actor: context.md#user
 ```
 

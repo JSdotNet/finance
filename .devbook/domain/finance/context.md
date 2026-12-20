@@ -26,7 +26,7 @@ model they share is on [domain.md](domain.md).
 | [Pension and jaarruimte](features.pension.md#pension) | Expected pension income, and the room for tax-deductible pension deposits. |
 | [Energy and EV](features.energy.md#energy) | The energy contract, usage, and the cost of charging an electric vehicle (EV). |
 | [Inflation](features.inflation.md#inflation) | Income set against the consumer price index. |
-| Overview, wealth and planning | Net worth without the house, and the deadlines of the other subjects. |
+| [Overview](features.overview.md#overview), [Wealth](features.wealth.md#wealth) and [Planning](features.planning.md#planning) | Net worth without the house, and the deadlines of the other subjects. |
 
 Outside it: several things are deliberately left out, and no other context answers them.
 
@@ -65,7 +65,7 @@ data.
 
 ```meta
 type: user
-related: [.devbook/domain/finance/features.months.md#months, .devbook/domain/finance/features.subscriptions.md#subscriptions, .devbook/domain/finance/features.debts.md#debts, .devbook/domain/finance/features.savings-goals.md#savings-goals, .devbook/domain/finance/features.investments.md#investments, .devbook/domain/finance/features.crypto.md#crypto, .devbook/domain/finance/features.net-pay.md#net-pay, .devbook/domain/finance/features.pension.md#pension, .devbook/domain/finance/features.energy.md#energy, .devbook/domain/finance/features.inflation.md#inflation]
+related: [.devbook/domain/finance/features.months.md#months, .devbook/domain/finance/features.subscriptions.md#subscriptions, .devbook/domain/finance/features.debts.md#debts, .devbook/domain/finance/features.savings-goals.md#savings-goals, .devbook/domain/finance/features.investments.md#investments, .devbook/domain/finance/features.crypto.md#crypto, .devbook/domain/finance/features.net-pay.md#net-pay, .devbook/domain/finance/features.pension.md#pension, .devbook/domain/finance/features.energy.md#energy, .devbook/domain/finance/features.inflation.md#inflation, .devbook/domain/finance/features.overview.md#overview, .devbook/domain/finance/features.wealth.md#wealth, .devbook/domain/finance/features.planning.md#planning]
 ```
 
 The one person whose finances the app records. That person installs the desktop app, owns
@@ -89,6 +89,10 @@ overview and plans deposits into a pension annuity, as
 The person follows their energy contract and usage, and compares the ways to charge an
 electric vehicle, as [Energy](features.energy.md#energy) describes. The person checks whether
 their income keeps up with prices, as [Inflation](features.inflation.md#inflation) describes.
+
+The person starts on the [Overview](features.overview.md#overview), reads their net worth on
+[Wealth](features.wealth.md#wealth), and reads the deadlines ahead on
+[Planning](features.planning.md#planning).
 
 Because there is only ever one user, the model does not record who made a change.
 
