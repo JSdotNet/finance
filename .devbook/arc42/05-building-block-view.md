@@ -25,6 +25,7 @@ related: [.devbook/arc42/03-context-and-scope.md#business-context, .devbook/arc4
 | `Finance.Domain` | The `finance` model and the store interface it needs. It references no UI, file, or network library. |
 | `Finance.Storage` | Implements the store interface against JSON files in the data folder, per [the storage record](adr/0002-storage.md). |
 | Integration adapter | Not built. See [Integration Seam](#integration-seam). |
+| Banking and the bank adapters | Proposed. See [Integration Seam](#integration-seam). |
 
 The model sits at the centre and depends on nothing else in Finance. Storage depends on the
 model, never the reverse, so the file format can change without touching a rule.
@@ -46,14 +47,18 @@ These projects exist only for development and never ship to the user.
 ## Integration Seam
 
 ```meta
-related: [.devbook/arc42/11-risks-and-technical-debt.md#open-questions, .devbook/arc42/08-crosscutting-concepts.md#external-integration]
+related: [.devbook/arc42/11-risks-and-technical-debt.md#open-questions, .devbook/arc42/08-crosscutting-concepts.md#external-integration, .devbook/arc42/adr/0012-bank-connections.md, .devbook/arc42/adr/0004-modularity.md#proposed, .devbook/domain/banking/context.md]
+c4: [finance.app.bunqadapter, finance.app.csvadapter, finance.app.banking, finance.app.kernel]
 ```
 
-Finance will probably fetch data from an external API one day, such as bank transactions or
-market prices. Nothing about that API is chosen. The architecture reserves only where it
-attaches: a separate adapter project that translates the external data into the `finance`
-model's own terms. The adapter acts as an anti-corruption layer, so no external type reaches
-`Finance.Domain`.
+![Banking and the bank adapters](c4:banking)
 
-The adapter, its trigger, and how it stores credentials get designed when a concrete API is
-picked. That choice will need its own decision record.
+Every outside source reaches a model through an adapter project that translates its data into
+that model's own terms. The adapter acts as an anti-corruption layer, so no external type
+reaches `Finance.Domain` or Banking's model.
+
+- **bunq and RegioBank:** one adapter per bank yields [bank lines](../domain/banking/domain.md#bank-line)
+  to Banking, per [Bank Connections](adr/0012-bank-connections.md). Finance reads Banking's
+  published language, per the proposal in [Modularity](adr/0004-modularity.md#proposed).
+- **Other online sources:** a crypto price service and CBS open data still wait for a
+  concrete design, in the reserved Integration adapter.

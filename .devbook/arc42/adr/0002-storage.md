@@ -37,6 +37,17 @@ sync service, and never calls a cloud API.
 | A sync service beside a local store, as later Backlog built | Solves multi-device, multi-channel sync that a single user with one desktop application does not have. OneDrive covers the need. |
 | Markdown files, as early Backlog used | Finance's records are structured data, not prose, and JSON parses them without a custom format. |
 
+## Proposed
+
+```meta
+related: [.devbook/arc42/adr/0012-bank-connections.md]
+```
+
+The standing choice says Finance "never calls a cloud API". [Bank
+Connections](0012-bank-connections.md) adds a call to bunq's API, so the sentence becomes:
+storage never calls a cloud API. The records stay in the data folder, and only Banking's bunq
+adapter reaches out, for bank lines it then stores there.
+
 ## History
 
 ```meta
