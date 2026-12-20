@@ -8,29 +8,44 @@ related: [.devbook/domain/finance/domain.md, .devbook/arc42/05-building-block-vi
 demo: [.devbook/design/finance-app.demo.html]
 ```
 
-Finance keeps the record of one person's own money and lets that person work with it. The
-model is not designed yet: which concepts it holds is an open question, listed on
-[domain.md](domain.md).
+Finance keeps the record of one person's own money. That person follows it month by month and
+plans ahead with it. Finance shows figures, estimates, and deadlines. It never pays, files, or
+advises.
 
-Inside the boundary: the personal finances of one person, as that person records and reviews
-them in the desktop app.
+Inside the boundary are ten subjects. Each has its own feature and requirement files, and the
+model they share is on [domain.md](domain.md).
+
+| Subject | What Finance holds |
+|---|---|
+| [Months](features.months.md#months) | Income, fixed costs, and financial room per month, closing a month, and the year view. |
+| Subscriptions | The contracts that return, what each costs, when it ends, and which need action. |
+| Debts | Loans, their balance, and how they are repaid. |
+| Savings goals | Goals, the accounts linked to them, and account buffers. |
+| Investments and crypto | The invest plan, platform values, and holdings with the person's own target prices. |
+| Net pay and lease car | An estimate of net pay from a gross salary, with or without a lease car. |
+| Pension and jaarruimte | Expected pension income, and the room for tax-deductible pension deposits. |
+| Energy and EV | The energy contract, usage, and the cost of charging an electric vehicle (EV). |
+| Inflation | Income set against the consumer price index. |
+| Overview, wealth and planning | Net worth without the house, and the deadlines of the other subjects. |
 
 Outside it: several things are deliberately left out, and no other context answers them.
 
 - Finance serves one person, so it knows nothing of a second user or a shared household.
 - Finance does not synchronise data. The files sit in the person's OneDrive folder, and
   OneDrive itself moves them between machines.
-- Finance is not bookkeeping for a business. It keeps no ledger for a company and produces
-  no tax or statutory reports.
+- Finance is not bookkeeping for a business. It keeps no ledger for a company.
 - Finance does not move money. It records what happened and never pays, transfers, or
   trades on the person's behalf.
+- Finance files nothing. It produces no tax return and no statutory report. A figure about
+  tax, pension, or a contract is an estimate from the published rules of one year.
+- Finance gives no advice. It shows the figures and the deadlines, and the person decides.
 
 **Domain Model**
 
 `Finance.Domain` implements the one bounded context, `finance`. Its aggregates, rules, and
 ubiquitous language are the authority of
-[`.devbook/domain/finance/domain.md`](domain.md). Code, UI text, and these
-chapters use that language and do not define terms of their own.
+[`.devbook/domain/finance/domain.md`](domain.md) and the pages it lists. Code, UI text, and
+these chapters use that language and do not define terms of their own.
 
 **Published languages**
 
@@ -41,18 +56,22 @@ data.
 
 - Finance stays one bounded context until a part of the domain needs its own language and
   its own rules. Splitting it is a decision worth an `arc42/adr/` record.
-- When an external API arrives, its data enters Finance through an anti-corruption layer
-  (ACL). The ACL translates the provider's terms into Finance's own terms, so a change of
-  provider does not change the model.
+- Every outside source enters Finance through an anti-corruption layer (ACL). The ACL
+  translates the source's terms into Finance's own terms, so a change of source does not
+  change the model.
 
 ## User
 
 ```meta
 type: user
+related: [.devbook/domain/finance/features.months.md#months]
 ```
 
 The one person whose finances the app records. That person installs the desktop app, owns
 the files in their own OneDrive folder, and is the only one who reads or changes them.
+
+The person brings their months in through the first import, follows each month, and closes
+it, as [Months](features.months.md#months) describes.
 
 Because there is only ever one user, the model does not record who made a change.
 
@@ -60,9 +79,26 @@ Because there is only ever one user, the model does not record who made a change
 
 ### Outbound dependencies
 
-| Depends on (context/module) | DDD pattern | Integration mechanism | Contract | Why |
-|---|---|---|---|---|
-| External API (anticipated, not designed) | ACL | Not designed | None yet | Finance expects to call one at some point. Which API, and what it needs, is open. |
+Every row is an ACL, so the table leaves the pattern out. No contract is designed yet.
+
+| Depends on | Why | Mechanism |
+|---|---|---|
+| Monthly.xlsx, the person's own workbook | The first import brings the months kept before Finance. | A file the person picks, once. |
+| Bank CSV export | Brings income and expenses from the person's bank account. | A file the person picks. |
+| Investment platform CSV exports | Bring the value held at each platform. | A file the person picks, per platform. |
+| mijnpensioenoverzicht.nl export | Brings the person's pension funds and expected amounts. | A file the person picks. |
+| Meter readings | Bring energy usage per contract year. | A file the person picks. |
+| Crypto price service | Gives current prices for the person's holdings. | An online call. Which service is open. |
+| CBS consumer price index (CPI) | Gives the price index that income is set against. | An online call. |
+
+CSV is a text file of comma-separated values. CBS is Statistics Netherlands.
+
+Each source reaches the model through the adapter that the
+[Integration Seam](../../arc42/05-building-block-view.md#integration-seam) reserves. The two
+online calls follow
+[External Integration](../../arc42/08-crosscutting-concepts.md#external-integration), so an
+outage leaves local work untouched. Which online source comes first is question O4 of the
+[Open Questions](../../arc42/11-risks-and-technical-debt.md#open-questions).
 
 ### Inbound dependents (known)
 

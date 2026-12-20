@@ -1,0 +1,92 @@
+# Scenarios
+
+```meta
+type: scenarios
+```
+
+The end-to-end journeys of the finance context. Each part is the outcome the person reaches,
+and a requirement's happy path points at the part that proves it.
+
+## Close the month
+
+```meta
+type: scenario
+related: [.devbook/domain/finance/features.months.md#months]
+actor: context.md#user
+```
+
+The person reviews the open month, deals with what still needs attention, and closes it so
+that its figures stay as they were.
+
+### The overview shows the key figures
+
+- **Given** months are imported and one month is open
+- **When** I open Finance
+- **Then** the overview shows the net income per month, the fixed costs per month and the financial room per month
+- **And** it shows the room for the whole year
+
+### The financial room is compared with the year before
+
+- **When** I open Income & expenses
+- **Then** the year view lists the per-month figures of every year side by side
+- **And** the financial room of this year stands beside that of the year before
+
+### The subscriptions that need action are found
+
+- **When** I open Subscriptions
+- **Then** I see the subscriptions that need action
+
+### The savings goals are at hand for the financial room
+
+- **When** I open Savings goals
+- **Then** I see the goals the financial room can go to
+
+### The month is closed
+
+- **When** I choose to close the month on the overview
+- **Then** a confirmation shows the month's net income, fixed costs, living budget with invest transfer, and financial room
+- **When** I confirm
+- **Then** the month table in Income & expenses lists the month as Closed
+
+## A month with holiday pay
+
+```meta
+type: scenario
+related: [.devbook/domain/finance/features.months.md#months]
+actor: context.md#user
+```
+
+The person sees why one month leaves far more financial room than the others: holiday pay
+counts in it as extra income.
+
+### The room chart shows the month standing out
+
+- **Given** a year with holiday pay recorded as extra income in one month
+- **When** I open the overview
+- **Then** the room chart shows that month above the months around it
+- **And** a note under the chart names the holiday pay and its month
+
+### The month table shows the holiday pay as extra income
+
+- **When** I open the months of the year in Income & expenses
+- **Then** that month's row shows the holiday pay as extra income
+- **And** that month's financial room includes the holiday pay
+
+## Nothing imported yet
+
+```meta
+type: scenario
+related: [.devbook/domain/finance/features.months.md#months]
+actor: context.md#user
+```
+
+The person starts Finance for the first time and finds one way in: importing what they
+already keep.
+
+### The overview offers the first import
+
+- **Given** nothing is imported
+- **When** I open Finance
+- **Then** the overview says that there are no months yet
+- **And** it offers to import Monthly.xlsx or a bank CSV
+- **And** it shows no figures

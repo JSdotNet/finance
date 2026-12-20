@@ -1,0 +1,43 @@
+# Year Summary
+
+```meta
+type: domain
+```
+
+## Year Summary
+
+```meta
+type: domain-service
+aliases: [YearSummary, Year view]
+related: [.devbook/domain/finance/domain.year-summary.invariants.md#year-summary, .devbook/domain/finance/domain.month.md#month, .devbook/domain/finance/features.months.md#year-view]
+```
+
+```mermaid
+flowchart LR
+    M[Months of one year] --> P[Per-month amounts]
+    M --> E[Extra income per kind]
+    M --> T[Year totals]
+    P --> C[Change on the year before]
+    C --> R[Rise mark per cost category]
+```
+
+Year Summary derives the figures of one year from that year's
+[months](domain.month.md#month), and sets them beside the other years. No single month can
+answer a question about a year, so the derivation does not belong on the aggregate.
+
+It records nothing. Every figure it gives is worked out again from the months.
+
+| It derives | From |
+|---|---|
+| Per-month amount | Net income, each cost category, fixed costs, living budget, invest transfer, and financial room of the year's months. |
+| Extra income per kind | The extra income of the year's months. |
+| Year total | The sum of a figure over the year's months. |
+| Change | A per-month amount against the year before, or against the first year on record. |
+| Rise mark | A cost category whose change on the year before is above the [rise threshold](domain.md#rise-threshold). |
+
+Invocation semantics: query/composition-oriented. The overview and Income & expenses ask it
+whenever they show a year.
+
+Its rules are on [the invariants page](domain.year-summary.invariants.md#year-summary). What
+the screens promise with these figures is in the
+[requirements](requirements.months.md#months).
