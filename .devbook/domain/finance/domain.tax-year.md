@@ -1,0 +1,91 @@
+# Tax Year
+
+```meta
+type: domain
+```
+
+## Tax Year
+
+```meta
+type: aggregate
+aliases: [TaxYear, Rules of the tax year, Tax rules]
+related: [.devbook/domain/finance/domain.tax-year.invariants.md#tax-year, .devbook/domain/finance/tax-years.md, .devbook/domain/finance/domain.pay-estimate.md#pay-estimate, .devbook/domain/finance/features.net-pay.md#net-pay, .devbook/domain/finance/domain.md#money]
+```
+
+The published rules of one calendar year for tax, pay, and pension. Finance reads them and
+the person changes none of them. A tax year is identified by its year.
+
+- **Why an aggregate:** the rules of one year are published together, apply together, and are
+  replaced together. An estimate uses the rules of one year and mixes no two.
+- **Why not plain reference data:** a year has a life of its own. A figure can start
+  provisional and become final, and a new year arrives once its rules are published.
+
+The values themselves, each with its official source, are on [Tax Years](tax-years.md). This
+chapter says what a tax year holds, not what the numbers are.
+
+| Fact | Recorded or derived |
+|---|---|
+| Year | Recorded: the calendar year, which identifies the tax year. |
+| [Box 1 Brackets](#box-1-bracket) | Recorded. |
+| [Tax Credits](#tax-credit) | Recorded: the general tax credit and the labour tax credit. |
+| [Bijtelling Rules](#bijtelling-rule) | Recorded. |
+| Holiday pay minimum | Recorded: the statutory minimum share of gross pay. |
+| [Figure Status](#figure-status) | Recorded per figure. |
+| Box 1 tax on an income, and a tax credit for an income | Derived from the brackets and the credit steps. |
+
+Other aggregates and services name a tax year by its year only. The rules are on
+[the invariants page](domain.tax-year.invariants.md#tax-year).
+
+### Box 1 Bracket
+
+```meta
+type: value-object
+aliases: [Box1Bracket, Bracket, Tax bracket]
+related: [.devbook/domain/finance/domain.md#box-1]
+```
+
+One slice of taxable [box 1](domain.md#box-1) income with the rate charged on it. It holds
+where the slice starts, where it ends, and the rate. The highest bracket has no end. Two are
+equal when all three are equal.
+
+### Tax Credit
+
+```meta
+type: value-object
+aliases: [TaxCredit, Heffingskorting]
+```
+
+An amount taken off the tax. It is built up and phased out in steps over an income, and each
+step holds the income it starts at, a base amount, and a percentage. Two are equal when
+their steps are equal.
+
+| Credit | Measured on |
+|---|---|
+| General tax credit, the Dutch algemene heffingskorting | The total income of the tax return. |
+| Labour tax credit, the Dutch arbeidskorting | The income from work. |
+
+### Bijtelling Rule
+
+```meta
+type: value-object
+aliases: [BijtellingRule]
+related: [.devbook/domain/finance/domain.md#bijtelling, .devbook/domain/finance/domain.md#first-admission]
+```
+
+What a tax year charges as [bijtelling](domain.md#bijtelling) for one group of cars. It
+holds the group, a rate, and for a reduced rate the cap up to which that rate applies. A
+group is a kind of car and its year of
+[first admission](domain.md#first-admission), within or past its first 60 months. Two are
+equal when group, rate, and cap are equal.
+
+### Figure Status
+
+```meta
+type: enum
+aliases: [FigureStatus]
+```
+
+| Value | Meaning |
+|---|---|
+| Final | The figure is fixed for the year. |
+| Provisional | The official source still calls the figure provisional. A final figure can replace it. |

@@ -26,6 +26,8 @@ type: domain
 | [Crypto Holding](domain.crypto-holding.md#crypto-holding) | Aggregate | One crypto asset at one platform, with its valuations and target price. |
 | [Crypto Portfolio](domain.crypto-portfolio.md#crypto-portfolio) | Domain service | The totals over every crypto holding, per platform, per year, and at target. |
 | [Price Refresh](domain.price-refresh.md#price-refresh) | Domain service | Revalues the crypto holdings from current prices. |
+| [Tax Year](domain.tax-year.md#tax-year) | Aggregate | The published rules of one year for tax, pay, and pension. |
+| [Pay Estimate](domain.pay-estimate.md#pay-estimate) | Domain service | What a gross salary leaves net, with and without a lease car. |
 
 ## Shared Value Objects
 
@@ -298,6 +300,80 @@ related: [.devbook/domain/finance/domain.crypto-portfolio.md#crypto-portfolio, .
 
 How many times its present value a crypto holding is worth at target. The screens write it
 with a times sign.
+
+### Box 1
+
+```meta
+type: term
+related: [.devbook/domain/finance/domain.tax-year.md#box-1-bracket, .devbook/domain/finance/tax-years.md]
+```
+
+The part of Dutch income tax that covers income from work and from the own home. Its rates
+rise in brackets.
+
+### Bijtelling
+
+```meta
+type: term
+aliases: [Addition for private use, Private-use value]
+related: [.devbook/domain/finance/domain.pay-estimate.md#pay-estimate, .devbook/domain/finance/domain.tax-year.md#bijtelling-rule, .devbook/domain/finance/tax-years.md]
+```
+
+The amount added to the taxable wage because the person also drives a company car privately.
+It is a share of the car's catalogue value per year. It is taxed, and it is not paid out.
+
+### Catalogue Value
+
+```meta
+type: term
+aliases: [List value, Catalogue price]
+related: [.devbook/domain/finance/domain.pay-estimate.md#lease-car, .devbook/domain/finance/tax-years.md]
+```
+
+The Dutch list price of a car when it was first admitted. Bijtelling is a share of it.
+
+### First Admission
+
+```meta
+type: term
+aliases: [Date of first admission]
+related: [.devbook/domain/finance/domain.pay-estimate.md#lease-car, .devbook/domain/finance/domain.pay-estimate.invariants.md#invariant-the-rate-of-first-admission-holds-for-sixty-months]
+```
+
+The day a car was first allowed on the road. Its year decides which bijtelling rate an
+electric car takes, and for how long.
+
+### Own Contribution
+
+```meta
+type: term
+aliases: [Eigen bijdrage]
+related: [.devbook/domain/finance/domain.pay-estimate.md#lease-car, .devbook/domain/finance/domain.pay-estimate.invariants.md#invariant-the-own-contribution-lowers-the-bijtelling-and-not-the-tax]
+```
+
+What the person pays their employer for driving a lease car privately. It lowers the
+bijtelling, and it comes out of the net pay.
+
+### Taxable Wage
+
+```meta
+type: term
+related: [.devbook/domain/finance/domain.pay-estimate.md#pay-estimate, .devbook/domain/finance/domain.pay-estimate.invariants.md#invariant-the-taxable-wage-follows-the-order-of-the-payslip]
+```
+
+The wage that tax is worked out over. It differs from the gross wage by the bijtelling and
+the pension contribution.
+
+### Marginal Rate
+
+```meta
+type: term
+aliases: [Marginal tax rate]
+related: [.devbook/domain/finance/domain.pay-estimate.md#pay-estimate, .devbook/domain/finance/domain.tax-year.md#box-1-bracket]
+```
+
+The box 1 rate on the last euro of a taxable wage. An estimate shows it, and works the tax
+out through every bracket.
 
 ### First Run
 

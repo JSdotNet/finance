@@ -22,7 +22,7 @@ model they share is on [domain.md](domain.md).
 | [Debts](features.debts.md#debts) | Loans, their balance, and how they are repaid. |
 | [Savings goals](features.savings-goals.md#savings-goals) | Goals, the accounts linked to them, and account buffers. |
 | [Investments](features.investments.md#investments) and [crypto](features.crypto.md#crypto) | The invest plan, platform values, and holdings with the person's own target prices. |
-| Net pay and lease car | An estimate of net pay from a gross salary, with or without a lease car. |
+| [Net pay and lease car](features.net-pay.md#net-pay) | An estimate of net pay from a gross salary, with or without a lease car. |
 | Pension and jaarruimte | Expected pension income, and the room for tax-deductible pension deposits. |
 | Energy and EV | The energy contract, usage, and the cost of charging an electric vehicle (EV). |
 | Inflation | Income set against the consumer price index. |
@@ -37,7 +37,8 @@ Outside it: several things are deliberately left out, and no other context answe
 - Finance does not move money. It records what happened and never pays, transfers, or
   trades on the person's behalf.
 - Finance files nothing. It produces no tax return and no statutory report. A figure about
-  tax, pension, or a contract is an estimate from the published rules of one year.
+  tax, pension, or a contract is an estimate from the published rules of one year. Those
+  rules are on [Tax Years](tax-years.md), each with its official source.
 - Finance gives no advice. It shows the figures and the deadlines, and the person decides.
 
 **Domain Model**
@@ -64,7 +65,7 @@ data.
 
 ```meta
 type: user
-related: [.devbook/domain/finance/features.months.md#months, .devbook/domain/finance/features.subscriptions.md#subscriptions, .devbook/domain/finance/features.debts.md#debts, .devbook/domain/finance/features.savings-goals.md#savings-goals, .devbook/domain/finance/features.investments.md#investments, .devbook/domain/finance/features.crypto.md#crypto]
+related: [.devbook/domain/finance/features.months.md#months, .devbook/domain/finance/features.subscriptions.md#subscriptions, .devbook/domain/finance/features.debts.md#debts, .devbook/domain/finance/features.savings-goals.md#savings-goals, .devbook/domain/finance/features.investments.md#investments, .devbook/domain/finance/features.crypto.md#crypto, .devbook/domain/finance/features.net-pay.md#net-pay]
 ```
 
 The one person whose finances the app records. That person installs the desktop app, owns
@@ -79,6 +80,9 @@ their loans, as [Debts](features.debts.md#debts) describes. The person saves for
 The person sets an invest plan and imports what each platform holds, as
 [Investments](features.investments.md#investments) describes. The person keeps their crypto
 holdings and refreshes the prices, as [Crypto](features.crypto.md#crypto) describes.
+
+The person estimates what a gross salary leaves net, and what a lease car costs, as
+[Net pay](features.net-pay.md#net-pay) describes.
 
 Because there is only ever one user, the model does not record who made a change.
 

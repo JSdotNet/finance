@@ -262,6 +262,29 @@ classDiagram
   that changes a holding: it adds a valuation.
 - Investing and crypto share no aggregate. Each holds its own platforms by name.
 
+## Net pay and pension
+
+```mermaid
+classDiagram
+    class TaxYear {
+        <<aggregate>>
+    }
+    class PayEstimate {
+        <<domain service>>
+    }
+    class Month {
+        <<aggregate>>
+    }
+
+    PayEstimate ..> TaxYear : reads the rules of one year
+    PayEstimate ..> Month : reads the net income of today
+```
+
+- [Tax Year](model.tax-year.md) has a model page with its structure.
+- [Pay Estimate](domain.pay-estimate.md#pay-estimate) reads one tax year and records
+  nothing. Its [Pay Scenario](domain.pay-estimate.md#pay-scenario) is a value the person
+  gives, not an aggregate.
+
 ## Relationship notes
 
 - Every amount in the diagram is a [Money](domain.md#money). The diagram draws no line to it,

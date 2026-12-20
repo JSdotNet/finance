@@ -115,3 +115,40 @@ value as they left it.
 - **And** it names the day of my last entry
 - **And** it says nothing was changed
 - **And** every holding shows the value it had before
+
+## Decide on a lease EV
+
+```meta
+type: scenario
+related: [.devbook/domain/finance/features.net-pay.md#net-pay]
+actor: context.md#user
+```
+
+The person weighs an electric lease car: what it costs in net pay, how a fuel car compares,
+and what charging at home comes to.
+
+### The lease car is picked
+
+- **Given** a gross salary per month on Net pay
+- **When** I pick Electric with a catalogue value and a month of first admission
+- **Then** the page shows the net pay per month without the car and with it
+- **And** it shows what the car costs net per month
+
+### A fuel car is compared at the same value
+
+- **When** I pick Fuel / hybrid with the same catalogue value
+- **Then** the breakdown shows the bijtelling at the general rate over the whole catalogue value
+- **And** the page shows the net pay per month with this car
+
+### The rate above the cap shows
+
+- **When** I pick Electric with a catalogue value above the cap
+- **Then** the breakdown shows the bijtelling at the reduced rate up to the cap
+- **And** it shows the general rate over the rest
+
+### Charging at home is set against the reimbursement
+
+- **When** I open Energy & EV
+- **Then** the page shows what charging the lease car at home adds to the energy bill per month
+- **And** it shows what the employer reimburses
+- **And** it shows the net result per month
