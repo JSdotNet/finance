@@ -68,8 +68,8 @@ them.
 | File | Scope |
 |---|---|
 | [`design-principles.md`](design-principles.md) | Product-level UX principles: one light theme, local-first UX, no save buttons, keyboard-first, low chrome, exact amounts. |
-| [`color-scheme.md`](color-scheme.md) | The Finance App Design's light palette and sidebar tokens, amount and change tokens, badge pills, chart roles, measured contrast and its known gaps, elevation, the token mapping, the board-to-token mapping, the icon's brand ramp, and the app icon. |
-| [`typography-and-layout.md`](typography-and-layout.md) | Fonts, type scale, spacing, density, layout, radius, shadows, z-index, iconography, metadata lines, how amounts are set, and the Finance App Design's type and spacing. |
+| [`color-scheme.md`](color-scheme.md) | Every colour token and its value, measured contrast and its known gaps, elevation, the token mappings, and the app icon. |
+| [`typography-and-layout.md`](typography-and-layout.md) | Fonts, type scale, spacing, density, layout, radius, shadows, z-index, iconography, metadata lines, and how amounts are set. |
 | [`interaction-guidelines.md`](interaction-guidelines.md) | Auto-save, undo, reordering with keyboard equivalents, entering amounts, feedback, motion, focus and selection, and empty, loading, and error states. |
 | [`accessibility.md`](accessibility.md) | The WCAG 2.2 AA target, keyboard navigation, announcements, focus visibility, Windows contrast themes, reduced motion, and target sizes. |
 | [`component-libraries.md`](component-libraries.md) | The component-library recommendation for the desktop app, with a comparison and the known gaps. |
