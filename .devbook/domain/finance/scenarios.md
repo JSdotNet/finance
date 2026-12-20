@@ -93,3 +93,25 @@ already keep.
 - **Then** the overview says that there are no months yet
 - **And** it offers to import Monthly.xlsx or a bank CSV
 - **And** it shows no figures
+
+## A price refresh fails
+
+```meta
+type: scenario
+related: [.devbook/domain/finance/features.crypto.md#crypto]
+actor: context.md#user
+```
+
+The person asks for current crypto prices while the price service is down, and finds every
+value as they left it.
+
+### The failed refresh is named and nothing changed
+
+- **Given** crypto holdings whose values I entered earlier
+- **And** the price service does not answer
+- **When** I choose Refresh prices on Crypto
+- **Then** an error says the prices could not be refreshed
+- **And** it says the price service did not answer
+- **And** it names the day of my last entry
+- **And** it says nothing was changed
+- **And** every holding shows the value it had before

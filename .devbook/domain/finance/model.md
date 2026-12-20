@@ -7,6 +7,9 @@ type: model
 > Structural view of the domain model for this bounded context: aggregates, entities, value
 > objects, and their relationships. [domain.md](domain.md) and the pages it lists describe
 > each of them in prose.
+>
+> From Investments on, this page draws aggregates and domain services only. The structure of
+> each of those aggregates is on its own model page, linked from the notes.
 
 ## Model diagram
 
@@ -210,6 +213,54 @@ classDiagram
     GoalProgress ..> GoalStatus : derives
     MonthlyChecklist ..> GoalProgress : asks for the amount assigned
 ```
+
+## Investments and crypto
+
+```mermaid
+classDiagram
+    class InvestPlan {
+        <<aggregate>>
+    }
+    class InvestmentAccount {
+        <<aggregate>>
+    }
+    class InvestmentForecast {
+        <<domain service>>
+    }
+    class CryptoHolding {
+        <<aggregate>>
+    }
+    class CryptoPortfolio {
+        <<domain service>>
+    }
+    class PriceRefresh {
+        <<domain service>>
+    }
+    class Month {
+        <<aggregate>>
+    }
+    class Account {
+        <<aggregate>>
+    }
+
+    InvestmentForecast ..> InvestPlan : reads the plan
+    InvestmentForecast ..> InvestmentAccount : reads the imported values
+    InvestmentForecast ..> Month : reads the net income
+    CryptoPortfolio ..> CryptoHolding : reads every holding
+    CryptoPortfolio ..> Account : reads the card cashback
+    PriceRefresh ..> CryptoHolding : adds a valuation
+```
+
+- [Invest Plan](model.invest-plan.md), [Investment Account](model.investment-account.md),
+  and [Crypto Holding](model.crypto-holding.md) each have a model page with their structure.
+- [Investment Forecast](domain.investment-forecast.md#investment-forecast) reads the plan,
+  the accounts, and the months, and records nothing.
+- The invest plan and the investment accounts hold no reference to each other. The forecast
+  is what brings them together.
+- [Crypto Portfolio](domain.crypto-portfolio.md#crypto-portfolio) reads the holdings and
+  records nothing. [Price Refresh](domain.price-refresh.md#price-refresh) is the one service
+  that changes a holding: it adds a valuation.
+- Investing and crypto share no aggregate. Each holds its own platforms by name.
 
 ## Relationship notes
 

@@ -20,6 +20,12 @@ type: domain
 | [Repayment Plan](domain.repayment-plan.md#repayment-plan) | Domain service | How the loans are repaid, on the regular schedule or with the snowball. |
 | [Savings Goal](domain.savings-goal.md#savings-goal) | Aggregate | Something the person saves for, with its kind, target, and monthly amount. |
 | [Goal Progress](domain.goal-progress.md#goal-progress) | Domain service | Where each goal stands, and what the goals take of the financial room. |
+| [Invest Plan](domain.invest-plan.md#invest-plan) | Aggregate | What the person intends to invest each month, and the returns they reckon with. |
+| [Investment Account](domain.investment-account.md#investment-account) | Aggregate | One product at one investment platform, with its imported value. |
+| [Investment Forecast](domain.investment-forecast.md#investment-forecast) | Domain service | What was paid in, what it is worth, and where the invest plan leads. |
+| [Crypto Holding](domain.crypto-holding.md#crypto-holding) | Aggregate | One crypto asset at one platform, with its valuations and target price. |
+| [Crypto Portfolio](domain.crypto-portfolio.md#crypto-portfolio) | Domain service | The totals over every crypto holding, per platform, per year, and at target. |
+| [Price Refresh](domain.price-refresh.md#price-refresh) | Domain service | Revalues the crypto holdings from current prices. |
 
 ## Shared Value Objects
 
@@ -122,10 +128,11 @@ The amount the person sets aside each month for daily spending.
 ```meta
 type: term
 aliases: [Invest]
-related: [.devbook/domain/finance/domain.month.md#month]
+related: [.devbook/domain/finance/domain.month.md#month, .devbook/domain/finance/domain.invest-plan.md#invest-plan]
 ```
 
-The amount the person moves to their investments each month.
+The amount the person moves to their investments in a month. The amount the person intends
+to move each month is the monthly deposit of the [Invest Plan](domain.invest-plan.md#invest-plan).
 
 ### Financial Room
 
@@ -193,10 +200,11 @@ the person's attention.
 
 ```meta
 type: term
-related: [.devbook/domain/finance/domain.account.md#account, .devbook/domain/finance/domain.subscription-summary.md#subscription-summary]
+related: [.devbook/domain/finance/domain.account.md#account, .devbook/domain/finance/domain.subscription-summary.md#subscription-summary, .devbook/domain/finance/domain.crypto-portfolio.md#crypto-portfolio]
 ```
 
-Money a payment card pays back on what the person pays with it. Finance shows it per month.
+Money a payment card pays back on what the person pays with it. Subscriptions shows it per
+month, and Crypto shows it per year.
 
 ### Outstanding Debt
 
@@ -258,6 +266,38 @@ related: [.devbook/domain/finance/domain.goal-progress.md#goal-progress, .devboo
 
 The amount per month the person sets aside for all savings goals together. Finance shows it
 beside the [financial room](#financial-room).
+
+### Paid In
+
+```meta
+type: term
+aliases: [Paid in]
+related: [.devbook/domain/finance/domain.investment-forecast.md#investment-forecast, .devbook/domain/finance/domain.investment-forecast.invariants.md#invariant-paid-in-is-the-sum-of-the-deposits-since-the-start-month]
+```
+
+What the person has put into their investments so far, in monthly deposits and lump sums. A
+gain or a loss is the value set against it.
+
+### Value at Target
+
+```meta
+type: term
+aliases: [At target, If targets are hit]
+related: [.devbook/domain/finance/domain.crypto-portfolio.md#crypto-portfolio, .devbook/domain/finance/domain.crypto-holding.md#target-price]
+```
+
+What a crypto holding, or all holdings together, is worth once each asset reaches the
+person's target price.
+
+### Multiple
+
+```meta
+type: term
+related: [.devbook/domain/finance/domain.crypto-portfolio.md#crypto-portfolio, .devbook/domain/finance/domain.crypto-portfolio.invariants.md#invariant-the-multiple-is-the-value-at-target-against-the-value]
+```
+
+How many times its present value a crypto holding is worth at target. The screens write it
+with a times sign.
 
 ### First Run
 
