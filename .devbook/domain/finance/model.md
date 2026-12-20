@@ -362,6 +362,32 @@ classDiagram
 - Energy usage and the charging profile hold no reference to each other. The comparison
   works with example prices, and not with the usage of the home.
 
+## Inflation
+
+```mermaid
+classDiagram
+    class PriceIndex {
+        <<aggregate>>
+    }
+    class PurchasingPower {
+        <<domain service>>
+    }
+    class YearSummary {
+        <<domain service>>
+    }
+    class Month {
+        <<aggregate>>
+    }
+
+    PurchasingPower ..> PriceIndex : reads the yearly rates
+    PurchasingPower ..> YearSummary : asks for income and fixed costs per year
+    YearSummary ..> Month : reads the months of a year
+```
+
+- [Price Index](model.price-index.md) has a model page with its structure.
+- [Purchasing Power](domain.purchasing-power.md#purchasing-power) reads and records nothing.
+- The price index and the months hold no reference to each other. A year is what they share.
+
 ## Relationship notes
 
 - Every amount in the diagram is a [Money](domain.md#money). The diagram draws no line to it,

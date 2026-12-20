@@ -36,6 +36,8 @@ type: domain
 | [Energy Summary](domain.energy-summary.md#energy-summary) | Domain service | The contract status, the monthly payment, and the usage figures of Energy & EV. |
 | [Charging Profile](domain.charging-profile.md#charging-profile) | Aggregate | What the comparison of charging ways reckons with. |
 | [Charging Comparison](domain.charging-comparison.md#charging-comparison) | Domain service | The cost per way of charging, and home charging against the reimbursement. |
+| [Price Index](domain.price-index.md#price-index) | Aggregate | The official price change of each year, from CBS. |
+| [Purchasing Power](domain.purchasing-power.md#purchasing-power) | Domain service | Income and fixed costs set against prices. |
 
 ## Shared Value Objects
 
@@ -540,6 +542,37 @@ related: [.devbook/domain/finance/domain.charging-profile.md#charging-profile, .
 
 What an employer pays back for charging a lease car at home. Its rate is agreed between the
 person and the employer.
+
+### Price Change
+
+```meta
+type: term
+aliases: [Prices, Inflation over a period]
+related: [.devbook/domain/finance/domain.price-index.md#price-index, .devbook/domain/finance/domain.price-index.invariants.md#invariant-a-price-change-over-several-years-chains-the-yearly-rates]
+```
+
+How much prices rose between two years, as the price index measures it. Over one year it is
+that year's [yearly rate](domain.price-index.md#yearly-rate).
+
+### Net Raise
+
+```meta
+type: term
+related: [.devbook/domain/finance/domain.purchasing-power.md#purchasing-power, .devbook/domain/finance/domain.md#net-income]
+```
+
+The change of the net income per month of a year on the year before, as a percentage.
+
+### Real Income Gain
+
+```meta
+type: term
+aliases: [Real, Real raise, Real income change]
+related: [.devbook/domain/finance/domain.purchasing-power.md#purchasing-power, .devbook/domain/finance/domain.purchasing-power.invariants.md#invariant-a-real-change-divides-the-income-change-by-the-price-change]
+```
+
+What an income rose on top of the price change of the same period. Over one year it is the
+real raise, and below zero it is a loss of purchasing power.
 
 ### First Run
 

@@ -263,6 +263,28 @@ AOW is the Dutch state pension.
 | Download | A page with documents and files exists, behind a login. | [mijnpensioenoverzicht.nl](https://www.mijnpensioenoverzicht.nl/nl/downloads-pensioenoverzicht) |
 | New pension law | Every scheme moves by 1 January 2028. Each fund or employer picks its own earlier date. | [Rijksoverheid](https://www.rijksoverheid.nl/themas/werk/pensioen/overgang-naar-nieuwe-pensioenstelsel) |
 
+### Consumer price index 2026
+
+CBS is Statistics Netherlands, and StatLine is its open database. The consumer price index
+(CPI) measures the prices of what households buy. This table holds the rules on the source
+and the method. The rates themselves are data.
+
+| Rule | Value | Source |
+|---|---|---|
+| Official yearly and monthly change | StatLine table 70936ned, with every year since 1963. | [CBS](https://www.cbs.nl/nl-nl/cijfers/detail/70936ned) |
+| Published rates | Not revised. The figures up to and including 2025 stay on the series with 2015 as base year. | [CBS](https://www.cbs.nl/en-gb/longread/rapportages/2026/consumer-price-index-from-2026?onepage=true) |
+| Base year | 2015 = 100 until December 2025, and 2025 = 100 from January 2026. | [CBS](https://www.cbs.nl/en-gb/longread/rapportages/2026/consumer-price-index-from-2026?onepage=true) |
+| Which index series | A period that ends in 2025 or earlier uses 2015 = 100. A period that ends in January 2026 or later uses 2025 = 100, also when it starts earlier. | [CBS](https://www.cbs.nl/en-gb/longread/rapportages/2026/consumer-price-index-from-2026?onepage=true) |
+| Current index by category | StatLine table 86141NED, on 2025 = 100. Its recalculated rate for 2025 differs from the official rate in 70936ned. | [CBS](https://www.cbs.nl/nl-nl/cijfers/detail/86141NED), [CBS news](https://www.cbs.nl/nl-nl/nieuws/2026/03/inflatie-3-3-procent-in-2025) |
+| Index on every base year | StatLine table 83136NED. | [CBS](https://www.cbs.nl/nl-nl/cijfers/detail/83136NED) |
+| Yearly figure | The average of the twelve monthly indices. CBS publishes it after the year ends. | [CBS](https://www.cbs.nl/nl-nl/cijfers/detail/86141NED) |
+| When the yearly figure comes | The figure for 2025 came on 13 January 2026. | [CBS news](https://www.cbs.nl/nl-nl/nieuws/2026/03/inflatie-3-3-procent-in-2025) |
+| Monthly figures | A flash estimate around the end of the month, without an index. Full figures follow in the next month as provisional, and are final one month later. | [CBS](https://www.cbs.nl/nl-nl/cijfers/detail/86141NED) |
+| Access | Open data over the OData protocol, without a key. | [CBS](https://www.cbs.nl/nl-nl/onze-diensten/open-data) |
+| Licence | CC BY 4.0: name CBS as the source, suggest no endorsement, and use no logo. | [CBS](https://www.cbs.nl/nl-nl/over-ons/website/copyright) |
+| CPI and HICP | The HICP is the index harmonised across the EU. The CPI counts the cost of living in an owner-occupied home, and the HICP does not. | [CBS news](https://www.cbs.nl/nl-nl/nieuws/2026/03/inflatie-3-3-procent-in-2025) |
+| Energy prices in the CPI | From June 2023 the prices of running contracts count too. Older figures were not revised, and the break touches the yearly rates through May 2024. | [CBS](https://www.cbs.nl/nl-nl/achtergrond/2023/26/cbs-stapt-over-op-nieuwe-methode-voor-energieprijzen-in-de-cpi) |
+
 ## 2027
 
 The 2027 values are those of the tax plan the Senate adopted on

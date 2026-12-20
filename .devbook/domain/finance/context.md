@@ -25,7 +25,7 @@ model they share is on [domain.md](domain.md).
 | [Net pay and lease car](features.net-pay.md#net-pay) | An estimate of net pay from a gross salary, with or without a lease car. |
 | [Pension and jaarruimte](features.pension.md#pension) | Expected pension income, and the room for tax-deductible pension deposits. |
 | [Energy and EV](features.energy.md#energy) | The energy contract, usage, and the cost of charging an electric vehicle (EV). |
-| Inflation | Income set against the consumer price index. |
+| [Inflation](features.inflation.md#inflation) | Income set against the consumer price index. |
 | Overview, wealth and planning | Net worth without the house, and the deadlines of the other subjects. |
 
 Outside it: several things are deliberately left out, and no other context answers them.
@@ -65,7 +65,7 @@ data.
 
 ```meta
 type: user
-related: [.devbook/domain/finance/features.months.md#months, .devbook/domain/finance/features.subscriptions.md#subscriptions, .devbook/domain/finance/features.debts.md#debts, .devbook/domain/finance/features.savings-goals.md#savings-goals, .devbook/domain/finance/features.investments.md#investments, .devbook/domain/finance/features.crypto.md#crypto, .devbook/domain/finance/features.net-pay.md#net-pay, .devbook/domain/finance/features.pension.md#pension, .devbook/domain/finance/features.energy.md#energy]
+related: [.devbook/domain/finance/features.months.md#months, .devbook/domain/finance/features.subscriptions.md#subscriptions, .devbook/domain/finance/features.debts.md#debts, .devbook/domain/finance/features.savings-goals.md#savings-goals, .devbook/domain/finance/features.investments.md#investments, .devbook/domain/finance/features.crypto.md#crypto, .devbook/domain/finance/features.net-pay.md#net-pay, .devbook/domain/finance/features.pension.md#pension, .devbook/domain/finance/features.energy.md#energy, .devbook/domain/finance/features.inflation.md#inflation]
 ```
 
 The one person whose finances the app records. That person installs the desktop app, owns
@@ -87,7 +87,8 @@ overview and plans deposits into a pension annuity, as
 [Pension](features.pension.md#pension) describes.
 
 The person follows their energy contract and usage, and compares the ways to charge an
-electric vehicle, as [Energy](features.energy.md#energy) describes.
+electric vehicle, as [Energy](features.energy.md#energy) describes. The person checks whether
+their income keeps up with prices, as [Inflation](features.inflation.md#inflation) describes.
 
 Because there is only ever one user, the model does not record who made a change.
 
@@ -105,7 +106,7 @@ Every row is an ACL, so the table leaves the pattern out. No contract is designe
 | mijnpensioenoverzicht.nl export | Brings the person's pension funds and expected amounts. | A file the person picks. |
 | Meter readings | Bring energy usage per contract year. | A file the person picks. |
 | Crypto price service | Gives current prices for the person's holdings. | An online call. Which service is open. |
-| CBS consumer price index (CPI) | Gives the price index that income is set against. | An online call. |
+| CBS consumer price index (CPI) | Gives the price index that income is set against. | An online call to CBS open data, which needs no key. |
 
 CSV is a text file of comma-separated values. CBS is Statistics Netherlands.
 
