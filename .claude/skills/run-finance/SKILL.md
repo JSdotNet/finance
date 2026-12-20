@@ -8,12 +8,9 @@ goal: "Leave this repository's application running and healthy, and report the c
 
 Build and launch the app from what this file declares, not from a command guessed per
 session. **Edit this file** — it is yours: the facts are examples to replace, the procedure a
-starting point. Whoever invokes `run` expects only what the goal says: a running application
-and the three facts reported.
+starting point.
 
-This is the seed a host without Claude Code's `/run-skill-generator` lands at
-`.claude/skills/run-<id>/SKILL.md`. Where the generator ran, its recipe is this file instead;
-keep `## Healthy` and `## Entry points` in it either way — a flow's validation reads them.
+Keep `## Healthy` and `## Entry points` in this file — a flow's validation reads them.
 
 ## Setup
 
