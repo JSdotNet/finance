@@ -13,11 +13,13 @@ type: domain
 | [Month](domain.month.md#month) | Aggregate | One calendar month of income and expenses, and its state. |
 | [Year Summary](domain.year-summary.md#year-summary) | Domain service | The figures of a year, derived from its months. |
 | [Monthly Checklist](domain.monthly-checklist.md#monthly-checklist) | Domain service | The steps of the open month, in order. |
-| [Account](domain.account.md#account) | Aggregate | A bank account, sub-account, or payment card of the person. |
+| [Account](domain.account.md#account) | Aggregate | A bank account, sub-account, or payment card of the person, with its balance and buffer. |
 | [Subscription](domain.subscription.md#subscription) | Aggregate | One contract that returns, with its prices, term, and state. |
 | [Subscription Summary](domain.subscription-summary.md#subscription-summary) | Domain service | The counts and totals over every subscription. |
 | [Loan](domain.loan.md#loan) | Aggregate | One debt at one lender, with its balance, rate, and payment. |
 | [Repayment Plan](domain.repayment-plan.md#repayment-plan) | Domain service | How the loans are repaid, on the regular schedule or with the snowball. |
+| [Savings Goal](domain.savings-goal.md#savings-goal) | Aggregate | Something the person saves for, with its kind, target, and monthly amount. |
+| [Goal Progress](domain.goal-progress.md#goal-progress) | Domain service | Where each goal stands, and what the goals take of the financial room. |
 
 ## Shared Value Objects
 
@@ -235,6 +237,27 @@ related: [.devbook/domain/finance/domain.repayment-plan.md#repayment-strategy]
 
 A way of repaying in which the payment of a paid-off loan goes to the loan with the smallest
 balance. Each payoff makes the next payment larger, as a rolling snowball grows.
+
+### Saved Amount
+
+```meta
+type: term
+aliases: [Saved]
+related: [.devbook/domain/finance/domain.goal-progress.md#goal-progress, .devbook/domain/finance/domain.goal-progress.invariants.md#invariant-the-saved-amount-is-the-balance-of-the-linked-account]
+```
+
+What a savings goal holds so far. Finance reads it from the goal's linked account.
+
+### Assigned to Goals
+
+```meta
+type: term
+aliases: [Assigned]
+related: [.devbook/domain/finance/domain.goal-progress.md#goal-progress, .devbook/domain/finance/domain.savings-goal.md#savings-goal]
+```
+
+The amount per month the person sets aside for all savings goals together. Finance shows it
+beside the [financial room](#financial-room).
 
 ### First Run
 

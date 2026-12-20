@@ -11,7 +11,7 @@ and a requirement's happy path points at the part that proves it.
 
 ```meta
 type: scenario
-related: [.devbook/domain/finance/features.months.md#months, .devbook/domain/finance/features.subscriptions.md#subscriptions]
+related: [.devbook/domain/finance/features.months.md#months, .devbook/domain/finance/features.subscriptions.md#subscriptions, .devbook/domain/finance/features.savings-goals.md#savings-goals]
 actor: context.md#user
 ```
 
@@ -41,7 +41,8 @@ that its figures stay as they were.
 ### The savings goals are at hand for the financial room
 
 - **When** I open Savings goals
-- **Then** I see the goals the financial room can go to
+- **Then** the page shows the financial room per month beside the amount assigned to goals
+- **And** each goal shows its status
 
 ### The month is closed
 

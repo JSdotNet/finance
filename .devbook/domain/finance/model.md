@@ -62,6 +62,12 @@ classDiagram
         <<aggregate>>
         +AccountId id
         +String name
+        +Money balance
+        +Buffer buffer
+        +filled() Percentage
+    }
+    class Buffer {
+        <<value object>>
     }
     class Subscription {
         <<aggregate>>
@@ -135,6 +141,40 @@ classDiagram
         RegularSchedule
         Snowball
     }
+    class SavingsGoal {
+        <<aggregate>>
+        +GoalId id
+        +String name
+        +GoalKind kind
+        +YearMonth targetDate
+        +Money monthlyAmount
+        +AccountId linkedAccount
+        +GoalState state
+    }
+    class GoalTarget {
+        <<value object>>
+    }
+    class GoalKind {
+        <<enumeration>>
+        Target
+        Ongoing
+        MonthlyPot
+    }
+    class GoalState {
+        <<enumeration>>
+        Draft
+        Active
+    }
+    class GoalStatus {
+        <<enumeration>>
+        NotLinked
+        Funded
+        OnTrack
+        Behind
+    }
+    class GoalProgress {
+        <<domain service>>
+    }
 
     Month "1" *-- "0..*" ExtraIncome : owns
     Month "1" *-- "0..*" FixedCost : owns
@@ -159,6 +199,16 @@ classDiagram
     Loan ..> LoanState : derives
     RepaymentPlan ..> Loan : reads every loan
     RepaymentPlan --> RepaymentStrategy : forecasts per
+    Account "1" *-- "0..1" Buffer : owns
+    SavingsGoal "1" *-- "0..1" GoalTarget : owns
+    SavingsGoal --> GoalKind
+    SavingsGoal --> GoalState
+    SavingsGoal ..> Account : linked, by id
+    GoalProgress ..> SavingsGoal : reads every goal
+    GoalProgress ..> Account : reads the balance
+    GoalProgress ..> Month : reads the room and the fixed costs
+    GoalProgress ..> GoalStatus : derives
+    MonthlyChecklist ..> GoalProgress : asks for the amount assigned
 ```
 
 ## Relationship notes
@@ -189,5 +239,11 @@ classDiagram
 - [Repayment Plan](domain.repayment-plan.md#repayment-plan) reads the loans and records
   nothing. It works out one forecast per
   [Repayment Strategy](domain.repayment-plan.md#repayment-strategy).
+- [Savings Goal](domain.savings-goal.md#savings-goal) owns its target and names its linked
+  [Account](domain.account.md#account) by id. The goal's money is the account's balance, so
+  the goal stores no saved amount.
+- [Goal Progress](domain.goal-progress.md#goal-progress) reads goals, accounts, and months,
+  and records nothing. A goal's status is its result, not a field of the goal.
+- An account owns its buffer. An account without one appears in no buffer table.
 - The diagram lists the values of an enum only where there are few. The other values are on
   the enum's own chapter.

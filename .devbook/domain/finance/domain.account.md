@@ -8,8 +8,8 @@ type: domain
 
 ```meta
 type: aggregate
-aliases: [Paid from]
-related: [.devbook/domain/finance/domain.account.invariants.md#account, .devbook/domain/finance/features.subscriptions.md#subscriptions, .devbook/domain/finance/domain.md#cashback]
+aliases: [Paid from, Sub-account, Save from]
+related: [.devbook/domain/finance/domain.account.invariants.md#account, .devbook/domain/finance/features.subscriptions.md#subscriptions, .devbook/domain/finance/features.savings-goals.md#savings-goals, .devbook/domain/finance/domain.md#money, .devbook/domain/finance/domain.md#cashback]
 ```
 
 A place where the person's money sits or that the person pays from: a bank account, a
@@ -18,9 +18,29 @@ recognises.
 
 It is its own consistency boundary because several parts of the model point at the same
 account. A [subscription](domain.subscription.md#subscription) names the account it is paid
-from. They hold the account's id and never the account itself.
+from, and a [savings goal](domain.savings-goal.md#savings-goal) names the account that holds
+its money. They hold the account's id and never the account itself.
+
+| Fact | Recorded or derived |
+|---|---|
+| Name | Recorded. |
+| Balance | Recorded: the amount the account holds now. |
+| [Buffer](#buffer) | Recorded, for an account the person wants one on. |
+| Filled | Derived: the balance against the buffer. |
 
 Finance records an account. It does nothing with it at the bank.
 
-A payment card can pay [cashback](domain.md#cashback). The rule for it is on
+A payment card can pay [cashback](domain.md#cashback). The rules are on
 [the invariants page](domain.account.invariants.md#account).
+
+### Buffer
+
+```meta
+type: value-object
+aliases: [Account buffer]
+```
+
+The amount the person wants an account to hold. It is one amount, and two are equal when
+the amount is equal.
+
+Finance sets the balance against it, so the person sees whether the account holds enough.

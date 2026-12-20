@@ -20,7 +20,7 @@ model they share is on [domain.md](domain.md).
 | [Months](features.months.md#months) | Income, fixed costs, and financial room per month, closing a month, and the year view. |
 | [Subscriptions](features.subscriptions.md#subscriptions) | The contracts that return, what each costs, when it ends, and which need action. |
 | [Debts](features.debts.md#debts) | Loans, their balance, and how they are repaid. |
-| Savings goals | Goals, the accounts linked to them, and account buffers. |
+| [Savings goals](features.savings-goals.md#savings-goals) | Goals, the accounts linked to them, and account buffers. |
 | Investments and crypto | The invest plan, platform values, and holdings with the person's own target prices. |
 | Net pay and lease car | An estimate of net pay from a gross salary, with or without a lease car. |
 | Pension and jaarruimte | Expected pension income, and the room for tax-deductible pension deposits. |
@@ -64,7 +64,7 @@ data.
 
 ```meta
 type: user
-related: [.devbook/domain/finance/features.months.md#months, .devbook/domain/finance/features.subscriptions.md#subscriptions, .devbook/domain/finance/features.debts.md#debts]
+related: [.devbook/domain/finance/features.months.md#months, .devbook/domain/finance/features.subscriptions.md#subscriptions, .devbook/domain/finance/features.debts.md#debts, .devbook/domain/finance/features.savings-goals.md#savings-goals]
 ```
 
 The one person whose finances the app records. That person installs the desktop app, owns
@@ -73,7 +73,8 @@ the files in their own OneDrive folder, and is the only one who reads or changes
 The person brings their months in through the first import, follows each month, and closes
 it, as [Months](features.months.md#months) describes. The person keeps the list of their
 contracts, as [Subscriptions](features.subscriptions.md#subscriptions) describes, and follows
-their loans, as [Debts](features.debts.md#debts) describes.
+their loans, as [Debts](features.debts.md#debts) describes. The person saves for goals, as
+[Savings goals](features.savings-goals.md#savings-goals) describes.
 
 Because there is only ever one user, the model does not record who made a change.
 

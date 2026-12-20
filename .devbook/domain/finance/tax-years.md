@@ -65,3 +65,12 @@ conduct of financial firms. Warmtefonds is the national fund that lends for savi
 | Consumer credit with a variable rate | No fee. | [Civil Code 7:68(2)](https://wetten.overheid.nl/BWBR0005290) |
 | Warmtefonds private loan: extra repayment | Free of charge at any time, with at least EUR 250 per extra payment. | [Warmtefonds](https://www.warmtefonds.nl/particulieren/boetevrij-extra-aflossen) |
 | Warmtefonds private loan: form | An annuity loan, with the rate fixed for the whole term. | [Warmtefonds](https://www.warmtefonds.nl/particulier/energiebespaarlening/leninginformatie) |
+
+### Savings buffer 2026
+
+Nibud is the Dutch national institute for family finance. Its figures are guidance, not law.
+
+| Rule | Value | Source |
+|---|---|---|
+| Size of an emergency buffer | No fixed amount. Nibud works out a personal amount from the household, the home, and the car. | [Nibud](https://www.nibud.nl/onderwerpen/sparen/een-financiele-buffer-opbouwen/) |
+| What the buffer is for | Unexpected, larger, necessary expenses. A loss of income is not in it. | [Nibud](https://www.nibud.nl/tools/een-financiele-buffer/) |
