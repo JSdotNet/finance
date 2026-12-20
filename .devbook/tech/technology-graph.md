@@ -46,8 +46,8 @@ alone.
 
 ## Open questions
 
-- `.mcp.json` declares three MCP servers — Microsoft Learn, the Aspire CLI, and Playwright
-  MCP — that no chapter registers. Whether each is in use, and whether Playwright MCP replaces
+- `.mcp.json` declares three MCP servers that no chapter registers: Microsoft Learn, the Aspire
+  CLI, and Playwright MCP. Whether each is in use, and whether Playwright MCP replaces
   or sits beside Playwright CLI, is not yet recorded.
 
 ## Status ladder

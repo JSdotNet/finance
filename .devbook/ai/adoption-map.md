@@ -105,7 +105,7 @@ watch, and that is the finding, not a gap to fill with a tool name.
 ## Rating ladder
 
 `candidate` → `trial` → `adopted` → `hold` → `retired`, per `devbook-ai.md`. Promote a
-chapter when its **Adopted by** line says the team actually works this way, and record what
+chapter when its **Adopted by** line says the team actually works this way. Record what
 is dropped as `retired` rather than deleting it.
 
 ## Reading and extending

@@ -18,7 +18,7 @@ related: [.devbook/arc42/04-solution-strategy.md#local-first-desktop-application
 
 | # | Criterion | Why it matters |
 |---|---|---|
-| C1 | One light theme | Finance ships one light theme, the Finance App Design's, with a dark sidebar. A library must take the light tokens without a dark default to undo. See `design-principles.md#one-light-theme`. |
+| C1 | One light theme | A library must take the light tokens without a dark default to undo. See `design-principles.md#one-light-theme`. |
 | C2 | Theming through CSS custom properties | The tokens are CSS custom properties. A library that keeps its own palette has to be overridden everywhere. See `color-scheme.md#per-stack-token-mapping`. |
 | C3 | Data tables and amounts | Money is shown in columns that must right-align tabular figures. See `typography-and-layout.md#amounts`. |
 | C4 | Accessible reorder | Reordering needs a keyboard path. See `interaction-guidelines.md#keyboard-accessible-reordering`. |

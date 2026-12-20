@@ -47,30 +47,26 @@ chapters carry the rationale directly.
 
 ## Context-loading policy
 
-- `design/` is **not** baseline repository context. Load it only for design,
+- Load `design/` per "Loading a folder" in `devbook-writing.md`, only for design,
   UX, or UI-implementation tasks, normally after routing through the
   repository's design flow or a UX specialist agent.
-- When `design/` is needed as task context, load only the relevant file(s)
-  instead of reading the whole folder.
 - UI implementation work (feature or bug) consults `design/` when the change
   touches visual design, interaction behavior, editing behavior, or
   accessibility — not by default.
 
 ## Relationship to other devbook folders
 
-- `arc42/` describes *how the system is built and runs*; `design/` describes
-  *how it looks and behaves for the user*. Channel and stack facts live in
-  `arc42/` and `tech/` — `design/` links to them rather than restating them.
-- `domain/` describes *what the domain is*. `design/` does not define domain
-  concepts; it uses the ubiquitous language from the context's `term` chapters,
-  in `.devbook/domain/<context>/domain.md`.
+- What each folder answers is "One folder keeps a fact" in `devbook-writing.md`.
+- Channel and stack facts live in `arc42/` and `tech/` — `design/` links to them
+  rather than restating them.
+- `design/` does not define domain concepts; it uses the ubiquitous
+  language from the context's `term` chapters, in `.devbook/domain/<context>/domain.md`.
 - Work items link to the
   `design/` chapter they realize via `related`.
 
 ## Structure
 
-Create files only when a topic has real content — do not scaffold empty
-placeholders.
+Create files only when a topic has real content.
 
 ```
 .devbook/design/
@@ -113,7 +109,6 @@ filename after them. See `devbook-chapter-metadata.md`.
   comparison table, and known gaps. It does not add or pin dependencies;
   dependency changes go through the repository's package-update workflow, and
   the adopted result is recorded in `tech/`.
-- Keep all `design/` content in English.
 
 ## Requirements
 

@@ -593,7 +593,7 @@ would hide a euro sign in the UI primary at small sizes.
 inside the 139.5 safe radius Backlog's mark keeps, so a mask that rounds the tile never crops
 the glyph. The glyph is optically centred on its bounding box, not on the ring.
 
-**Sizes.** MAUI's Resizetizer generates every Windows icon size from the two SVG layers: the
+**Sizes.** MAUI's Resizetizer generates every Windows icon size from the two SVG layers. The output is the
 `.ico` the window and taskbar use, and the package logos at their scale factors. The mark
 MUST stay recognisable as a euro sign at these sizes. It was rendered and checked at 16, 32,
 48, and 256 px, on a dark and a light background.
@@ -621,6 +621,6 @@ Rules:
 - Do not add a gradient, a shadow, or a second colour. Resizetizer rasterises the layers at
   every size, and a flat mark survives that best.
 - If Finance adds a splash screen, it MUST reuse the foreground layer at the same geometry on
-  a `color-green-600` background, as Backlog's splash reuses its mark.
+  a `color-green-600` background. Backlog's splash reuses its mark the same way.
 - A change to `color-green-600` MUST be made in all three SVG files and in the `Color`
   attribute in the same change.
