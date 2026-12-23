@@ -1,8 +1,8 @@
 # Bank Connections
 
 ```meta
-date: 2026-12-21
-related: [.devbook/arc42/05-building-block-view.md#integration-seam, .devbook/arc42/08-crosscutting-concepts.md#external-integration, .devbook/arc42/08-crosscutting-concepts.md#privacy-and-security, .devbook/arc42/adr/0004-modularity.md#proposed, .devbook/arc42/11-risks-and-technical-debt.md#open-questions, .devbook/domain/banking/context.md, .devbook/domain/banking/domain.bank-connection.md#bank-connection, .devbook/domain/banking/domain.transaction-import.md#transaction-import]
+date: 2026-12-23
+related: [.devbook/arc42/05-building-block-view.md#integration-seam, .devbook/arc42/08-crosscutting-concepts.md#external-integration, .devbook/arc42/08-crosscutting-concepts.md#privacy-and-security, .devbook/arc42/adr/0004-modularity.md, .devbook/arc42/11-risks-and-technical-debt.md#open-questions, .devbook/domain/banking/context.md, .devbook/domain/banking/domain.bank-connection.md#bank-connection, .devbook/domain/banking/domain.transaction-import.md#transaction-import]
 c4: [finance.app.bunqadapter, finance.app.csvadapter, bunqapi, regiobank]
 c4-touches: [finance.app.banking]
 ```
@@ -15,7 +15,7 @@ outside the replicated data folder.
 
 | | bunq | RegioBank |
 | --- | --- | --- |
-| Adapter | `Finance.Banking.Bunq` | `Finance.Banking.RegioBank` |
+| Adapter, in `Finance.Banking` | A folder `Bunq/` | A folder `RegioBank/` |
 | Source | `https://api.bunq.com/v1/`, read-only calls | A CSV file the person exports at the bank |
 | Trigger | The person starts an import | The person picks a file |
 | Secrets | API key, RSA key pair, and tokens, per PC, protected by Windows | None |
@@ -64,6 +64,9 @@ outside the replicated data folder.
   ([signing](https://doc.bunq.com/basics/signing.md)). The two docs pages disagree on which
   calls need it ([headers](https://doc.bunq.com/basics/headers.md)), so the adapter signs
   every `POST` it sends.
+- The three setup calls are not safe to repeat, and their daily limit is low. The adapter never
+  retries them by itself. The other calls use the standard resilience handler, per
+  [External Integration](../08-crosscutting-concepts.md#external-integration).
 - The owner chose a CSV export for RegioBank. It needs no credential, and the file passes
   through the adapter only, because Banking stores the bank lines.
 
@@ -88,15 +91,16 @@ outside the replicated data folder.
 ```meta
 ```
 
-- Finance makes its first outbound call to a bank. [The storage record](0002-storage.md#proposed)
-  narrows its "never calls a cloud API" to storage.
-- The person sets bunq up once per PC: create a wildcard API key and enter it. A second PC
+- Finance makes its first outbound call to a bank. [The storage record](0002-storage.md)
+  limits its own promise to storage.
+- The person sets bunq up once per PC: create a wildcard API key and enter it. A new PC
   repeats the setup.
 - A secret lost with a Windows profile is set up again; nothing in the data folder is lost.
 - A bunq outage, a `429` for the rate limit, or an expired session ends that import with a
   message. Local work goes on, per [External Integration](../08-crosscutting-concepts.md#external-integration).
 - Sandbox user creation is currently off at bunq ([sandbox users](https://doc.bunq.com/sandbox-users.md)),
-  so the adapter's tests replay recorded responses rather than call a sandbox.
+  so the adapter's tests replay recorded responses rather than call a sandbox. Local runs use the
+  scripted stand-in `Finance.Harness.Bunq`.
 - A change in RegioBank's CSV layout breaks only the RegioBank adapter.
 - What bunq leaves undocumented is open, as questions O7 to O12 in
   [Open Questions](../11-risks-and-technical-debt.md#open-questions).
@@ -108,4 +112,5 @@ outside the replicated data folder.
 
 | Date | Change | Why |
 | --- | --- | --- |
+| 2026-12-23 | Proposed: the adapters are folders of `Finance.Banking`, and the setup calls are never retried automatically. | One project per module, per [Modularity](0004-modularity.md), and bunq's low limit on setup calls. |
 | 2026-12-21 | Proposed: bunq through its REST API with a wildcard personal API key, fetched on the person's command, secrets per PC under DPAPI; RegioBank through a CSV file the person picks. | The owner chose bunq's API and RegioBank's CSV as the first sources for the new Banking context. |

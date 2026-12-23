@@ -6,36 +6,34 @@
 ## Risks
 
 ```meta
-related: [.devbook/arc42/adr/0002-storage.md, .devbook/arc42/06-runtime-view.md#continue-on-another-pc]
+related: [.devbook/arc42/adr/0002-storage.md, .devbook/arc42/adr/0014-domain-layer.md, .devbook/arc42/adr/0015-mcp-server.md]
 ```
 
 | # | Risk | Mitigation direction |
 | --- | --- | --- |
-| R1 | Finance runs on two PCs at once, or starts before OneDrive finishes a download. | Document one-PC-at-a-time use. |
+| R1 | A second PC opens the data folder, although only one is supported. | Accepted. Finance says so at first start and gives no warning later. |
 | R2 | OneDrive's Files On-Demand leaves a file as an online-only placeholder, and opening it offline fails. | Ask the user to keep the folder available offline. Report a clear error for an unreadable file. |
-| R3 | The records grow beyond what loading everything at start handles comfortably. | Measure against Q6 in [10](10-quality-requirements.md#quality-scenarios). The file split in [08](08-crosscutting-concepts.md#persistence) allows lazy loading later. |
+| R3 | The records grow beyond what loading everything at start handles comfortably. | Measure against Q6 in [10](10-quality-requirements.md#quality-scenarios). The file split of [Storage](adr/0002-storage.md) allows loading older months later. |
 | R4 | Financial data sits unencrypted in OneDrive. Anyone with access to either account can read it. | Accepted for now. Revisit if the data or the threat changes. |
-| R5 | MAUI Blazor Hybrid adds tooling weight, and Playwright's CDP attach to WebView2 may prove brittle. | `Finance.Web` gives a fallback test path. [The desktop stack record](adr/0001-desktop-stack.md) weighs fallback stacks. |
+| R5 | MAUI Blazor Hybrid adds tooling weight, and Playwright's CDP attach to WebView2 may prove brittle. | [The spike](adr/0011-test-stack.md#end-to-end-spike) tests this first. `Finance.App.Web` is the fallback. |
+| R6 | Immutable aggregates follow an organization record that is still a proposal. | Judge the trial after the first journey, per [Domain layer](adr/0014-domain-layer.md). |
+| R7 | An agent acts on text it reads, such as a payment description, and changes the budget. | No tool returns a bank line, and every change needs the user's confirmation. |
+| R8 | `Aspire.Hosting.Maui` is in preview and may change or stop. | Only development depends on it. |
 
 - **R1 consequence:** OneDrive keeps both versions as a conflict copy, or Finance loads stale data.
-- **R1 further measures:** Consider a marker file that says which PC has Finance open, and detecting conflict copies on load.
 
 ## Open Questions
 
 ```meta
-related: [.devbook/arc42/05-building-block-view.md#integration-seam, .devbook/arc42/05-building-block-view.md#development-harness]
+related: [.devbook/arc42/05-building-block-view.md#integration-seam, .devbook/arc42/adr/0011-test-stack.md#end-to-end-spike, .devbook/arc42/adr/0002-storage.md]
 ```
+
+A question keeps its number, and an answered one leaves the table.
 
 | # | Question | Owner |
 | --- | --- | --- |
-| O1 | How do the records split across files: one per aggregate, per period, or per collection? | ME, with the domain model |
-| O2 | Is `Finance.Web` built, or does Playwright over CDP suffice? | ME |
-| O3 | How is the desktop application packaged and installed: MSIX, an unpackaged folder, or something else? | ME |
-| O4 | Which external API comes first, and does it need a decision record for credentials and scheduling? | Proposed: bunq, in [Bank Connections](adr/0012-bank-connections.md) |
-| O5 | Do production errors go to a local log file, and where? | ME |
-| O6 | Are the planned project names in [05](05-building-block-view.md#level-1) the ones the code uses? | Settled by the first implementation |
+| O2 | Is `Finance.App.Web` built, or does Playwright on the Windows application suffice? | [The spike](adr/0011-test-stack.md#end-to-end-spike) |
 | O7 | Does every bunq plan offer a personal API key, and does a wildcard key carry conditions? bunq's docs do not say. | ME, in the bunq app |
-| O8 | Can one bunq API key register a device on two PCs at once? | ME, tried on the second PC |
 | O9 | How long does a bunq session last before the app's auto-logout ends it? The docs give no absolute figure. | First implementation |
 | O10 | Which RSA key size does bunq's installation accept? The docs do not state one. | First implementation |
 | O11 | Does a bunq payment carry a booking date and a value date, or only `created`? Domain question 144 depends on it. | First implementation |

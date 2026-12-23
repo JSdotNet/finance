@@ -6,7 +6,7 @@ related: [.devbook/design/README.md, .devbook/design/color-scheme.md#per-stack-t
 ```
 
 Every colour, font, size, and spacing value in Finance's UI is a CSS custom property, declared
-once in one `:root` block in a stylesheet of `Finance.UI`. Components use those properties only
+once in one `:root` block in a stylesheet of `Finance.App.Components`. Components use those properties only
 and never write a raw value. `.devbook/design/` owns the token names and values.
 
 ## Why
@@ -47,4 +47,4 @@ and never write a raw value. `.devbook/design/` owns the token names and values.
 
 | Date | Change | Why |
 | --- | --- | --- |
-| 2026-10-08 | Proposed: CSS custom properties declared once in `Finance.UI`, with values owned by `.devbook/design/`. | Adopted from the organization's [ADR 0011](https://github.com/JSdotNet/Project-Guidelines-MCP/blob/main/guide/adrs/0011-centralized-frontend-styling-variables.md). |
+| 2026-10-08 | Proposed: CSS custom properties declared once in the UI library, with values owned by `.devbook/design/`. | Adopted from the organization's former ADR 0011 (centralized styling variables). |

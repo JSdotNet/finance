@@ -16,28 +16,37 @@ related: [.devbook/arc42/01-introduction-and-goals.md#requirements-overview, .de
 ![System Context: Finance](c4:business-context)
 
 Finance never calls OneDrive over the network. It reads and writes a local folder, and the
-OneDrive client replicates that folder on its own schedule. The external API is drawn so
-the boundary is visible; nothing about it is decided.
+OneDrive client backs that folder up on its own schedule. Finance calls an online source only
+when the user asks for its data.
 
 ## Technical Context
 
 ```meta
-related: [.devbook/arc42/07-deployment-view.md]
+related: [.devbook/arc42/07-deployment-view.md, .devbook/arc42/adr/0012-bank-connections.md, .devbook/arc42/adr/0015-mcp-server.md, .devbook/arc42/adr/0005-observability.md]
 ```
 
 | Neighbour | Channel | What crosses it |
 | --- | --- | --- |
 | ME | Desktop window on Windows | All user interaction. |
 | Local file system | Windows file APIs | The JSON files in the data folder. |
-| OneDrive client | The same folder on disk | Nothing direct: the client syncs the folder independently of Finance. |
-| External finance API | HTTPS, when it exists | Not designed; see [the integration seam](05-building-block-view.md#integration-seam). |
+| OneDrive client | The same folder on disk | Nothing direct: the client backs the folder up independently of Finance. |
+| bunq API | HTTPS | Accounts and payments, read with the user's own API key. See [Bank Connections](adr/0012-bank-connections.md). |
+| RegioBank | A CSV file the user picks | The transactions the user exported at the bank. |
+| Crypto price service | HTTPS | Out: the names of the assets to price. In: their prices. |
+| CBS open data | HTTPS | In: figures of the consumer price index. |
+| AI agent on the same PC | Model Context Protocol (MCP) over HTTP on `127.0.0.1` | The four tools of [the MCP server record](adr/0015-mcp-server.md). |
+| Application Insights | HTTPS, off by default | The fields on the allow-list of [the observability record](adr/0005-observability.md#what-may-leave-the-pc). |
 
 ## Out of Scope
 
 ```meta
 ```
 
-Finance has no mobile app, no web release, and no IDE or chat integration. It runs no cloud
-service and keeps no copy of the data outside the data folder. A browser host of the UI may
-exist for testing, and [05. Building Block View](05-building-block-view.md#development-harness)
-keeps it a development tool, not a second channel.
+These are out of scope:
+
+- A mobile application and a web release.
+- An agent or a chat window inside Finance. An agent the user already runs may call Finance's
+  tools instead.
+- Using one data folder from two PCs, or a warning when that happens.
+- Choosing the crypto price service. The architecture fixes only that an adapter hides it.
+- A cloud service of Finance's own, or a copy of the data outside the data folder.

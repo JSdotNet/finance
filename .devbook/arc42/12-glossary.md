@@ -17,12 +17,19 @@ repeat it. Below are only the architecture terms the arc42 chapters use.
 | --- | --- |
 | Local-first | The desktop application owns the data and works fully offline. Nothing it needs sits behind a network call. |
 | Data folder | The folder under the user's OneDrive that holds Finance's JSON files. The user picks it on first start. |
-| Atomic write | Writing to a temporary file beside the original, then replacing it, so a crash leaves no half file. |
-| Schema version | The `schemaVersion` number in every data file, which tells `Finance.Storage` how to read and migrate it. |
-| Conflict copy | A second copy of a file that OneDrive creates when two PCs changed it before syncing. |
+| Unit of work | The files one command changes, saved together: all of them or none. |
+| Commit marker | The file that lists a save's temporary files. Once it exists, the save counts. |
+| Module | The projects of one bounded context: its main project and its `.Contracts`. |
+| Handler | The code that runs one use case, for a screen or an MCP tool. |
+| Schema version | The `schemaVersion` number in every data file, which tells Finance how to read and migrate it. |
+| Conflict copy | A second copy of a file that OneDrive creates when two PCs changed it before syncing. Finance supports one PC, so none should appear. |
 | AppHost | The Aspire project that starts Finance and its dashboard in development. |
-| ServiceDefaults | The shared Aspire project that adds telemetry and health checks to Finance's projects. |
-| Development harness | What exists only to run and test Finance: the AppHost, Aspire dashboard, `Finance.Web`, and Playwright. |
-| Integration adapter | The anticipated anti-corruption layer that translates an external API's data into the `finance` model. |
+| ServiceDefaults | The project that adds telemetry and HTTP resilience to Finance. |
+| Development harness | What exists only to run and test Finance: the AppHost, Aspire dashboard, source stand-ins, and end-to-end tests. |
+| Stand-in | A small program that answers like an online source, from scripted cases. |
+| Adapter | The code that translates one outside source's data into a module's own terms. |
+| Agent | An AI program the user runs on the same PC, which can call Finance's tools. |
+| MCP | Model Context Protocol, through which an agent calls an application's tools. |
+| MSIX | Windows' package format for installing an application. |
 | WebView2 | Microsoft's embedded Chromium control, in which the Razor UI renders. |
 | CDP | Chrome DevTools Protocol. Playwright uses it to drive WebView2. |
