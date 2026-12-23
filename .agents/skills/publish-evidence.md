@@ -39,15 +39,25 @@ returned — never a file outside the worktree root:
 
 Write `manifest.json`: `branch`, `commit` (full or short), `ranAt` (the run's start), `depth`
 (the depth Verify ran), and one item per file — the items `test-evidence` and `journey-run`
-returned and one per capture entry, `path` rewritten relative to the folder. Then validate it;
-an invalid manifest is a failed publish:
+returned and one per capture entry, `path` rewritten relative to the folder. A capture entry
+may arrive with a `claim`, the address of the chapter it shows, and a `role`: its item keeps
+both. An entry without a `claim` is published without one. Then validate the manifest; an
+invalid one is a failed publish:
 
 ```bash
 node .devbook/_tools/devbook-meta/evidence-manifest.mjs .evidence/publish/<short-sha>/manifest.json
 ```
 
-The nightly workflow below then runs the check with `--results` on it, which writes `trace.md`
-and `trace.json` beside it; they publish with the run, and a blocking flag fails the job after.
+Then run the check on it, which writes `trace.md` and `trace.json` beside it; they publish with
+the run. On a feature branch, pass `--base` with the branch the pull request targets, so each
+row the change added or touched is marked and the rules it removed are listed:
+
+```bash
+node .devbook/_tools/devbook-meta/build.mjs --check --results .evidence/publish/<short-sha>/manifest.json --base origin/<target-branch>
+```
+
+The nightly workflow below runs it without `--base`, and a blocking flag fails the job after the
+push.
 
 ## Publish to a branch
 
