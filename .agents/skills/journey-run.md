@@ -13,12 +13,11 @@ wrapper's goal, `.devbook/_tools/scenarios/README.md`, and
 
 ## Run
 
-<!-- This seed runs a Playwright Test suite through devbook's reporter. For another runner — an
-     xUnit suite on Microsoft.Playwright, say — replace this section with its command and have it
-     write the same run.json and PNGs: a Node step may call writeRun from
-     .devbook/_tools/scenarios/report.mjs, any other writes the file itself. The coverage check
-     reads an xUnit journey class's [Journey("<address>", "<signature>")] and its Shot("<label>")
-     calls the way it reads a spec header. Then delete this comment. -->
+<!-- This seed runs a Playwright Test suite through devbook's reporter. devbook ships another for
+     an xUnit v3 suite on Microsoft.Playwright, which devbook:update offers. For any other runner,
+     replace this section with its command and have it write the same run.json and PNGs: a Node
+     step may call writeRun from .devbook/_tools/scenarios/report.mjs, any other writes the file
+     itself. Then delete this comment. -->
 
 `playwright.config.ts` lists `.devbook/_tools/scenarios/report.mjs` as a reporter; without it
 nothing is written, so stop and say so. The specs are those whose `// scenario:` header names a
