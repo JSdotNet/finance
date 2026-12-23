@@ -18,16 +18,16 @@
       },
       "phase-scope": {},
       "phase-plan": {
-        "model": "fable",
-        "effort": "high"
+        "model": "opus",
+        "effort": "medium"
       },
       "phase-implement": {
         "model": "opus",
-        "effort": "high"
+        "effort": "medium"
       },
       "phase-review": {
         "model": "opus",
-        "effort": "xhigh"
+        "effort": "medium"
       },
       "phase-build-test": {
         "model": "opus",
@@ -39,13 +39,12 @@
       },
       "phase-spec-check": {
         "skill": "devbook:verify-change",
-        "model": "fable",
-        "effort": "high"
+        "model": "opus",
+        "effort": "medium"
       },
       "phase-create-pr": {},
       "phase-report-back": {
-        "model": "opus",
-        "effort": "low"
+        "agent": null
       },
       "phase-summary": {
         "after": [
@@ -64,22 +63,15 @@
         "model": "opus",
         "effort": "medium"
       },
-      "phase-drafting:arc42": {
-        "model": "opus",
-        "effort": "high"
-      },
-      "phase-drafting:domain": {
-        "model": "fable",
-        "effort": "high"
-      },
+      "phase-drafting:arc42": {},
+      "phase-drafting:domain": {},
       "phase-drafting:tech": {},
       "phase-drafting:design": {},
       "phase-drafting:ai": {},
       "phase-check-review": {},
       "phase-create-pr": {},
       "phase-report-back": {
-        "model": "opus",
-        "effort": "low"
+        "agent": null
       },
       "phase-summary": {
         "after": [
