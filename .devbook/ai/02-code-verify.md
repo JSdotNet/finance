@@ -72,29 +72,34 @@ default. The values are the committed ones in `.devbook/config.json`:
 
 | Phase | `flow-code` | `flow-spec` |
 | --- | --- | --- |
-| Scope | built-in | built-in |
-| Plan | fable, high | — |
-| Drafting | — | opus, medium; `arc42/` on opus, high; `domain/` on fable, high |
-| Implement | opus, high | — |
-| Review | opus, xhigh | — |
-| Build and test | opus, low | — |
-| Verify | opus, medium | — |
-| Spec check | `devbook:verify-change` on fable, high | — |
-| Report back | opus, low | opus, low |
+| Scope | the run's own session | the run's own session |
+| Plan | opus, medium | — |
+| Drafting | — | opus, medium |
+| Implement | sonnet, high | — |
+| Review | opus, medium | — |
+| Build and test | the run's own session | — |
+| Verify | the run's own session | — |
+| Spec check | `devbook:verify-change` on opus, medium | — |
+| Report back | the run's own session | the run's own session |
 
-Fable sits where tax, pension, and loan rules are decided and checked, because those must be
-exactly right. Opus runs every other phase, with the most effort at review.
+Opus at medium is the ceiling, which is the effort its maker advises starting at from Opus 5.6.
+Sonnet builds and opus reviews, so the reviewer is not the author's model. Implement gets high
+effort here and medium in the other two repositories, because these rules are the hardest.
+Tax, pension, and loan rules must be exactly right, so their sources and unit tests carry that,
+not a heavier model.
+
+Phases that need no fresh eyes share the run's own session, on the model that session runs, so
+start it on opus at medium. Implement, review, and spec check each get a context of their own.
 
 - **Used for** — every flow run since the `finance-profile` entry wrote it on 2026-10-21 (#20).
-  On 2026-12-15 opus replaced sonnet and haiku, and fable took over the `domain/` drafts.
+  On 2026-12-23 opus at medium became the ceiling, implement moved to sonnet, and fable left.
 - **Adopted by** — the maintainer's flow runs. No personal overlay overrides it.
 - **Evidence** — partial. No run summary records which model ran each phase. #31 reports that
-  implement ran inline instead of on its delegate. Fable has never run, because no
-  change has needed a plan or a spec check against code.
-- **Moves up when** — a run summary records every phase on its configured model, fable
-  included.
-- **Limits** — profile B in lets-bbq runs specialist agents on opus and no fable, so a difference
-  between the two can come from the agents or from fable.
+  implement ran inline instead of on its delegate. No change has needed a plan or a spec check
+  against code yet.
+- **Moves up when** — a run summary records every phase on its configured model.
+- **Limits** — profile B in lets-bbq uses the same models with specialist agents, and implements at
+  medium effort, so a difference between the two can come from the agents or from that effort.
 
 ## Spec Check against Code
 
