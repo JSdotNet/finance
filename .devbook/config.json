@@ -22,8 +22,8 @@
         "effort": "medium"
       },
       "phase-implement": {
-        "model": "opus",
-        "effort": "medium"
+        "model": "sonnet",
+        "effort": "high"
       },
       "phase-review": {
         "model": "opus",

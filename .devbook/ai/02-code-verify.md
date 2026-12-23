@@ -75,7 +75,7 @@ default. The values are the committed ones in `.devbook/config.json`:
 | Scope | built-in | built-in |
 | Plan | opus, medium | — |
 | Drafting | — | opus, medium |
-| Implement | opus, medium | — |
+| Implement | sonnet, high | — |
 | Review | opus, medium | — |
 | Build and test | opus, low | — |
 | Verify | opus, medium | — |
@@ -83,19 +83,21 @@ default. The values are the committed ones in `.devbook/config.json`:
 | Report back | the run's own session | the run's own session |
 
 Opus at medium is the ceiling, which is the effort its maker advises starting at from Opus 5.6.
+Sonnet builds and opus reviews, so the reviewer is not the author's model. Implement gets high
+effort here and medium in the other two repositories, because these rules are the hardest.
 Tax, pension, and loan rules must be exactly right, so their sources and unit tests carry that,
 not a heavier model. Report Back runs in the run's own session, between Create Pull Request and
 Summary, so closing a run starts no extra agent.
 
 - **Used for** — every flow run since the `finance-profile` entry wrote it on 2026-10-21 (#20).
-  On 2026-12-23 opus at medium became the ceiling and fable left the profile.
+  On 2026-12-23 opus at medium became the ceiling, implement moved to sonnet, and fable left.
 - **Adopted by** — the maintainer's flow runs. No personal overlay overrides it.
 - **Evidence** — partial. No run summary records which model ran each phase. #31 reports that
   implement ran inline instead of on its delegate. No change has needed a plan or a spec check
   against code yet.
 - **Moves up when** — a run summary records every phase on its configured model.
-- **Limits** — profile B in lets-bbq uses the same models and efforts with specialist agents, so a
-  difference between the two points at the agents.
+- **Limits** — profile B in lets-bbq uses the same models with specialist agents, and implements at
+  medium effort, so a difference between the two can come from the agents or from that effort.
 
 ## Spec Check against Code
 
