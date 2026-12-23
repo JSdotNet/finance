@@ -9,7 +9,7 @@ type: domain
 ```meta
 type: aggregate
 aliases: [Yearly budget]
-related: [.devbook/domain/finance/domain.budget.invariants.md#budget, .devbook/domain/finance/features.budget.md#budget, .devbook/domain/finance/domain.month-figures.md#month-figures, .devbook/domain/banking/domain.cost-category.md#cost-category, .devbook/domain/finance/domain.md#money]
+related: [.devbook/domain/budgeting/domain.budget.invariants.md#budget, .devbook/domain/budgeting/features.budget.md#budget, .devbook/domain/finance/domain.month-figures.md#month-figures, .devbook/domain/banking/domain.cost-category.md#cost-category, .devbook/domain/finance/domain.md#money]
 ```
 
 ```mermaid
@@ -25,8 +25,9 @@ identified by its year. It is a consistency boundary because the lines of a year
 and adjusted together.
 
 The budget is the plan, and the [transactions](../banking/domain.transaction.md#transaction)
-are what happened. [Month Figures](domain.month-figures.md#month-figures) sets the two
-side by side for each month. The person adjusts the budget during the year, so the plan
+are what happened. Finance's
+[Month Figures](../finance/domain.month-figures.md#month-figures) sets the two side by side
+for each month. The person adjusts the budget during the year, so the plan
 follows what the months show.
 
 | Fact | Recorded or derived |
@@ -49,4 +50,4 @@ related: [.devbook/domain/banking/domain.cost-category.md#cost-category]
 
 The monthly amount the person plans for one cost category. It names the
 [Cost Category](../banking/domain.cost-category.md#cost-category) of Banking by id and holds
-the amount as [Money](domain.md#money). Two are equal when category and amount are equal.
+the amount as [Money](../finance/domain.md#money). Two are equal when category and amount are equal.

@@ -86,7 +86,7 @@ classDiagram
 ```mermaid
 classDiagram
     class Budget {
-        <<aggregate>>
+        <<aggregate, Budgeting>>
     }
     class Month {
         <<aggregate>>
@@ -128,13 +128,14 @@ classDiagram
     MonthFigures ..> PaymentMatch : asks which transactions pay a subscription or loan
 ```
 
-- [Budget](model.budget.md) has a model page with its structure.
+- [Budget](../budgeting/model.budget.md) is Budgeting's. Finance reads the budget of a year
+  through its anti-corruption layer and changes none.
 - [Transaction](../banking/model.transaction.md),
   [Cost Category](../banking/model.cost-category.md), Bank Account, and Payment Match are
   [Banking](../banking/model.md)'s. Finance reads them through its anti-corruption layer and
   changes none.
-- A budget line, a subscription, and a loan each name a cost category by id. An account
-  names a bank account by id. Banking knows nothing of any of them.
+- A subscription and a loan each name a cost category by id, as a budget line of Budgeting
+  does. An account names a bank account by id. Banking knows nothing of any of them.
 - [Month Figures](domain.month-figures.md#month-figures) works out the figures of a month:
   the fixed cost per category, the financial room, and the difference with the budget. It
   records nothing of its own.

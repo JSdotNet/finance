@@ -38,6 +38,6 @@ classDiagram
 - A month holds no figure, no transaction, and no budget line.
   [Month Figures](domain.month-figures.md#month-figures) works out its figures from
   Banking's transactions, the subscriptions, the loans, and the
-  [Budget](model.budget.md) of its year.
+  [Budget](../budgeting/model.budget.md) of its year, which is Budgeting's.
 - A month has no forecast state. A [forecast month](domain.md#forecast-month) is drawn by a
   chart and is not stored.

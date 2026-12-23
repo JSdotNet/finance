@@ -8,7 +8,7 @@ type: domain
 
 ```meta
 type: aggregate
-related: [.devbook/domain/finance/domain.month.invariants.md#month, .devbook/domain/finance/features.months.md#months, .devbook/domain/finance/domain.month-figures.md#month-figures, .devbook/domain/finance/domain.budget.md#budget, .devbook/domain/finance/domain.md#year-month]
+related: [.devbook/domain/finance/domain.month.invariants.md#month, .devbook/domain/finance/features.months.md#months, .devbook/domain/finance/domain.month-figures.md#month-figures, .devbook/domain/budgeting/domain.budget.md#budget, .devbook/domain/finance/domain.md#year-month]
 ```
 
 ```mermaid
@@ -20,8 +20,9 @@ stateDiagram-v2
 
 One calendar month of the person's income and expenses, identified by its
 [Year Month](domain.md#year-month). It is a view: what the month really spent, set against
-the [budget](domain.budget.md#budget) of its year. It is a consistency boundary because its
-figures close together. Closing freezes all of them, and reopening frees all of them.
+the [budget](../budgeting/domain.budget.md#budget) of its year. It is a consistency
+boundary because its figures close together. Closing freezes all of them, and reopening
+frees all of them.
 
 The month itself records its state and nothing else. The state is persisted.
 [Month Figures](domain.month-figures.md#month-figures) works out every figure below.

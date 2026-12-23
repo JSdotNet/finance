@@ -16,8 +16,9 @@ related: [.devbook/domain/finance/features.months.md#months]
 > [Month Figures](domain.month-figures.invariants.md#month-figures) and
 > [Year Summary](domain.year-summary.invariants.md#year-summary). What a bank import records
 > is promised by Banking, under
-> [Transactions](../banking/requirements.transactions.md#transactions). How a month is set
-> against the budget is promised under [Budget](requirements.budget.md#budget).
+> [Transactions](../banking/requirements.transactions.md#transactions). What setting and
+> adjusting the budget promises is Budgeting's, under
+> [Budget](../budgeting/requirements.budget.md#budget).
 
 ### Requirement: A first run offers the import
 
@@ -196,6 +197,21 @@ The system SHALL count a subscription amount or a loan payment once in a month's
 - **When** I read the month's fixed costs
 - **Then** they include both the transaction and the per-month amount of the subscription
 
+### Requirement: A month is set against its budget
+
+```meta
+type: requirement
+related: [.devbook/domain/finance/features.months.md#budget-against-actual, .devbook/domain/finance/domain.month-figures.md#budget-difference, .devbook/domain/finance/domain.month-figures.invariants.md#invariant-a-budget-difference-sets-the-fixed-cost-against-the-budget-amount-of-the-month]
+```
+
+The system SHALL show for a month, per cost category, the budget amount, the fixed cost, and the difference between them.
+
+#### Scenario: A month that spent more than planned
+
+- **Given** a month whose fixed cost in one cost category lies above the budget amount
+- **When** I read that month against its budget
+- **Then** that category shows how far its fixed cost lies above its budget amount
+
 ### Requirement: Extra income counts in the month the bank booked it
 
 ```meta
@@ -364,6 +380,53 @@ The system SHALL let the person reopen a closed month from Income & expenses.
 - **Given** a closed month
 - **When** I reopen it in Income & expenses
 - **Then** the month table lists the month as Open
+
+### Requirement: Closing a month shows the differences
+
+```meta
+type: requirement
+related: [.devbook/domain/finance/features.months.md#adjust-on-closing, .devbook/domain/finance/domain.month-figures.md#budget-difference]
+```
+
+The system SHALL show, once the person has closed a month, the difference between that month's budget amount and its fixed cost per cost category.
+
+#### Scenario: The month is closed
+
+Proved by: scenarios.md#the-budget-is-adjusted-on-the-differences
+
+### Requirement: Closing a month offers to update the budget
+
+```meta
+type: requirement
+related: [.devbook/domain/finance/features.months.md#adjust-on-closing, .devbook/domain/budgeting/domain.budget.md#budget]
+```
+
+The system SHALL offer, once the person has closed a month, to update the monthly amount of each cost category whose fixed cost differs from its budget amount.
+
+#### Scenario: The person takes the offer for one category
+
+Proved by: scenarios.md#the-budget-is-adjusted-on-the-differences
+
+#### Scenario: A category that met its budget
+
+- **Given** a closed month whose fixed cost in one cost category equals the budget amount
+- **When** I read the differences of that month
+- **Then** no update is offered for that category
+
+### Requirement: Declining leaves the budget as it was
+
+```meta
+type: requirement
+related: [.devbook/domain/finance/features.months.md#adjust-on-closing, .devbook/domain/budgeting/domain.budget.md#budget]
+```
+
+The system SHALL leave every monthly amount of the budget unchanged when the person declines the update offered at closing.
+
+#### Scenario: The person declines
+
+- **Given** the differences of a month I just closed
+- **When** I decline the update
+- **Then** the budget holds the monthly amounts it had before
 
 ### Requirement: The checklist lists the money steps in order
 

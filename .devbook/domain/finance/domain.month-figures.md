@@ -9,7 +9,7 @@ type: domain
 ```meta
 type: domain-service
 aliases: [MonthFigures]
-related: [.devbook/domain/finance/domain.month-figures.invariants.md#month-figures, .devbook/domain/finance/domain.month.md#month, .devbook/domain/finance/domain.budget.md#budget, .devbook/domain/banking/domain.transaction.md#transaction, .devbook/domain/banking/domain.cost-category.md#cost-category, .devbook/domain/banking/domain.payment-match.md#payment-match, .devbook/domain/finance/domain.subscription.md#subscription, .devbook/domain/finance/domain.loan.md#loan, .devbook/domain/finance/features.months.md#month-figures, .devbook/domain/finance/features.budget.md#budget-against-actual]
+related: [.devbook/domain/finance/domain.month-figures.invariants.md#month-figures, .devbook/domain/finance/domain.month.md#month, .devbook/domain/budgeting/domain.budget.md#budget, .devbook/domain/banking/domain.transaction.md#transaction, .devbook/domain/banking/domain.cost-category.md#cost-category, .devbook/domain/banking/domain.payment-match.md#payment-match, .devbook/domain/finance/domain.subscription.md#subscription, .devbook/domain/finance/domain.loan.md#loan, .devbook/domain/finance/features.months.md#month-figures, .devbook/domain/finance/features.months.md#budget-against-actual]
 ```
 
 ```mermaid
@@ -27,7 +27,8 @@ flowchart LR
 Month Figures works out the figures of a [month](domain.month.md#month). The amounts sit on
 the [transactions](../banking/domain.transaction.md#transaction) of Banking, the
 [subscriptions](domain.subscription.md#subscription), the [loans](domain.loan.md#loan), and
-the [budget](domain.budget.md#budget). A month holds none of them, so the sums are a service.
+the [budget](../budgeting/domain.budget.md#budget) of Budgeting. A month holds none of them,
+so the sums are a service.
 
 The [fixed cost](#fixed-cost) of a cost category in a month adds up three things:
 
@@ -44,7 +45,7 @@ the [budget difference](#budget-difference). The invest transfer is what the mon
 the category with the role
 [Invest transfer](../banking/domain.cost-category.md#category-role).
 
-It reads Banking through Finance's anti-corruption layer and records nothing.
+It reads Banking and Budgeting through Finance's anti-corruption layer and records nothing.
 
 Invocation semantics: query/composition-oriented. Every screen that shows a month asks it
 for that month's figures.
@@ -52,7 +53,7 @@ for that month's figures.
 Its rules are on
 [the invariants page](domain.month-figures.invariants.md#month-figures). What the screens
 promise with these figures is in the requirements of
-[Months](requirements.months.md#months) and [Budget](requirements.budget.md#budget).
+[Months](requirements.months.md#months).
 
 ### Fixed Cost
 
@@ -86,7 +87,7 @@ equal.
 ```meta
 type: value-object
 aliases: [BudgetDifference, Difference]
-related: [.devbook/domain/finance/domain.budget.md#budget-line]
+related: [.devbook/domain/budgeting/domain.budget.md#budget-line]
 ```
 
 How far the [fixed cost](#fixed-cost) of a cost category in a month lies above or below the

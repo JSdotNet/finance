@@ -4,21 +4,20 @@
 index: root
 type: context
 c4: [finance.app]
-related: [.devbook/domain/finance/domain.md, .devbook/domain/banking/context.md, .devbook/arc42/05-building-block-view.md]
+related: [.devbook/domain/finance/domain.md, .devbook/domain/banking/context.md, .devbook/domain/budgeting/context.md, .devbook/arc42/05-building-block-view.md]
 demo: [.devbook/design/finance-app.demo.html]
 ```
 
-Finance keeps the record of one person's own money. That person plans a year as a budget,
-follows it month by month, and plans ahead with it. Finance shows figures, estimates, and
-deadlines. It never pays, files, or advises.
+Finance keeps the record of one person's own money. That person follows it month by month,
+sets each month against the budget of its year, and plans ahead with it. Finance shows
+figures, estimates, and deadlines. It never pays, files, or advises.
 
-Inside the boundary are eleven subjects. Each has its own feature and requirement files, and the
+Inside the boundary are ten subjects. Each has its own feature and requirement files, and the
 model they share is on [domain.md](domain.md).
 
 | Subject | What Finance holds |
 |---|---|
-| [Months](features.months.md#months) | Income, fixed costs, and financial room per month, closing a month, and the year view. |
-| [Budget](features.budget.md#budget) | A monthly amount per cost category for a year, each month set against it, and adjusting it. |
+| [Months](features.months.md#months) | Income, fixed costs, and financial room per month, each month set against the budget, closing a month, and the year view. |
 | [Subscriptions](features.subscriptions.md#subscriptions) | The contracts that return, what each costs, when it ends, and which need action. |
 | [Debts](features.debts.md#debts) | Loans, their balance, and how they are repaid. |
 | [Savings goals](features.savings-goals.md#savings-goals) | Goals, the accounts linked to them, and account buffers. |
@@ -29,10 +28,12 @@ model they share is on [domain.md](domain.md).
 | [Inflation](features.inflation.md#inflation) | Income set against the consumer price index. |
 | [Overview](features.overview.md#overview), [Wealth](features.wealth.md#wealth) and [Planning](features.planning.md#planning) | Net worth without the house, and the deadlines of the other subjects. |
 
-Outside it: one thing is another context's, and several are deliberately left out.
+Outside it: two things belong to other contexts, and several are deliberately left out.
 
 - Finance reads no bank. [Banking](../banking/context.md) brings the bank lines in, keeps
   the cost categories, and files each line under one. Finance reads the result.
+- Finance plans no budget. [Budgeting](../budgeting/context.md) keeps the monthly amount per
+  cost category for a year. Finance reads it and sets each month against it.
 - Finance serves one person, so it knows nothing of a second user or a shared household.
 - Finance does not synchronise data. The files sit in the person's OneDrive folder, and
   OneDrive itself moves them between machines.
@@ -53,13 +54,17 @@ these chapters use that language and do not define terms of their own.
 
 **Published languages**
 
-None. Banking reads nothing of Finance, and nothing outside the app consumes its data.
+None. Banking and Budgeting read nothing of Finance, and nothing outside the app consumes
+its data.
 
 **Strategic rules**
 
 - Bank lines, cost categories, and the rules that file a line are Banking's. Finance reads
   them through an ACL, names a cost category and a bank account by id, and changes none.
-- Finance and Banking share one value object, [Money](domain.md#money), as a shared kernel.
+- The budget is Budgeting's. Finance reads the budget of a year through an ACL and changes
+  none. An update the person takes when a month closes is an adjustment in Budgeting.
+- Finance, Banking, and Budgeting share one value object, [Money](domain.md#money), as a
+  shared kernel.
 - A further split of Finance is a decision worth an `arc42/adr/` record.
 - Every outside source enters Finance through an anti-corruption layer (ACL). The ACL
   translates the source's terms into Finance's own terms, so a change of source does not
@@ -116,16 +121,16 @@ loans free. The person sets it. Without one, the snowball rolls the freed paymen
 
 ```meta
 type: user
-related: [.devbook/domain/finance/features.months.md#months, .devbook/domain/finance/features.budget.md#budget, .devbook/domain/finance/features.subscriptions.md#subscriptions, .devbook/domain/finance/features.debts.md#debts, .devbook/domain/finance/features.savings-goals.md#savings-goals, .devbook/domain/finance/features.investments.md#investments, .devbook/domain/finance/features.crypto.md#crypto, .devbook/domain/finance/features.net-pay.md#net-pay, .devbook/domain/finance/features.pension.md#pension, .devbook/domain/finance/features.energy.md#energy, .devbook/domain/finance/features.inflation.md#inflation, .devbook/domain/finance/features.overview.md#overview, .devbook/domain/finance/features.wealth.md#wealth, .devbook/domain/finance/features.planning.md#planning]
+related: [.devbook/domain/finance/features.months.md#months, .devbook/domain/finance/features.subscriptions.md#subscriptions, .devbook/domain/finance/features.debts.md#debts, .devbook/domain/finance/features.savings-goals.md#savings-goals, .devbook/domain/finance/features.investments.md#investments, .devbook/domain/finance/features.crypto.md#crypto, .devbook/domain/finance/features.net-pay.md#net-pay, .devbook/domain/finance/features.pension.md#pension, .devbook/domain/finance/features.energy.md#energy, .devbook/domain/finance/features.inflation.md#inflation, .devbook/domain/finance/features.overview.md#overview, .devbook/domain/finance/features.wealth.md#wealth, .devbook/domain/finance/features.planning.md#planning]
 ```
 
 The one person whose finances the app records. That person installs the desktop app, owns
 the files in their own OneDrive folder, and is the only one who reads or changes them.
 
 The person follows each month and closes it, as [Months](features.months.md#months)
-describes. The person plans a year as a budget and adjusts it, as
-[Budget](features.budget.md#budget) describes. The same person brings their bank lines in
-as the [user of Banking](../banking/context.md#user). The person keeps the list of their
+describes. The same person plans a year as a budget, as the
+[user of Budgeting](../budgeting/context.md#user), and brings their bank lines in as the
+[user of Banking](../banking/context.md#user). The person keeps the list of their
 contracts, as [Subscriptions](features.subscriptions.md#subscriptions) describes, and follows
 their loans, as [Debts](features.debts.md#debts) describes. The person saves for goals, as
 [Savings goals](features.savings-goals.md#savings-goals) describes.
@@ -158,6 +163,7 @@ Every row is an ACL, so the table leaves the pattern out. No contract is designe
 | Depends on | Why | Mechanism |
 |---|---|---|
 | [Banking](../banking/context.md) | Gives the cost categories with their roles, the bank accounts, the categorised transactions, and Payment Match. | In the app, through the adapter. |
+| [Budgeting](../budgeting/context.md) | Gives the budget of a year, which each month is set against. | In the app, through the adapter. |
 | Monthly.xlsx, the person's own workbook | The first import brings what the person kept before Finance. | A file the person picks, once. |
 | Investment platform CSV exports | Bring the value held at each platform. | A file the person picks, per platform. |
 | mijnpensioenoverzicht.nl export | Brings the pension funds, the expected amounts, and the inputs of the annuity room. | A file the person picks. Which download format is open. |
@@ -178,6 +184,6 @@ outage leaves local work untouched. Which online source comes first is question 
 
 | Consumer | DDD pattern | What it relies on | Mechanism and contract |
 |---|---|---|---|
-| [Banking](../banking/context.md) | Shared Kernel | [Money](domain.md#money), which both contexts use for an amount. | No contract is designed yet. |
+| [Banking](../banking/context.md) and [Budgeting](../budgeting/context.md) | Shared Kernel | [Money](domain.md#money), which all three contexts use for an amount. | No contract is designed yet. |
 
 Nothing outside the app reads Finance's data.
