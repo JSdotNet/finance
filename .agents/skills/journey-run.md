@@ -14,7 +14,7 @@ wrapper's goal, `.devbook/_tools/scenarios/README.md`, and
 ## Run
 
 <!-- This seed runs a Playwright Test suite through devbook's reporter. devbook ships another for
-     an xUnit v3 suite on Microsoft.Playwright, which devbook:update offers. For any other runner,
+     an xUnit v3 suite on Microsoft.Playwright, which devbook:init offers. For any other runner,
      replace this section with its command and have it write the same run.json and PNGs: a Node
      step may call writeRun from .devbook/_tools/scenarios/report.mjs, any other writes the file
      itself. Then delete this comment. -->
