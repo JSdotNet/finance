@@ -7,13 +7,13 @@ type: domain
 > What more than one part of the model shares: value objects, and the terms that have no
 > chapter of their own. Each aggregate and domain service has its own page, with its rules
 > on the invariants page beside it. Transactions, cost categories, and bank accounts are on
-> the pages of [Banking](../banking/domain.md).
+> the pages of [Banking](../banking/domain.md), and the budget is on those of
+> [Budgeting](../budgeting/domain.md).
 
 | Page | Kind | Holds |
 |---|---|---|
-| [Budget](domain.budget.md#budget) | Aggregate | What the person plans for one year, as a monthly amount per cost category. |
 | [Month](domain.month.md#month) | Aggregate | One calendar month of income and expenses, and its state. |
-| [Month Figures](domain.month-figures.md#month-figures) | Domain service | A month's figures from Banking's transactions, the subscriptions, and the loans, set against the budget. |
+| [Month Figures](domain.month-figures.md#month-figures) | Domain service | A month's figures from Banking's transactions, the subscriptions, and the loans, set against Budgeting's budget. |
 | [Year Summary](domain.year-summary.md#year-summary) | Domain service | The figures of a year, derived from its months. |
 | [Monthly Checklist](domain.monthly-checklist.md#monthly-checklist) | Domain service | The steps of an open month, in order. |
 | [Account](domain.account.md#account) | Aggregate | A bank account, sub-account, or payment card of the person, with its balance and buffer. |
@@ -69,8 +69,9 @@ An amount can be below zero, because a derived figure such as a
 is: an income comes in and a cost goes out.
 
 Every aggregate that holds an amount uses Money. Banking shares it, for the amount of a
-transaction and the balance of a bank account. How a person types an amount and how it is
-shown is [Entering Amounts](../../design/interaction-guidelines.md#entering-amounts).
+transaction and the balance of a bank account. Budgeting shares it, for the monthly amount
+of a budget line. How a person types an amount and how it is shown is
+[Entering Amounts](../../design/interaction-guidelines.md#entering-amounts).
 
 ### Year Month
 

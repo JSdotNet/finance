@@ -12,8 +12,11 @@ workspace "finance" {
                 ui = component "Finance.UI" "Razor class library with every page and component, and no file access" "Razor"
                 domain = component "Finance.Domain" "The finance model and the store interface it needs" ".NET library"
                 storage = component "Finance.Storage" "Implements the store interface against JSON files in the data folder" ".NET library"
-                kernel = component "Finance.SharedKernel" "Proposed: Money, the one value object the finance and banking models share" ".NET library"
+                kernel = component "Finance.SharedKernel" "Proposed: Money, the one value object the finance, banking, and budgeting models share" ".NET library"
                 banking = component "Banking" "Proposed: the banking bounded context, which records bank lines as transactions and categorises them" ".NET library" {
+                    tags "Supporting"
+                }
+                budgeting = component "Budgeting" "Proposed: the budgeting bounded context, which holds the yearly budget per cost category" ".NET library" {
                     tags "Supporting"
                 }
                 bunqadapter = component "bunq adapter" "Proposed: fetches bunq payments through bunq's API and turns them into bank lines" ".NET library"
@@ -34,6 +37,10 @@ workspace "finance" {
                 bunqadapter -> banking "ACL: yields bunq payments as bank lines, when built"
                 csvadapter -> banking "ACL: yields CSV rows as bank lines, when built"
                 ui -> banking "Starts an import and files transactions through, when built"
+                domain -> budgeting "ACL: reads the budget of a year, when built"
+                budgeting -> banking "ACL: reads cost categories, when built"
+                budgeting -> kernel "Shared Kernel: holds amounts as Money, when built"
+                ui -> budgeting "Sets and adjusts the budget through, when built"
                 tags "Core"
             }
             data = container "Data folder" "The JSON files that hold the records, in a folder under the user's OneDrive" "JSON files"
@@ -121,8 +128,8 @@ workspace "finance" {
         }
 
         component finance.app banking {
-            title "Banking and the bank adapters"
-            include me finance.app.ui finance.app.domain finance.app.kernel finance.app.banking finance.app.bunqadapter finance.app.csvadapter bunqapi
+            title "Banking, Budgeting, and the bank adapters"
+            include me finance.app.ui finance.app.domain finance.app.kernel finance.app.banking finance.app.budgeting finance.app.bunqadapter finance.app.csvadapter bunqapi
             autolayout tb
             autolayout tb
         }

@@ -151,7 +151,7 @@ Enforced at: Derive()
 
 ```meta
 type: invariant
-related: [.devbook/domain/finance/domain.month-figures.md#budget-difference, .devbook/domain/finance/domain.budget.md#budget]
+related: [.devbook/domain/finance/domain.month-figures.md#budget-difference, .devbook/domain/budgeting/domain.budget.md#budget]
 ```
 
 The budget difference of a cost category in a month is the amount between that month's

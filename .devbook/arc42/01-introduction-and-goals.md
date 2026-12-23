@@ -16,18 +16,19 @@ and owns its data.
 ## Requirements Overview
 
 ```meta
-related: [.devbook/arc42/05-building-block-view.md, .devbook/domain/finance/context.md]
+related: [.devbook/arc42/05-building-block-view.md, .devbook/domain/finance/context.md, .devbook/domain/banking/context.md, .devbook/domain/budgeting/context.md]
 ```
 
-Finance models one bounded context, `finance`. What that context covers, and the language
-it uses, is the authority of [`.devbook/domain/finance/context.md`](../domain/finance/context.md);
-this chapter does not restate it.
+Finance models three bounded contexts: [`finance`](../domain/finance/context.md),
+[`banking`](../domain/banking/context.md), and [`budgeting`](../domain/budgeting/context.md).
+What each covers, and the language it uses, is the authority of its `context.md`; this
+chapter does not restate it.
 
 The architecture has to deliver three things:
 
 | Need | What it means for the architecture |
 | --- | --- |
-| Keep personal finance records | One desktop application reads and writes the records of the `finance` context. |
+| Keep personal finance records | One desktop application reads and writes the records of every bounded context. |
 | Own the data locally | The records are plain JSON files the user can see, back up, and keep without Finance. |
 | Have the data on every PC the user signs in to | OneDrive replicates the data folder; Finance adds no replication of its own. |
 

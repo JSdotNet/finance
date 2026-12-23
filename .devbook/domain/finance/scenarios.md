@@ -11,7 +11,7 @@ and a requirement's happy path points at the part that proves it.
 
 ```meta
 type: scenario
-related: [.devbook/domain/finance/features.months.md#months, .devbook/domain/finance/features.budget.md#budget, .devbook/domain/finance/features.subscriptions.md#subscriptions, .devbook/domain/finance/features.savings-goals.md#savings-goals]
+related: [.devbook/domain/finance/features.months.md#months, .devbook/domain/budgeting/features.budget.md#budget, .devbook/domain/finance/features.subscriptions.md#subscriptions, .devbook/domain/finance/features.savings-goals.md#savings-goals]
 actor: context.md#user
 ```
 

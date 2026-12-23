@@ -11,7 +11,7 @@ type: invariants
 
 ```meta
 type: invariants
-related: [.devbook/domain/finance/domain.budget.md#budget]
+related: [.devbook/domain/budgeting/domain.budget.md#budget]
 ```
 
 > The invariants of the Budget aggregate and of the value object it owns.
@@ -30,7 +30,7 @@ Enforced at: constructor
 
 ```meta
 type: invariant
-related: [.devbook/domain/finance/domain.budget.md#budget-line]
+related: [.devbook/domain/budgeting/domain.budget.md#budget-line]
 ```
 
 A budget holds at most one budget line for each cost category.
@@ -41,7 +41,7 @@ Enforced at: Adjust()
 
 ```meta
 type: invariant
-related: [.devbook/domain/finance/domain.budget.md#budget-line]
+related: [.devbook/domain/budgeting/domain.budget.md#budget-line]
 ```
 
 Adjusting gives one cost category a new monthly amount, and leaves every other budget line

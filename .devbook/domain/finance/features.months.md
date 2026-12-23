@@ -8,7 +8,7 @@ type: features
 
 ```meta
 type: feature
-related: [.devbook/domain/finance/requirements.months.md#months, .devbook/domain/finance/domain.month.md#month, .devbook/domain/finance/domain.month-figures.md#month-figures, .devbook/domain/finance/domain.year-summary.md#year-summary, .devbook/domain/finance/domain.monthly-checklist.md#monthly-checklist, .devbook/domain/finance/features.budget.md#budget, .devbook/domain/banking/features.transactions.md#transactions, .devbook/domain/finance/scenarios.md#close-the-month, .devbook/domain/finance/scenarios.md#a-month-with-holiday-pay, .devbook/domain/finance/scenarios.md#nothing-imported-yet]
+related: [.devbook/domain/finance/requirements.months.md#months, .devbook/domain/finance/domain.month.md#month, .devbook/domain/finance/domain.month-figures.md#month-figures, .devbook/domain/finance/domain.year-summary.md#year-summary, .devbook/domain/finance/domain.monthly-checklist.md#monthly-checklist, .devbook/domain/budgeting/features.budget.md#budget, .devbook/domain/banking/features.transactions.md#transactions, .devbook/domain/finance/scenarios.md#close-the-month, .devbook/domain/finance/scenarios.md#a-month-with-holiday-pay, .devbook/domain/finance/scenarios.md#nothing-imported-yet]
 demo: [.devbook/design/finance-app.demo.html#overview, .devbook/design/finance-app.demo.html#cashflow, .devbook/design/finance-app.demo.html#cashflow-months, .devbook/design/finance-app.demo.html#flow]
 ```
 
@@ -66,6 +66,18 @@ The fixed cost of a category in a month is what the month's transactions spent i
 active subscription and a running loan add their amount to the category they name, until
 the bank shows the payment. A payment the bank already booked counts once.
 
+### Budget against actual
+
+```meta
+type: sub-feature
+related: [.devbook/domain/finance/domain.month-figures.md#budget-difference, .devbook/domain/budgeting/features.budget.md#yearly-budget]
+```
+
+A month shows, per cost category, the budget amount beside what the month really spent, and
+the difference between the two. The budget amount is what the
+[budget](../budgeting/features.budget.md#budget) of Budgeting holds for that month. What the
+month spent follows from its transactions, its subscriptions, and its loans.
+
 ### Extra income
 
 ```meta
@@ -95,15 +107,27 @@ month exists in the chart only: it is not on record, and the month table lists n
 
 ```meta
 type: sub-feature
-related: [.devbook/domain/finance/features.budget.md#adjust-on-closing]
+related: [.devbook/domain/finance/features.months.md#adjust-on-closing]
 demo: [.devbook/design/finance-app.demo.html#overview/close-month, .devbook/design/finance-app.demo.html#walkthrough/close-the-month]
 ```
 
 The person closes an open month from the overview or the Monthly page. A confirmation shows
 the month's figures and names the steps that are still open. Closing freezes the figures, so
 later changes leave the month as it was. Closing is also the moment to
-[adjust the budget](features.budget.md#adjust-on-closing). A closed month can be reopened
+[adjust the budget](#adjust-on-closing). A closed month can be reopened
 from Income & expenses.
+
+### Adjust on closing
+
+```meta
+type: sub-feature
+related: [.devbook/domain/finance/features.months.md#close-and-reopen-a-month, .devbook/domain/budgeting/features.budget.md#adjust-the-budget]
+```
+
+When the person closes a month, Finance shows per cost category how far the month lay from
+its budget. It offers to update the monthly amounts on those differences. The person takes
+the offer for the categories they choose, or leaves the budget as it is. Taking it
+[adjusts the budget](../budgeting/features.budget.md#adjust-the-budget) in Budgeting.
 
 ### Monthly checklist
 

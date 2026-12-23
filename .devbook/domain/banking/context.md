@@ -4,7 +4,7 @@
 index: root
 type: context
 c4: [finance.app]
-related: [.devbook/domain/banking/domain.md, .devbook/domain/finance/context.md, .devbook/arc42/05-building-block-view.md#integration-seam, .devbook/arc42/08-crosscutting-concepts.md#external-integration, .devbook/arc42/adr/0004-modularity.md]
+related: [.devbook/domain/banking/domain.md, .devbook/domain/finance/context.md, .devbook/domain/budgeting/context.md, .devbook/arc42/05-building-block-view.md#integration-seam, .devbook/arc42/08-crosscutting-concepts.md#external-integration, .devbook/arc42/adr/0004-modularity.md]
 demo: [.devbook/design/finance-app.demo.html#overview/import]
 ```
 
@@ -29,7 +29,8 @@ money.
 
 | Concern | Owner |
 |---|---|
-| The budget, the months, and every figure built on the transactions | [Finance](../finance/context.md) |
+| The budget | [Budgeting](../budgeting/context.md) |
+| The months, and every figure built on the transactions | [Finance](../finance/context.md) |
 | Subscriptions and loans, and which of them a payment belongs to | [Finance](../finance/context.md) |
 | How the API of a bank is reached, and where its credentials are kept | arc42, at the [Integration Seam](../../arc42/05-building-block-view.md#integration-seam) |
 | Where the code of a second bounded context lives | arc42, in [Modularity](../../arc42/adr/0004-modularity.md) |
@@ -39,13 +40,16 @@ money.
 
 Banking publishes its cost categories with their roles, its bank accounts with their
 balance, its transactions with their category, and the answers of Payment Match. Finance
-reads them through its anti-corruption layer (ACL) and changes none of them.
+reads them through its anti-corruption layer (ACL) and changes none of them. Budgeting reads
+the cost categories the same way.
 
 **Strategic rules**
 
-- Banking knows nothing of Finance's model. It holds no budget, month, subscription, or loan.
-- Banking and Finance share one value object, [Money](../finance/domain.md#money), as a
-  shared kernel. An amount means the same on both sides, so nothing translates it.
+- Banking knows nothing of Finance's model or of Budgeting's. It holds no month,
+  subscription, loan, or budget.
+- Banking, Finance, and Budgeting share one value object,
+  [Money](../finance/domain.md#money), as a shared kernel. An amount means the same in all
+  three, so nothing translates it.
 - Every bank enters through an ACL. The ACL turns the bank's own format into
   [bank lines](domain.md#bank-line), so a change at a bank does not change the model.
 
@@ -90,4 +94,5 @@ outage leaves local work untouched.
 | Consumer | DDD pattern | What it relies on | Mechanism and contract |
 |---|---|---|---|
 | [Finance](../finance/context.md) | ACL, on Finance's side | The cost categories with their roles, the bank accounts with their balance, the categorised transactions, and Payment Match. | The adapter of the [Integration Seam](../../arc42/05-building-block-view.md#integration-seam). No contract is designed yet. |
-| [Finance](../finance/context.md) | Shared Kernel | [Money](../finance/domain.md#money), which both contexts use for an amount. | No contract is designed yet. |
+| [Budgeting](../budgeting/context.md) | ACL, on Budgeting's side | The cost categories, which a budget line names by id. | In the app, through Banking's published language. No contract is designed yet. |
+| [Finance](../finance/context.md) and [Budgeting](../budgeting/context.md) | Shared Kernel | [Money](../finance/domain.md#money), which all three contexts use for an amount. | No contract is designed yet. |

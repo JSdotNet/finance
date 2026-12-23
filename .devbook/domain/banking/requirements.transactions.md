@@ -16,8 +16,7 @@ related: [.devbook/domain/banking/features.transactions.md#transactions]
 > [Transaction Import](domain.transaction-import.invariants.md#transaction-import), and the
 > rules of a category are invariants of
 > [Cost Category](domain.cost-category.invariants.md#cost-category). What Finance does with
-> the transactions is promised under [Months](../finance/requirements.months.md#months) and
-> [Budget](../finance/requirements.budget.md#budget).
+> the transactions is promised under [Months](../finance/requirements.months.md#months).
 
 ### Requirement: Banking reads bunq and RegioBank
 

@@ -8,7 +8,7 @@ type: features
 
 ```meta
 type: feature
-related: [.devbook/domain/banking/requirements.transactions.md#transactions, .devbook/domain/banking/domain.bank-connection.md#bank-connection, .devbook/domain/banking/domain.transaction.md#transaction, .devbook/domain/banking/domain.transaction-import.md#transaction-import, .devbook/domain/banking/domain.cost-category.md#cost-category, .devbook/domain/finance/features.months.md#months, .devbook/domain/finance/features.budget.md#budget]
+related: [.devbook/domain/banking/requirements.transactions.md#transactions, .devbook/domain/banking/domain.bank-connection.md#bank-connection, .devbook/domain/banking/domain.transaction.md#transaction, .devbook/domain/banking/domain.transaction-import.md#transaction-import, .devbook/domain/banking/domain.cost-category.md#cost-category, .devbook/domain/finance/features.months.md#months, .devbook/domain/budgeting/features.budget.md#budget]
 demo: [.devbook/design/finance-app.demo.html#overview/import]
 ```
 
