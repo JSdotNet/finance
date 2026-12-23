@@ -72,13 +72,13 @@ default. The values are the committed ones in `.devbook/config.json`:
 
 | Phase | `flow-code` | `flow-spec` |
 | --- | --- | --- |
-| Scope | built-in | built-in |
+| Scope | the run's own session | the run's own session |
 | Plan | opus, medium | — |
 | Drafting | — | opus, medium |
 | Implement | sonnet, high | — |
 | Review | opus, medium | — |
-| Build and test | opus, low | — |
-| Verify | opus, medium | — |
+| Build and test | the run's own session | — |
+| Verify | the run's own session | — |
 | Spec check | `devbook:verify-change` on opus, medium | — |
 | Report back | the run's own session | the run's own session |
 
@@ -86,8 +86,10 @@ Opus at medium is the ceiling, which is the effort its maker advises starting at
 Sonnet builds and opus reviews, so the reviewer is not the author's model. Implement gets high
 effort here and medium in the other two repositories, because these rules are the hardest.
 Tax, pension, and loan rules must be exactly right, so their sources and unit tests carry that,
-not a heavier model. Report Back runs in the run's own session, between Create Pull Request and
-Summary, so closing a run starts no extra agent.
+not a heavier model.
+
+Phases that need no fresh eyes share the run's own session, on the model that session runs, so
+start it on opus at medium. Implement, review, and spec check each get a context of their own.
 
 - **Used for** — every flow run since the `finance-profile` entry wrote it on 2026-10-21 (#20).
   On 2026-12-23 opus at medium became the ceiling, implement moved to sonnet, and fable left.

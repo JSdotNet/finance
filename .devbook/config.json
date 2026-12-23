@@ -16,7 +16,9 @@
           "devbook:validate"
         ]
       },
-      "phase-scope": {},
+      "phase-scope": {
+        "agent": null
+      },
       "phase-plan": {
         "model": "opus",
         "effort": "medium"
@@ -30,12 +32,10 @@
         "effort": "medium"
       },
       "phase-build-test": {
-        "model": "opus",
-        "effort": "low"
+        "agent": null
       },
       "phase-verify": {
-        "model": "opus",
-        "effort": "medium"
+        "agent": null
       },
       "phase-spec-check": {
         "skill": "devbook:verify-change",
@@ -58,7 +58,9 @@
           "devbook:validate"
         ]
       },
-      "phase-scope": {},
+      "phase-scope": {
+        "agent": null
+      },
       "phase-drafting": {
         "model": "opus",
         "effort": "medium"
