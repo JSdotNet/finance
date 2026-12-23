@@ -8,107 +8,116 @@ workspace "finance" {
 
         finance = softwareSystem "Finance" "Windows desktop application for personal finance, local-first" {
             app = container "Finance desktop application" "The one executable the user runs" ".NET MAUI Blazor Hybrid" {
-                desktop = component "Finance.Desktop" "MAUI shell: opens the window, hosts WebView2, wires the other projects" ".NET MAUI"
-                ui = component "Finance.UI" "Razor class library with every page and component, and no file access" "Razor"
-                domain = component "Finance.Domain" "The finance model and the store interface it needs" ".NET library"
-                storage = component "Finance.Storage" "Implements the store interface against JSON files in the data folder" ".NET library"
-                kernel = component "Finance.SharedKernel" "Proposed: Money, the one value object the finance, banking, and budgeting models share" ".NET library"
-                banking = component "Banking" "Proposed: the banking bounded context, which records bank lines as transactions and categorises them" ".NET library" {
+                maui = component "Finance.App.Maui" "MAUI shell: opens the window, hosts WebView2, registers every module" ".NET MAUI"
+                ui = component "Finance.App.Components" "Razor class library with every page and component, and no file access" "Razor"
+                mcp = component "MCP server" "Offers importing and budgeting to an agent on the same PC, as tools" "Model Context Protocol"
+                core = component "Finance.Core" "Handler pipeline, and the file unit of work that saves every changed file as one" ".NET library"
+                kernel = component "Finance.SharedKernel" "Money, the one value object the three modules share" ".NET library"
+                personal = component "Finance.Personal" "The finance bounded context: months, subscriptions, loans, savings, investments, pension, and planning" ".NET library" {
+                    tags "Core"
+                }
+                banking = component "Finance.Banking" "The banking bounded context: records bank lines as transactions and categorises them" ".NET library" {
                     tags "Supporting"
                 }
-                budgeting = component "Budgeting" "Proposed: the budgeting bounded context, which holds the yearly budget per cost category" ".NET library" {
+                budgeting = component "Finance.Budgeting" "The budgeting bounded context: holds the yearly budget per cost category" ".NET library" {
                     tags "Supporting"
                 }
-                bunqadapter = component "bunq adapter" "Proposed: fetches bunq payments through bunq's API and turns them into bank lines" ".NET library"
-                csvadapter = component "RegioBank CSV adapter" "Proposed: reads a RegioBank CSV export and turns its rows into bank lines" ".NET library"
-                adapter = component "Integration adapter" "Anticipated: translates another external API's data into the finance model" ".NET library"
-                defaults = component "Finance.ServiceDefaults" "Shared Aspire library that adds OpenTelemetry and health checks" ".NET library"
+                bunqadapter = component "bunq adapter" "Fetches bunq payments through bunq's API and turns them into bank lines" "Folder of Finance.Banking"
+                csvadapter = component "RegioBank CSV adapter" "Reads a RegioBank CSV export and turns its rows into bank lines" "Folder of Finance.Banking"
+                priceadapter = component "Crypto price adapter" "Fetches the prices of the crypto assets the user holds" "Folder of Finance.Personal"
+                indexadapter = component "Price index adapter" "Fetches the consumer price index" "Folder of Finance.Personal"
+                defaults = component "Finance.ServiceDefaults" "Adds OpenTelemetry and HTTP resilience" ".NET library"
 
-                desktop -> ui "Hosts and renders"
-                desktop -> storage "Composes"
-                desktop -> defaults "References"
-                ui -> domain "Applies changes through"
-                ui -> storage "Saves the affected file through"
-                storage -> domain "Implements the store interface of"
-                adapter -> domain "Translates into, when built"
-                domain -> banking "ACL: reads cost categories, bank accounts, categorised transactions, and Payment Match, when built"
-                domain -> kernel "Shared Kernel: holds amounts as Money, when built"
-                banking -> kernel "Shared Kernel: holds amounts as Money, when built"
-                bunqadapter -> banking "ACL: yields bunq payments as bank lines, when built"
-                csvadapter -> banking "ACL: yields CSV rows as bank lines, when built"
-                ui -> banking "Starts an import and files transactions through, when built"
-                domain -> budgeting "ACL: reads the budget of a year, when built"
-                budgeting -> banking "ACL: reads cost categories, when built"
-                budgeting -> kernel "Shared Kernel: holds amounts as Money, when built"
-                ui -> budgeting "Sets and adjusts the budget through, when built"
-                tags "Core"
+                maui -> ui "Hosts and renders"
+                maui -> core "Finishes an interrupted save through, then loads the records"
+                maui -> defaults "References"
+                ui -> personal "Sends commands and queries to"
+                ui -> banking "Starts an import and files transactions through"
+                ui -> budgeting "Sets and adjusts the budget through"
+                mcp -> banking "Previews and runs an import through"
+                mcp -> budgeting "Reads and adjusts the budget through"
+                personal -> core "Runs its handlers and saves through"
+                banking -> core "Runs its handlers and saves through"
+                budgeting -> core "Runs its handlers and saves through"
+                personal -> banking "ACL: reads cost categories, bank accounts, categorised transactions, and Payment Match"
+                personal -> budgeting "ACL: reads the budget of a year"
+                budgeting -> banking "ACL: reads cost categories"
+                personal -> kernel "Shared Kernel: holds amounts as Money"
+                banking -> kernel "Shared Kernel: holds amounts as Money"
+                budgeting -> kernel "Shared Kernel: holds amounts as Money"
+                bunqadapter -> banking "ACL: yields bunq payments as bank lines"
+                csvadapter -> banking "ACL: yields CSV rows as bank lines"
+                priceadapter -> personal "ACL: yields the price of each asset"
+                indexadapter -> personal "ACL: yields index figures"
             }
             data = container "Data folder" "The JSON files that hold the records, in a folder under the user's OneDrive" "JSON files"
         }
 
         harness = softwareSystem "Development harness" "The projects and tools that exist only to run and test Finance; nothing here ships" {
-            apphost = container "Finance.AppHost" "Aspire entry point that starts Finance and its dashboard" "Aspire"
+            apphost = container "Finance.AppHost" "Aspire entry point that starts Finance, its stand-ins, and the dashboard" "Aspire"
             dashboard = container "Aspire dashboard" "Shows Finance's logs and traces during development" "Aspire"
-            web = container "Finance.Web" "Optional: hosts Finance.UI in a browser over a throwaway data folder" "ASP.NET Core"
-            playwright = container "Playwright tests" "End-to-end tests that drive the UI" "Playwright"
+            standins = container "Source stand-ins" "The Finance.Harness projects, which answer like bunq, the crypto price service, and CBS from scripted cases" "ASP.NET Core"
+            playwright = container "Finance.E2ETests" "End-to-end tests that drive the Windows application" "Playwright for .NET"
         }
 
-        onedrive = softwareSystem "OneDrive" "Microsoft's file service and its Windows client" "External"
+        onedrive = softwareSystem "OneDrive" "Microsoft's file service and its Windows client, which backs up the data folder" "External"
         bunqapi = softwareSystem "bunq API" "bunq's public REST API, read with the person's own API key" "External"
         regiobank = softwareSystem "RegioBank" "The person's bank whose online banking exports transactions as a CSV file" "External"
-        extapi = softwareSystem "External finance API" "Anticipated, not chosen: for example a market-data feed" "External"
+        pricesapi = softwareSystem "Crypto price service" "A public price source for crypto assets" "External"
+        cbsapi = softwareSystem "CBS open data" "Statistics Netherlands' public data, which publishes the consumer price index" "External"
+        agent = softwareSystem "AI agent" "An agent the user runs on the same PC, such as Claude Code" "External"
+        insights = softwareSystem "Application Insights" "Microsoft's telemetry service, used only after the user switches it on" "External"
 
         me -> finance "Keeps and reviews their finance records"
-        finance -> onedrive "Reads and writes JSON files in a OneDrive folder"
-        finance -> extapi "May fetch data later" "not designed"
-        finance -> bunqapi "Reads the person's bunq accounts and payments, when built" "HTTPS"
+        me -> agent "Asks to import or to change the budget"
         me -> regiobank "Exports a CSV file of transactions"
+        onedrive -> finance.data "Backs up" "OneDrive client"
 
-        me -> finance.app.desktop "Starts Finance"
+        me -> finance.app.maui "Starts Finance"
         me -> finance.app.ui "Edits records"
-        finance.app.storage -> finance.data "Reads and writes atomically" "Windows file APIs"
-        finance.app.adapter -> extapi "Fetches data from, when built" "HTTPS"
-        finance.app.bunqadapter -> bunqapi "Fetches accounts and payments on the person's command, when built" "HTTPS"
         me -> finance.app.csvadapter "Picks a RegioBank CSV file"
-        onedrive -> finance.data "Replicates to the user's other PCs" "OneDrive client"
+        agent -> finance.app.mcp "Calls tools of" "MCP over HTTP on 127.0.0.1"
+        finance.app.mcp -> me "Asks to confirm a change"
+        finance.app.core -> finance.data "Reads and writes atomically" "Windows file APIs"
+        finance.app.bunqadapter -> bunqapi "Fetches accounts and payments on the person's command" "HTTPS"
+        finance.app.priceadapter -> pricesapi "Fetches prices of named assets" "HTTPS"
+        finance.app.indexadapter -> cbsapi "Fetches index figures" "HTTPS"
+        finance.app.defaults -> insights "Sends the fields on the allow-list, when switched on" "HTTPS"
 
         dev -> harness.apphost "Starts"
         dev -> harness.playwright "Runs"
         harness.apphost -> finance.app "Launches against a test data folder"
-        harness.apphost -> harness.web "Launches, when built"
-        harness.web -> finance.app.ui "Hosts, when built"
-        harness.web -> finance.app.defaults "References, when built"
-        harness.web -> finance.data "Reads and writes a throwaway copy, when built"
+        harness.apphost -> harness.standins "Launches"
+        harness.playwright -> harness.apphost "Starts through Aspire's testing builder"
+        finance.app -> harness.standins "Calls in place of the online sources" "HTTP"
         finance.app -> harness.dashboard "Sends logs and traces" "OTLP"
         harness.playwright -> finance.app "Drives the UI through data-testid selectors" "CDP"
-        harness.playwright -> harness.web "Drives, when built" "HTTP"
 
         production = deploymentEnvironment "Production" {
-            pca = deploymentNode "Windows PC A" "One of the user's own PCs, with one installation of Finance" "Windows" {
+            pc = deploymentNode "Windows PC" "The one PC that uses the data folder" "Windows" {
                 app = containerInstance finance.app
                 data = containerInstance finance.data
                 client = infrastructureNode "OneDrive client" "Microsoft's sync client; Finance neither starts nor controls it" "OneDrive"
-                client -> data "Syncs"
+                installer = infrastructureNode "App Installer" "Windows' installer, which checks for a new version of Finance" "App Installer"
+                client -> data "Backs up"
+                installer -> app "Installs and updates"
             }
             cloud = deploymentNode "OneDrive" "Microsoft's cloud storage, in the user's own account" "Microsoft OneDrive" {
-                store = infrastructureNode "OneDrive storage" "Holds the replicated copy and its version history" "OneDrive"
+                store = infrastructureNode "OneDrive storage" "Holds the backup and its version history" "OneDrive"
             }
-            pcb = deploymentNode "Windows PC B" "Optional second PC, with its own installation" "Windows" {
-                app = containerInstance finance.app
-                data = containerInstance finance.data
-                client = infrastructureNode "OneDrive client" "Microsoft's sync client; Finance neither starts nor controls it" "OneDrive"
-                client -> data "Syncs"
+            github = deploymentNode "GitHub" "The public repository of Finance" "GitHub" {
+                releases = infrastructureNode "GitHub Releases" "Holds each signed MSIX package and the App Installer file" "GitHub Releases"
             }
-            pca.client -> cloud.store "Uploads and downloads"
-            pcb.client -> cloud.store "Uploads and downloads"
+            pc.client -> cloud.store "Uploads"
+            pc.installer -> github.releases "Checks and downloads" "HTTPS"
         }
 
         development = deploymentEnvironment "Development" {
             devpc = deploymentNode "Developer PC" "Runs everything; CI runs the same projects on a Windows runner" "Windows" {
                 apphost = containerInstance harness.apphost
                 dashboard = containerInstance harness.dashboard
+                standins = containerInstance harness.standins
                 app = containerInstance finance.app
-                web = containerInstance harness.web
                 data = containerInstance finance.data "" "Test data folder outside OneDrive"
                 playwright = containerInstance harness.playwright
             }
@@ -118,63 +127,66 @@ workspace "finance" {
     views {
         systemContext finance business-context {
             title "System Context: Finance"
-            include me onedrive extapi bunqapi regiobank
+            include me agent onedrive bunqapi regiobank pricesapi cbsapi insights
             autolayout lr
         }
 
         component finance.app level-1 {
             title "Building Blocks: Finance desktop application"
-            include me finance.app.desktop finance.app.ui finance.app.domain finance.app.storage finance.app.adapter finance.data extapi
+            include me finance.app.maui finance.app.ui finance.app.mcp finance.app.personal finance.app.banking finance.app.budgeting finance.app.core finance.app.kernel finance.data
+            autolayout tb
         }
 
-        component finance.app banking {
-            title "Banking, Budgeting, and the bank adapters"
-            include me finance.app.ui finance.app.domain finance.app.kernel finance.app.banking finance.app.budgeting finance.app.bunqadapter finance.app.csvadapter bunqapi
-            autolayout tb
-            autolayout tb
+        component finance.app adapters {
+            title "Adapters for the outside sources"
+            include me finance.app.personal finance.app.banking finance.app.bunqadapter finance.app.csvadapter finance.app.priceadapter finance.app.indexadapter bunqapi pricesapi cbsapi
+            autolayout lr
         }
 
         container harness development-harness {
             title "Development Harness"
-            include harness.apphost harness.dashboard harness.web harness.playwright finance.app
+            include harness.apphost harness.dashboard harness.standins harness.playwright finance.app
             autolayout lr
         }
 
         dynamic finance.app start-and-load "Start and Load" {
             title "Start and Load"
-            me -> finance.app.desktop "Starts Finance"
-            finance.app.desktop -> finance.app.ui "Asks ME to choose a folder, when none is configured"
-            finance.app.desktop -> finance.app.storage "Loads all records"
-            finance.app.storage -> finance.data "Reads every JSON file"
-            finance.app.desktop -> finance.app.ui "Renders the finance model from memory"
+            me -> finance.app.maui "Starts Finance"
+            finance.app.maui -> finance.app.ui "Asks ME to choose a folder, when none is configured"
+            finance.app.maui -> finance.app.core "Finishes or discards an interrupted save, then loads all records"
+            finance.app.core -> finance.data "Reads every JSON file"
+            finance.app.maui -> finance.app.ui "Renders the records from memory"
             autolayout lr
         }
 
         dynamic finance.app save-a-change "Save a Change" {
             title "Save a Change"
             me -> finance.app.ui "Edits a record"
-            finance.app.ui -> finance.app.domain "Applies the change, which the model accepts or refuses"
-            finance.app.ui -> finance.app.storage "Saves the affected file"
-            finance.app.storage -> finance.data "Writes a temporary file, then replaces the original"
-            onedrive -> finance.data "Notices the changed file and uploads it in the background"
+            finance.app.ui -> finance.app.personal "Sends one command once the edit settles"
+            finance.app.personal -> finance.app.core "Saves the new state, unless a rule refused the change"
+            finance.app.core -> finance.data "Writes temporary files and a commit marker, then replaces the originals"
+            onedrive -> finance.data "Notices the changed files and uploads them in the background"
             autolayout lr
         }
 
-        dynamic * continue-on-another-pc "Continue on Another PC" {
-            title "Continue on Another PC"
-            me -> finance "Makes changes on PC A, then closes Finance"
-            finance -> onedrive "The OneDrive client uploads the changed files"
-            onedrive -> finance "The OneDrive client on PC B downloads them"
-            me -> finance "Starts Finance on PC B, which loads the current files"
+        dynamic finance.app change-budget-through-agent "Change the Budget Through an Agent" {
+            title "Change the Budget Through an Agent"
+            me -> agent "Asks to change one monthly amount"
+            agent -> finance.app.mcp "Calls the tool that adjusts an amount"
+            finance.app.mcp -> me "Asks to confirm the change"
+            finance.app.mcp -> finance.app.budgeting "Sends the command the screen would send"
+            finance.app.budgeting -> finance.app.core "Saves the new budget"
+            finance.app.core -> finance.data "Writes the budget file of that year"
             autolayout lr
         }
 
         dynamic harness development-run "Development Run with Playwright" {
             title "Development Run with Playwright"
-            dev -> harness.apphost "Starts the AppHost"
-            harness.apphost -> finance.app "Launches with a test data folder and a WebView2 debugging port"
-            finance.app -> harness.dashboard "Sends logs and traces" "OTLP"
             dev -> harness.playwright "Runs the end-to-end tests, then reads results and captures"
+            harness.playwright -> harness.apphost "Starts the AppHost"
+            harness.apphost -> harness.standins "Launches"
+            harness.apphost -> finance.app "Launches with a test data folder and a WebView2 debugging port"
+            finance.app -> harness.dashboard "Sends logs and traces, when a developer starts the AppHost" "OTLP"
             harness.playwright -> finance.app "Connects to WebView2 and drives the UI by data-testid" "CDP"
             autolayout lr
         }

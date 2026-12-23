@@ -47,7 +47,7 @@ Outside it: two things belong to other contexts, and several are deliberately le
 
 **Domain Model**
 
-`Finance.Domain` implements the bounded context `finance`. Its aggregates, rules, and
+`Finance.Personal` implements the bounded context `finance`. Its aggregates, rules, and
 ubiquitous language are the authority of
 [`.devbook/domain/finance/domain.md`](domain.md) and the pages it lists. Code, UI text, and
 these chapters use that language and do not define terms of their own.

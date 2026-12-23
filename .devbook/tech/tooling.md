@@ -4,8 +4,8 @@
 rating: trial
 ```
 
-The development tools this repository is built with: the AI tooling and the GitHub automation
-that checks and merges its pull requests.
+The development tools this repository is built with: the AI tooling, the GitHub automation that
+checks and merges its pull requests, and the build tools the first project brings.
 How each AI tool is used is recorded in `.devbook/ai/`.
 
 ## Claude Code
@@ -121,6 +121,8 @@ The CI host that runs the repository's two workflows.
 - **Used for** — the devbook check on a change to the devbook folders, in
   `.github/workflows/devbook-meta.yml`. `.github/workflows/auto-merge.yml` merges a pull
   request marked ready once its other checks finish green.
+- **Planned** — the build, nightly, and release runs of
+  [Build and Release](../arc42/07-deployment-view.md#build-and-release).
 
 ## Dependabot
 
@@ -135,3 +137,64 @@ GitHub's dependency updater, configured in `.github/dependabot.yml`.
 - **Used for** — one grouped minor-and-patch pull request a week per ecosystem: the
   workflows' actions and the npm manifest under `.devbook/_tools/scenarios/`. Majors stay
   with the package-update schedule.
+
+## Aspire
+
+```meta
+rating: candidate
+type: framework
+version: "17"
+depends-on: [".devbook/tech/shared.md#net"]
+related: [.devbook/arc42/adr/0006-orchestration.md]
+```
+
+- **Used for** — starting the application, its stand-ins, and the dashboard, in development only.
+- **Why** — one command starts everything, per [Orchestration](../arc42/adr/0006-orchestration.md).
+
+## Aspire.Hosting.Maui
+
+```meta
+rating: candidate
+type: package
+depends-on: [".devbook/tech/tooling.md#aspire", ".devbook/tech/desktop.md#net-maui"]
+related: [.devbook/arc42/adr/0006-orchestration.md]
+```
+
+- **Used for** — starting the Windows application from the AppHost. The package is a preview.
+- **Why** — it is Aspire's own way to run a MAUI application.
+
+## NuGet
+
+```meta
+rating: candidate
+type: tool
+depends-on: [".devbook/tech/shared.md#net"]
+related: [.devbook/arc42/adr/0007-package-management.md]
+```
+
+- **Used for** — packages with central versions, lock files, and a minimum publish age.
+- **Why** — each rule is set out in [Package Management](../arc42/adr/0007-package-management.md).
+
+## JSdotNet.Generators.C4
+
+```meta
+rating: candidate
+type: tool
+depends-on: [".devbook/tech/shared.md#net"]
+related: [.devbook/arc42/05-building-block-view.md#generated-model]
+```
+
+- **Used for** — writing the container, component, and code levels of the C4 model from the code.
+- **Why** — a drawn model drifts from the code without a warning.
+
+## CodeQL
+
+```meta
+rating: candidate
+type: tool
+depends-on: [".devbook/tech/tooling.md#github-actions"]
+related: [.devbook/arc42/07-deployment-view.md#build-and-release]
+```
+
+- **Used for** — a nightly security scan of the code.
+- **Why** — GitHub offers it free for a public repository.
