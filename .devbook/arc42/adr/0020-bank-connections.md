@@ -1,8 +1,8 @@
 # Bank Connections
 
 ```meta
-date: 2026-12-23
-related: [.devbook/arc42/05-building-block-view.md#integration-seam, .devbook/arc42/08-crosscutting-concepts.md#external-integration, .devbook/arc42/08-crosscutting-concepts.md#privacy-and-security, .devbook/arc42/adr/0004-modularity.md, .devbook/arc42/11-risks-and-technical-debt.md#open-questions, .devbook/domain/banking/context.md, .devbook/domain/banking/domain.bank-connection.md#bank-connection, .devbook/domain/banking/domain.transaction-import.md#transaction-import]
+date: 2026-12-24
+related: [.devbook/arc42/05-building-block-view.md#integration-seam, .devbook/arc42/08-crosscutting-concepts.md#external-integration, .devbook/arc42/08-crosscutting-concepts.md#privacy-and-security, .devbook/arc42/adr/0004-solution-structure.md, .devbook/arc42/11-risks-and-technical-debt.md#open-questions, .devbook/domain/banking/context.md, .devbook/domain/banking/domain.bank-connection.md#bank-connection, .devbook/domain/banking/domain.transaction-import.md#transaction-import]
 c4: [finance.app.bunqadapter, finance.app.csvadapter, bunqapi, regiobank]
 c4-touches: [finance.app.banking]
 ```
@@ -19,6 +19,14 @@ outside the replicated data folder.
 | Source | `https://api.bunq.com/v1/`, read-only calls | A CSV file the person exports at the bank |
 | Trigger | The person starts an import | The person picks a file |
 | Secrets | API key, RSA key pair, and tokens, per PC, protected by Windows | None |
+
+## Compared with the Default
+
+```meta
+```
+
+The organization has no default for this concern, so the record is Finance's own. It is numbered after
+the defaults.
 
 ## Why
 
@@ -91,7 +99,7 @@ outside the replicated data folder.
 ```meta
 ```
 
-- Finance makes its first outbound call to a bank. [The storage record](0002-storage.md)
+- Finance makes its first outbound call to a bank. [The persistence record](0005-persistence.md)
   limits its own promise to storage.
 - The person sets bunq up once per PC: create a wildcard API key and enter it. A new PC
   repeats the setup.
@@ -112,5 +120,6 @@ outside the replicated data folder.
 
 | Date | Change | Why |
 | --- | --- | --- |
-| 2026-12-23 | Proposed: the adapters are folders of `Finance.Banking`, and the setup calls are never retried automatically. | One project per module, per [Modularity](0004-modularity.md), and bunq's low limit on setup calls. |
+| 2026-12-24 | Renumbered from 0012. | The numbers up to 0019 follow the organization's records. |
+| 2026-12-23 | Proposed: the adapters are folders of `Finance.Banking`, and the setup calls are never retried automatically. | One project per module, per [Solution Structure](0004-solution-structure.md), and bunq's low limit on setup calls. |
 | 2026-12-21 | Proposed: bunq through its REST API with a wildcard personal API key, fetched on the person's command, secrets per PC under DPAPI; RegioBank through a CSV file the person picks. | The owner chose bunq's API and RegioBank's CSV as the first sources for the new Banking context. |

@@ -33,7 +33,7 @@ Enforced at: Import()
 
 ```meta
 type: invariant
-related: [.devbook/arc42/adr/0003-error-handling.md]
+related: [.devbook/arc42/adr/0007-application-layer.md]
 ```
 
 An import whose file cannot be read as the platform's export leaves the imported value as it

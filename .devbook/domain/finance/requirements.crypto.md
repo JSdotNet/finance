@@ -190,7 +190,7 @@ Proved by: scenarios.md#the-failed-refresh-is-named-and-nothing-changed
 
 ```meta
 type: requirement
-related: [.devbook/domain/finance/features.crypto.md#price-refresh, .devbook/design/interaction-guidelines.md#error-states, .devbook/arc42/adr/0003-error-handling.md]
+related: [.devbook/domain/finance/features.crypto.md#price-refresh, .devbook/design/interaction-guidelines.md#error-states, .devbook/arc42/adr/0007-application-layer.md]
 ```
 
 The system SHALL say in an error on Crypto that the prices could not be refreshed, what failed, the day of the last entry, and that nothing was changed.

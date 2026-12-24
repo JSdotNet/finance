@@ -122,7 +122,7 @@ The CI host that runs the repository's two workflows.
   `.github/workflows/devbook-meta.yml`. `.github/workflows/auto-merge.yml` merges a pull
   request marked ready once its other checks finish green.
 - **Planned** — the build, nightly, and release runs of
-  [Build and Release](../arc42/07-deployment-view.md#build-and-release).
+  [CI/CD Pipeline](../arc42/building-blocks/ci-cd-pipeline.md).
 
 ## Dependabot
 
@@ -138,18 +138,30 @@ GitHub's dependency updater, configured in `.github/dependabot.yml`.
   workflows' actions and the npm manifest under `.devbook/_tools/scenarios/`. Majors stay
   with the package-update schedule.
 
+## CodeQL
+
+```meta
+rating: candidate
+type: tool
+depends-on: [".devbook/tech/tooling.md#github-actions"]
+related: [.devbook/arc42/building-blocks/ci-cd-pipeline.md]
+```
+
+- **Used for** — a security scan of the code on every pull request.
+- **Why** — GitHub offers it free for a public repository.
+
 ## Aspire
 
 ```meta
 rating: candidate
 type: framework
-version: "17"
+version: "17.0.0"
 depends-on: [".devbook/tech/shared.md#net"]
-related: [.devbook/arc42/adr/0006-orchestration.md]
+related: [.devbook/arc42/adr/0003-aspire-configuration-and-infrastructure.md]
 ```
 
 - **Used for** — starting the application, its stand-ins, and the dashboard, in development only.
-- **Why** — one command starts everything, per [Orchestration](../arc42/adr/0006-orchestration.md).
+- **Why** — one command starts everything, per [Aspire](../arc42/adr/0003-aspire-configuration-and-infrastructure.md).
 
 ## Aspire.Hosting.Maui
 
@@ -157,7 +169,7 @@ related: [.devbook/arc42/adr/0006-orchestration.md]
 rating: candidate
 type: package
 depends-on: [".devbook/tech/tooling.md#aspire", ".devbook/tech/desktop.md#net-maui"]
-related: [.devbook/arc42/adr/0006-orchestration.md]
+related: [.devbook/arc42/adr/0003-aspire-configuration-and-infrastructure.md]
 ```
 
 - **Used for** — starting the Windows application from the AppHost. The package is a preview.
@@ -169,32 +181,48 @@ related: [.devbook/arc42/adr/0006-orchestration.md]
 rating: candidate
 type: tool
 depends-on: [".devbook/tech/shared.md#net"]
-related: [.devbook/arc42/adr/0007-package-management.md]
+related: [.devbook/arc42/adr/0002-package-management.md]
 ```
 
 - **Used for** — packages with central versions, lock files, and a minimum publish age.
-- **Why** — each rule is set out in [Package Management](../arc42/adr/0007-package-management.md).
+- **Why** — each rule is set out in [Package Management](../arc42/adr/0002-package-management.md).
+
+## PowerShell
+
+```meta
+rating: candidate
+type: language
+version: "7"
+related: [.devbook/arc42/adr/0015-scripts.md]
+alternatives: ["Bash", "Python"]
+```
+
+- **Used for** — scripts that only run commands.
+- **Why** — it runs the same on a PC and in CI, per [Scripts](../arc42/adr/0015-scripts.md).
+
+## Application Insights
+
+```meta
+rating: candidate
+type: service
+depends-on: [".devbook/tech/shared.md#opentelemetry"]
+related: [.devbook/arc42/adr/0012-observability.md]
+```
+
+Finance exports to it through the package `Azure.Monitor.OpenTelemetry.Exporter`.
+
+- **Used for** — faults of the installed application, only after the user switches it on.
+- **Why** — it takes OpenTelemetry signals, and an allow-list keeps financial data out, per
+  [Observability](../arc42/adr/0012-observability.md#what-may-leave-the-pc).
 
 ## JSdotNet.Generators.C4
 
 ```meta
 rating: candidate
 type: tool
-depends-on: [".devbook/tech/shared.md#net"]
-related: [.devbook/arc42/05-building-block-view.md#generated-model]
+depends-on: [".devbook/tech/tooling.md#aspire", ".devbook/tech/shared.md#structurizr-dsl"]
+related: [.devbook/arc42/adr/0019-generated-c4-model.md, .devbook/arc42/building-blocks/c4-generator.md, .devbook/arc42/05-building-block-view.md#generated-model]
 ```
 
 - **Used for** — writing the container, component, and code levels of the C4 model from the code.
 - **Why** — a drawn model drifts from the code without a warning.
-
-## CodeQL
-
-```meta
-rating: candidate
-type: tool
-depends-on: [".devbook/tech/tooling.md#github-actions"]
-related: [.devbook/arc42/07-deployment-view.md#build-and-release]
-```
-
-- **Used for** — a nightly security scan of the code.
-- **Why** — GitHub offers it free for a public repository.

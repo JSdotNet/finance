@@ -4,7 +4,7 @@
 index: root
 type: context
 c4: [finance.app]
-related: [.devbook/domain/banking/domain.md, .devbook/domain/finance/context.md, .devbook/domain/budgeting/context.md, .devbook/arc42/05-building-block-view.md#integration-seam, .devbook/arc42/08-crosscutting-concepts.md#external-integration, .devbook/arc42/adr/0004-modularity.md]
+related: [.devbook/domain/banking/domain.md, .devbook/domain/finance/context.md, .devbook/domain/budgeting/context.md, .devbook/arc42/05-building-block-view.md#integration-seam, .devbook/arc42/08-crosscutting-concepts.md#external-integration, .devbook/arc42/adr/0004-solution-structure.md]
 demo: [.devbook/design/finance-app.demo.html#overview/import]
 ```
 
@@ -33,7 +33,7 @@ money.
 | The months, and every figure built on the transactions | [Finance](../finance/context.md) |
 | Subscriptions and loans, and which of them a payment belongs to | [Finance](../finance/context.md) |
 | How the API of a bank is reached, and where its credentials are kept | arc42, at the [Integration Seam](../../arc42/05-building-block-view.md#integration-seam) |
-| Where the code of a second bounded context lives | arc42, in [Modularity](../../arc42/adr/0004-modularity.md) |
+| Where the code of a second bounded context lives | arc42, in [Solution Structure](../../arc42/adr/0004-solution-structure.md) |
 | Paying, transferring, and trading | Nobody. Banking reads and never acts at the bank. |
 
 **Published language**

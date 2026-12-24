@@ -32,7 +32,7 @@ The architecture has to deliver five things:
 | Own the data locally | The records are plain JSON files the user can see, back up, and keep without Finance. |
 | Keep a copy off the PC | OneDrive backs up the data folder. One PC uses that folder, so Finance synchronises nothing. |
 | Read outside sources on request | An adapter per source fetches bank lines, crypto prices, or index figures. An outage never blocks local work. |
-| Import and budget through an AI agent | The running application is an [MCP server](adr/0015-mcp-server.md) for agents on the same PC. |
+| Import and budget through an AI agent | The running application is an [MCP server](adr/0016-setting-up-mcp.md) for agents on the same PC. |
 
 [05. Building Block View](05-building-block-view.md#integration-seam) shows where each outside
 source attaches.
