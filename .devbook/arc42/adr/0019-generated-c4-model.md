@@ -8,17 +8,6 @@ related: [.devbook/arc42/05-building-block-view.md#generated-model, .devbook/arc
 A person writes only the system context of the C4 model. The containers, components, and code levels
 are generated from the code.
 
-## Compared with the Default
-
-```meta
-```
-
-Taken over from the organization's [0019: Generated C4 Model](https://github.com/JSdotNet/app-defaults/blob/main/defaults/arc42/adr/0019-generated-c4-model.md) as written, with two additions:
-
-- Until the first projects exist, the lower levels in `workspace.dsl` are drawn by hand. The pull
-  request that adds those projects replaces them.
-- The runtime and deployment views stay hand-written, because the generator does not cover them.
-
 ## Why
 
 ```meta
@@ -45,8 +34,23 @@ Taken over from the organization's [0019: Generated C4 Model](https://github.com
 ```
 
 - The container map, each `<Description>`, and `<C4Tags>` are upkeep that a hand-drawn model skips.
-- Generating needs a restored solution, and the container level needs the Aspire CLI too.
-- A record that an aggregate holds counts as a value object, even one that only carries data.
+- Generating needs a restored solution, and the container level starts the AppHost and needs the Aspire
+  CLI too.
+- A record that an aggregate holds counts as a value object, even one that only carries data. A record
+  that nothing holds appears in no diagram.
+
+## Where Finance Differs
+
+```meta
+```
+
+Parts of the pattern that Finance changes or leaves out:
+
+| Part of the pattern | In Finance | Why |
+| --- | --- | --- |
+| The levels below the system context are generated from the start | They are drawn by hand until the first projects exist, and the pull request that adds those replaces them | There is no code to read yet. |
+| The generated levels cover the architecture | The runtime and deployment views stay hand-written | The generator does not cover them. |
+| `aspire-map.json` covers every container | The data folder stays in the hand-written workspace | It is no AppHost resource. |
 
 ## How to Apply
 
@@ -62,10 +66,20 @@ Taken over from the organization's [0019: Generated C4 Model](https://github.com
 
 - Each repository recipe at `.agents/skills/c4-<level>.md` names the skill of the same name. None of
   the three exists yet; they come with the first project.
-- CI runs the component and code levels with `--check`. The container level starts the AppHost, so it
-  runs with devbook's `c4-update` instead.
+- Each skill runs the tool through `dnx`: `dnx JSdotNet.Generators.C4 --yes -- <level>`. The skills come
+  with the `app-defaults` plugin, so a session that generates needs that plugin.
+- A line in a skill's report is a decision for a person. The answer goes into the code or a chapter,
+  never into a generated file.
+- CI runs the component and code levels with `--check`, which fails a pull request whose generated file
+  is out of date. The container level starts the AppHost, so it runs with
+  devbook's `c4-update` instead.
 - What Finance writes down for the tool is in
   [C4 Generator](../building-blocks/c4-generator.md).
+
+### Further Reading
+
+- [The C4 model](https://c4model.com/)
+- [Structurizr DSL](https://docs.structurizr.com/dsl)
 
 ## History
 
@@ -74,4 +88,5 @@ Taken over from the organization's [0019: Generated C4 Model](https://github.com
 
 | Date | Change | Why |
 | --- | --- | --- |
+| 2026-12-24 | The full text of the decision moves into this record. | The owner wants this repository to hold its decisions itself, with no reference to another one for them. |
 | 2026-12-24 | A record of its own, with the number and structure of the organization's record 0019. | The choice sat in chapter 05 only. The owner wants the records in line with the app defaults. |

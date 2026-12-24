@@ -11,6 +11,8 @@ chapter per technology. The stack is .NET 11 with Aspire 17 orchestration, per
 [the Aspire record](../arc42/adr/0003-aspire-configuration-and-infrastructure.md). The stack's chapters come from the
 decision records, because no project exists yet. Once one does,
 `.devbook/_tools/devbook-tech/dotnet-packages.mjs` reads the real packages and their versions.
+Everything the application itself will use is a `candidate` until then. Some tools in `tooling.md` are
+further along.
 
 ## Layers
 
@@ -24,26 +26,18 @@ decision records, because no project exists yet. Once one does,
 
 A layer file is created when it has a chapter to hold.
 
-## Compared with the Defaults
+## Left Out
 
-The layers and versions follow the organization's
-[default technology graph](https://github.com/JSdotNet/app-defaults/blob/main/defaults/tech/technology-graph.md),
-read on 2026-12-24.
+The technologies below are common for this kind of stack, and Finance does not use them:
 
-| Difference | What | Why |
-| --- | --- | --- |
-| Rating | `candidate`, where the defaults say `adopted` | No code here has used any of it yet |
-| Left out | Entity Framework Core, `JSdotNet.UnitOfWork`, Testcontainers | Files replace the database, per [Persistence](../arc42/adr/0005-persistence.md) |
-| Left out | Minimal APIs, Scalar, Kiota, OpenAPI, SignalR | Finance has no HTTP API |
-| Left out | OpenID Connect, the JWT handlers | Finance has no sign-in, per [Security](../arc42/adr/0011-security.md) |
-| Left out | Container Apps, Blob Storage, Azure.Identity, service discovery | Finance deploys no service |
-| Left out | The AI agent packages | Finance runs no agent of its own |
-| Left out | The entries on `hold` | Finance never used them |
-| Changed | Azure Monitor becomes Application Insights only | It is an opt-in, with no alert rules |
-| Added | JSON, Windows Data Protection API, bunq API, CBS Open Data | Storage and sources of its own |
-| Added | WebView2, QuickGrid, Apache ECharts, MSIX | The Windows application and its package |
-| Added | AwesomeAssertions | The defaults name no assertion library |
-| Added | NuGet, and the AI tooling | Already recorded here |
+| Technology | Why |
+| --- | --- |
+| Entity Framework Core, `JSdotNet.UnitOfWork`, Testcontainers | Files replace the database, per [Persistence](../arc42/adr/0005-persistence.md) |
+| Minimal APIs, Scalar, Kiota, OpenAPI, SignalR | Finance has no HTTP API |
+| OpenID Connect, the JWT handlers | Finance has no sign-in, per [Security](../arc42/adr/0011-security.md) |
+| Container Apps, Blob Storage, Azure.Identity, service discovery | Finance deploys no service |
+| Azure Monitor alert rules | Application Insights is an opt-in, and the one user sees a failure |
+| Microsoft.Extensions.AI, Microsoft Agent Framework | Finance runs no agent of its own |
 
 Blazor and MAUI share one layer file, `desktop.md`, because Finance has no web host.
 
@@ -163,7 +157,7 @@ OpenSpec CLI, Playwright CLI, and PowerShell stand alone.
 
 - `.mcp.json` declares one MCP server that no chapter registers: Microsoft Learn. Whether it is
   in use is not yet recorded.
-- The versions come from the defaults. The first project pins the real ones.
+- The versions are starting points that no project has used yet. The first project pins the real ones.
 
 ## Status ladder
 

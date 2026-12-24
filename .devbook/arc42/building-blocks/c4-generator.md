@@ -8,16 +8,6 @@ related: [.devbook/arc42/adr/0019-generated-c4-model.md, .devbook/arc42/05-build
 `JSdotNet.Generators.C4` is the tool that writes the container, component, and code levels of
 Finance's C4 model from its code.
 
-## Compared with the Default
-
-```meta
-```
-
-Adapted from the organization's [building block](https://github.com/JSdotNet/app-defaults/blob/main/defaults/arc42/building-blocks/c4-generator.md). The tool is used as written. Only Finance's input differs:
-
-- The container map has one application and no Api, database, or migration runner.
-- The data folder is no AppHost resource, so it stays in the hand-written workspace.
-
 ## Interfaces
 
 ```meta
@@ -39,15 +29,25 @@ Adapted from the organization's [building block](https://github.com/JSdotNet/app
 The `c4-containers`, `c4-components`, and `c4-code` skills run the tool through `dnx`, so Finance
 installs nothing. Finance keeps these up to date for it:
 
-- a `<Description>` on every production project except a `Contracts` project
-- `<C4Tags>` on each module's main project
-- the `c4` and `code` fields of each context's `context.md` and of each building block
-- the aliases of every aggregate, entity, and value object in `domain/`
+- **The projects.** Every production project except a `Contracts` project has a one-line `<Description>`.
+  Each module's main project also names its subdomain class in `<C4Tags>`: `Core`, `Supporting`, or
+  `Generic`.
+- **The chapters.** Each context's `context.md` names its component in `c4` and its source folders in
+  `code`. Each building block does the same in its own chapter.
+- **The aliases.** Every aggregate, entity, and value object is named in the `aliases` of a chapter in
+  `domain/`. The `c4-code` report lists one that is not.
+- **The markers.** The base types of `JSdotNet.Domain` carry `IAggregateRoot`, `IEntity`, and
+  `IDomainEvent`, which the tool looks for by name. A value object has no marker. The tool draws a
+  `record` as one when an aggregate or entity holds it.
+
+A line in a skill's report is a decision for a person in one of these inputs. Nobody edits a generated
+file.
 
 ### The Container Map
 
-`.devbook/arc42/c4/aspire-map.json` maps each AppHost resource to its container. It comes with the
-first projects:
+`.devbook/arc42/c4/aspire-map.json` maps each AppHost resource to its container. It is the only
+hand-written input of the container level. Resources that share an `element` become one container, and
+`drop` leaves resources out. The file comes with the first projects:
 
 ```json
 {
@@ -72,3 +72,15 @@ first projects:
 | Uses it | [CI/CD Pipeline](ci-cd-pipeline.md) | `--check` on the component and code levels |
 | It needs | [The AppHost](../adr/0003-aspire-configuration-and-infrastructure.md#apphost) | A run, for the container level |
 | It needs | [Domain Rules](domain-rules.md) | The base types, for the code level |
+
+## Where Finance Differs
+
+```meta
+```
+
+Parts of the pattern that Finance changes or leaves out:
+
+| Part of the pattern | In Finance | Why |
+| --- | --- | --- |
+| The map covers an API, a database, and a migration runner | One application and the stand-ins | Finance has none of them. |
+| Every container comes from the map | The data folder stays in the hand-written workspace | It is no AppHost resource. |

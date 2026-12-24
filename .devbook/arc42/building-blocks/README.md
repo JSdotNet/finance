@@ -5,8 +5,9 @@ index: root
 related: [.devbook/arc42/05-building-block-view.md, .devbook/arc42/09-architecture-decisions.md]
 ```
 
-The parts Finance takes whole from the organization's app defaults instead of writing itself. No code
-exists yet, so nothing is wired up.
+The parts Finance takes whole instead of writing itself: the `JSdotNet.*` packages, a tool, and the
+workflows. No code exists yet, so nothing is wired up. Each block says where Finance differs from the
+usual pattern.
 
 | Block | Comes as | Gives Finance |
 | --- | --- | --- |
@@ -17,17 +18,12 @@ exists yet, so nothing is wired up.
 | [C4 Generator](c4-generator.md) | `JSdotNet.Generators.C4` | The lower levels of the C4 model, from the code |
 | [CI/CD Pipeline](ci-cd-pipeline.md) | GitHub Actions workflows | The way from a change to a release |
 
-## Compared with the Default
+## Left Out
 
 ```meta
 ```
 
-The organization has eight blocks. Finance leaves two out:
-
-- **Unit of Work and Outbox:** `JSdotNet.UnitOfWork` builds on EF Core. `Finance.Core` holds a file
-  unit of work instead, per [Persistence](../adr/0005-persistence.md#unit-of-work). Finance needs no
-  outbox.
-- **Aspire Hosting:** `JSdotNet.Aspire.Hosting` sets up databases, monitoring, and health checks.
-  Finance has none of them.
-
-Each block says what else differs.
+| Block | Gives | Why Finance leaves it out |
+| --- | --- | --- |
+| Unit of Work and Outbox, `JSdotNet.UnitOfWork` | A database transaction per command, and events that survive a crash | It builds on EF Core. `Finance.Core` holds a [file unit of work](../adr/0005-persistence.md#unit-of-work), and nothing needs an outbox. |
+| Aspire Hosting, `JSdotNet.Aspire.Hosting` | Databases, monitoring, and health checks in the AppHost | Finance has none of them. |

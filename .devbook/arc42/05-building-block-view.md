@@ -40,9 +40,9 @@ reverse, so the file format can change without touching a rule.
 related: [.devbook/arc42/building-blocks/README.md, .devbook/arc42/adr/0007-application-layer.md, .devbook/arc42/adr/0006-domain-layer.md]
 ```
 
-![Building blocks from the app defaults](c4:building-blocks)
+![Building blocks Finance takes whole](c4:building-blocks)
 
-Finance takes these packages whole from the organization's app defaults. The
+Finance takes these `JSdotNet.*` packages whole. The
 [building block index](building-blocks/README.md) says what each one gives, and which two Finance
 leaves out. Two more blocks run at development time:
 [C4 Generator](building-blocks/c4-generator.md) and
@@ -66,8 +66,8 @@ related: [.devbook/arc42/adr/README.md]
 | ServiceDefaults | Telemetry and HTTP resilience | [0012 ServiceDefaults](adr/0012-observability.md#servicedefaults) |
 | Test harness | Fake adapters and stand-ins for the online sources | [0014 Test Harness](adr/0014-testing.md#test-harness) |
 
-Compared with the default list, the Api, the outbox, notifications, and file storage are left out.
-The change notices and the tools have a row of their own.
+Finance has no HTTP API, outbox, notifications to a person, or storage for uploaded files. No use case
+needs one.
 
 ## Development Harness
 
