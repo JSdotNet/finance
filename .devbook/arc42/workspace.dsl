@@ -156,7 +156,7 @@ workspace "finance" {
         }
 
         component finance.app building-blocks {
-            title "Building blocks from the app defaults"
+            title "Building blocks Finance takes whole"
             include finance.app.ui finance.app.personal finance.app.banking finance.app.budgeting finance.app.core finance.app.pipeline finance.app.validation finance.app.rules finance.app.results
             autolayout tb
         }

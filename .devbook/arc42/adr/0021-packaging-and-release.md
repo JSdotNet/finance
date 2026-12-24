@@ -17,14 +17,6 @@ Installer file, the same way Backlog does. A debug build stays unpackaged.
 | Signing | A self-signed certificate, which the user trusts once per PC |
 | Local application data | Not redirected: the package opts out of Windows' file virtualization |
 
-## Compared with the Default
-
-```meta
-```
-
-The organization has no default for this concern, so the record is Finance's own. It is numbered after
-the defaults.
-
 ## Why
 
 ```meta
@@ -69,5 +61,6 @@ the defaults.
 
 | Date | Change | Why |
 | --- | --- | --- |
+| 2026-12-24 | Drops the section that compared this record with a default. | The owner wants this repository to hold its decisions itself, with no reference to another one for them. |
 | 2026-12-24 | Renumbered from 0016. | The numbers up to 0019 follow the organization's records. |
 | 2026-12-23 | Proposed: a signed MSIX from GitHub Releases, updated through App Installer. | The owner chose the same setup as Backlog. |

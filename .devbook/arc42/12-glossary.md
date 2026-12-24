@@ -20,7 +20,7 @@ repeat it. Below are only the architecture terms the arc42 chapters use.
 | Unit of work | The files one command changes, saved together: all of them or none. |
 | Commit marker | The file that lists a save's temporary files. Once it exists, the save counts. |
 | Module | The projects of one bounded context: its main project and its `.Contracts`. |
-| Building block | A part Finance takes whole from the organization's app defaults, such as a package. |
+| Building block | A part Finance takes whole instead of writing it, such as a package. |
 | Handler | The code that runs one use case, for a screen or an MCP tool. |
 | Schema version | The `schemaVersion` number in every data file, which tells Finance how to read and migrate it. |
 | Conflict copy | A second copy of a file that OneDrive creates when two PCs changed it before syncing. Finance supports one PC, so none should appear. |

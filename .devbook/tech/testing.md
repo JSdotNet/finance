@@ -20,7 +20,8 @@ alternatives: ["NUnit", "MSTest"]
 ```
 
 - **Used for** — every test, on Microsoft Testing Platform.
-- **Why** — the organization's testing record names it.
+- **Why** — one framework and one runner cover every test, per
+  [Testing](../arc42/adr/0014-testing.md).
 
 ## NSubstitute
 
@@ -73,7 +74,7 @@ alternatives: ["FluentAssertions 8"]
 ```
 
 - **Used for** — assertions that read as a sentence.
-- **Why** — it stays under the Apache licence. The defaults name no assertion library.
+- **Why** — it stays under the Apache licence, and an assertion then reads as a sentence.
 
 ## FakeTimeProvider
 

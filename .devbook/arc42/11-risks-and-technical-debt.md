@@ -16,7 +16,7 @@ related: [.devbook/arc42/adr/0005-persistence.md, .devbook/arc42/adr/0006-domain
 | R3 | The records grow beyond what loading everything at start handles comfortably. | Measure against Q6 in [10](10-quality-requirements.md#quality-scenarios). The file split of [Persistence](adr/0005-persistence.md) allows loading older months later. |
 | R4 | Financial data sits unencrypted in OneDrive. Anyone with access to either account can read it. | Accepted for now. Revisit if the data or the threat changes. |
 | R5 | MAUI Blazor Hybrid adds tooling weight, and Playwright's CDP attach to WebView2 may prove brittle. | [The spike](adr/0014-testing.md#end-to-end-spike) tests this first. `Finance.App.Web` is the fallback. |
-| R6 | Immutable aggregates follow an organization record that is still a proposal. | Judge the trial after the first journey, per [Domain Layer](adr/0006-domain-layer.md#proposed). |
+| R6 | Immutable aggregates are still a proposal, on trial in Finance. | Judge the trial after the first journey, per [Domain Layer](adr/0006-domain-layer.md#proposed). |
 | R7 | An agent acts on text it reads, such as a payment description, and changes the budget. | No tool returns a bank line, and every change needs the user's confirmation. |
 | R8 | `Aspire.Hosting.Maui` is in preview and may change or stop. | Only development depends on it. |
 

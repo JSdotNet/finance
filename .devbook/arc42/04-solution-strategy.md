@@ -14,7 +14,7 @@ goal it serves and links the record that carries its reasons.
 | One module per bounded context, with a UI-free model | Testability, durability | [Solution Structure](adr/0004-solution-structure.md) |
 | One handler per use case, for screens and agents alike | Testability, durability | [Application Layer](adr/0007-application-layer.md) |
 | Immutable aggregates, as a trial | Durability, testability | [Domain Layer](adr/0006-domain-layer.md) |
-| Shared building blocks from the organization | Testability, low cost | [Building blocks](building-blocks/README.md) |
+| Building blocks taken whole | Testability, low cost | [Building blocks](building-blocks/README.md) |
 | Signed packages from GitHub Releases | Low cost | [Packaging and Release](adr/0021-packaging-and-release.md) |
 | Aspire and Playwright for development | Testability | [07. Deployment View](07-deployment-view.md#development) |
 

@@ -5,10 +5,9 @@ index: root
 related: [.devbook/arc42/09-architecture-decisions.md]
 ```
 
-One record per concern. The numbers up to 0019 are those of the organization's
-[app defaults](https://github.com/JSdotNet/app-defaults/blob/main/defaults/arc42/09-architecture-decisions.md),
-and Finance's own concerns follow from 0020. Each record says what it changed compared with its
-default. A new decision on a concern changes its record and adds a row to the record's history.
+One record per concern, complete in itself. Finance's own concerns follow from 0020. Each record says
+where Finance differs from the usual pattern. A new decision on a concern changes its record and adds a
+row to the record's history.
 
 | ADR | Concern | Standing choice | Status |
 | --- | --- | --- | --- |
@@ -19,9 +18,7 @@ default. A new decision on a concern changes its record and adds a row to the re
 | [0004](0004-solution-structure.md) | Solution Structure | A modular monolith with one file per use case and a `.Contracts` project per module | accepted |
 | **Persistence to frontend** | | | |
 | [0005](0005-persistence.md) | Persistence | JSON files in a OneDrive folder, saved as one unit per command | accepted |
-| [0005a](0005-persistence.md#proposed) | Shared Transaction Across Modules | A step across modules shares one file save | proposed |
 | [0006](0006-domain-layer.md) | Domain Layer | Rich aggregates, with named rules for what refuses a change | accepted |
-| [0006a](0006-domain-layer.md#proposed) | Immutable Domain Layer | A behaviour returns the next state of an immutable aggregate; on trial | proposed |
 | [0007](0007-application-layer.md) | Application Layer | One handler per use case in a pipeline, returning a `Result<T>` union | accepted |
 | [0008](0008-messaging.md) | Messaging | In-process change notices after a save; no outbox and no integration events | accepted |
 | [0010](0010-frontend.md) | Frontend | Blazor components in one MAUI Blazor Hybrid application, styled by design tokens | accepted |
@@ -38,9 +35,12 @@ default. A new decision on a concern changes its record and adds a row to the re
 | [0020](0020-bank-connections.md) | Bank Connections | bunq through its API with a personal key, RegioBank through a CSV file | accepted |
 | [0021](0021-packaging-and-release.md) | Packaging and Release | A signed MSIX from GitHub Releases, updated through App Installer | accepted |
 
-A number with a letter is a proposal beside the standing choice. It sits in that record's `Proposed`
-section, because a record's file name takes four digits only.
+A proposal beside a standing choice sits in the `Proposed` section of that record:
 
-Three numbers have no record. 0009 (HTTP API) and 0017 (Agents in Applications) are skipped, for the
-reasons in [chapter 09](../09-architecture-decisions.md#compared-with-the-defaults). The
-organization does not use 0018.
+| Proposal | In | What it changes |
+| --- | --- | --- |
+| [Shared Save Across Modules](0005-persistence.md#proposed) | 0005 | A step across modules shares one file save |
+| [Immutable Domain Layer](0006-domain-layer.md#proposed) | 0006 | A behaviour returns the next state of an immutable aggregate; on trial |
+
+The numbers 0009, 0017, and 0018 have no record.
+[Chapter 09](../09-architecture-decisions.md#concerns-without-a-record) says why.
