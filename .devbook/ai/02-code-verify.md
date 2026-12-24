@@ -207,16 +207,17 @@ rating: adopted
 type: guardrail
 stage: [verify]
 evidence: recorded
-date: 2026-12-01
+date: 2026-12-24
 ```
 
-No flow marks a pull request ready until the maintainer has approved the change. A second gate
-in `.devbook/config.json`, before `phase-create-pr`, holds every change until the maintainer
-asks for it to be pushed and opened.
+No flow marks a pull request ready until the maintainer has approved the change. The run may push
+its own branch and open a draft before it asks. `autonomy.ceiling` in `.devbook/config.json` is
+`manual`, so no agent answers for the maintainer, for queued work either.
 
 - **Used for** — every flow run here.
 - **Adopted by** — the maintainer. Attended runs were approved at the gate (#11, #17, #27, #28).
   Every unattended plan entry parked there with approval pending and opened a draft in its
   place (#12, #18 to #23, #30, #31, #36, #39).
-- **Evidence** — the pull requests above. None was self-approved.
+- **Evidence** — the pull requests above. None was self-approved. They ran with a second gate before
+  `phase-create-pr`, which was removed on 2026-12-24 because it asked the same question again.
 - **Limits** — a gate needs a person, so no schedule runs a flow.
