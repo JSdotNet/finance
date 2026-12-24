@@ -21,9 +21,9 @@ narrowest way that shows it — one request, one click, one command — and note
 
 | Signal | Where |
 | --- | --- |
-| Structured logs and traces | The Aspire dashboard `run` reports, or the Aspire MCP tools when the tool list has them |
-| Browser console and network | The browser tool's console and request tools |
-| Process output | The terminal `run` left running |
+| Structured logs and traces | `aspire otel logs` and `aspire otel traces`, with `aspire describe` for resource state; the dashboard `run` reports shows the same |
+| Browser console and network | `playwright-cli console` and `playwright-cli requests` |
+| Process output | `aspire logs <resource>`, or the terminal `run` left running |
 
 Read the window around the reproduction, not the whole log. Follow one request's trace end to
 end before reading a second. Quote the line or span that points at the cause.

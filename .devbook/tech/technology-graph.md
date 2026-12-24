@@ -110,9 +110,8 @@ OpenSpec CLI and Playwright CLI stand alone.
 
 ## Open questions
 
-- `.mcp.json` declares three MCP servers that no chapter registers: Microsoft Learn, the Aspire
-  CLI, and Playwright MCP. Whether each is in use, and whether Playwright MCP replaces
-  or sits beside Playwright CLI, is not yet recorded.
+- `.mcp.json` declares one MCP server that no chapter registers: Microsoft Learn. Whether it is
+  in use is not yet recorded.
 - The `JSdotNet.*` chapters carry no version. The first project pins them.
 
 ## Status ladder
