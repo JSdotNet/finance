@@ -4,7 +4,7 @@
 index: root
 type: context
 c4: [finance.app.budgeting]
-related: [.devbook/domain/budgeting/domain.md, .devbook/domain/finance/context.md, .devbook/domain/banking/context.md, .devbook/arc42/05-building-block-view.md, .devbook/arc42/adr/0004-modularity.md]
+related: [.devbook/domain/budgeting/domain.md, .devbook/domain/finance/context.md, .devbook/domain/banking/context.md, .devbook/arc42/05-building-block-view.md, .devbook/arc42/adr/0004-solution-structure.md]
 ```
 
 Budgeting keeps what the person plans to spend in a year. That plan is the budget: a monthly
@@ -25,7 +25,7 @@ plan and records no spending.
 | The months, and what a month really spent | [Finance](../finance/context.md) |
 | The difference between a month and its budget | Finance, in [Month Figures](../finance/domain.month-figures.md#month-figures) |
 | The offer to update the budget when a month closes | Finance, under [Months](../finance/features.months.md#adjust-on-closing) |
-| Where the code of a bounded context lives | arc42, in [Modularity](../../arc42/adr/0004-modularity.md) |
+| Where the code of a bounded context lives | arc42, in [Solution Structure](../../arc42/adr/0004-solution-structure.md) |
 
 **Published language**
 
@@ -72,7 +72,7 @@ No contract is designed yet.
 | [Finance](../finance/context.md) and Banking | Shared Kernel | [Money](../finance/domain.md#money), which all three contexts use for an amount. | In the app, as one shared type. |
 
 Budgeting reaches no source outside the app. Which project holds each side is in
-[Modularity](../../arc42/adr/0004-modularity.md).
+[Solution Structure](../../arc42/adr/0004-solution-structure.md).
 
 ### Inbound dependents (known)
 

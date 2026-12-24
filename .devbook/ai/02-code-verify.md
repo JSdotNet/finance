@@ -159,7 +159,7 @@ stage: [verify]
 substage: [verify/functional-qa]
 evidence: none
 depends-on: [".devbook/tech/tooling.md#playwright-cli", ".devbook/ai/02-code-verify.md#repository-procedures"]
-related: [".devbook/arc42/adr/0006-orchestration.md"]
+related: [".devbook/arc42/adr/0003-aspire-configuration-and-infrastructure.md"]
 date: 2026-12-01
 ```
 

@@ -7,8 +7,8 @@ index: root
 
 This file is the map of everything this repository builds with, and the layer files hold one
 chapter per technology. The stack is .NET 11 with Aspire 17 orchestration, per
-[the runtime record](../arc42/adr/0008-runtime.md) and
-[the orchestration record](../arc42/adr/0006-orchestration.md). The stack's chapters come from the
+[the platform and build record](../arc42/adr/0001-platform-and-build.md) and
+[the Aspire record](../arc42/adr/0003-aspire-configuration-and-infrastructure.md). The stack's chapters come from the
 decision records, because no project exists yet. Once one does,
 `.devbook/_tools/devbook-tech/dotnet-packages.mjs` reads the real packages and their versions.
 
@@ -16,12 +16,36 @@ decision records, because no project exists yet. Once one does,
 
 | File | Covers |
 | --- | --- |
-| `shared.md` | The runtime, the language, and the packages every module builds on |
-| `desktop.md` | The Windows application, its packaging, and the outside services it calls |
+| `shared.md` | The runtime, the language, and the formats every layer uses |
+| `backend.md` | The model, the handlers, and the adapters with the outside services they call |
+| `desktop.md` | The window, the screens, and the installation package |
 | `testing.md` | The one C# test set |
 | `tooling.md` | Development, AI, build, CI/CD, and governance tooling |
 
 A layer file is created when it has a chapter to hold.
+
+## Compared with the Defaults
+
+The layers and versions follow the organization's
+[default technology graph](https://github.com/JSdotNet/app-defaults/blob/main/defaults/tech/technology-graph.md),
+read on 2026-12-24.
+
+| Difference | What | Why |
+| --- | --- | --- |
+| Rating | `candidate`, where the defaults say `adopted` | No code here has used any of it yet |
+| Left out | Entity Framework Core, `JSdotNet.UnitOfWork`, Testcontainers | Files replace the database, per [Persistence](../arc42/adr/0005-persistence.md) |
+| Left out | Minimal APIs, Scalar, Kiota, OpenAPI, SignalR | Finance has no HTTP API |
+| Left out | OpenID Connect, the JWT handlers | Finance has no sign-in, per [Security](../arc42/adr/0011-security.md) |
+| Left out | Container Apps, Blob Storage, Azure.Identity, service discovery | Finance deploys no service |
+| Left out | The AI agent packages | Finance runs no agent of its own |
+| Left out | The entries on `hold` | Finance never used them |
+| Changed | Azure Monitor becomes Application Insights only | It is an opt-in, with no alert rules |
+| Added | JSON, Windows Data Protection API, bunq API, CBS Open Data | Storage and sources of its own |
+| Added | WebView2, QuickGrid, Apache ECharts, MSIX | The Windows application and its package |
+| Added | AwesomeAssertions | The defaults name no assertion library |
+| Added | NuGet, and the AI tooling | Already recorded here |
+
+Blazor and MAUI share one layer file, `desktop.md`, because Finance has no web host.
 
 ## Graph
 
@@ -33,14 +57,31 @@ dashed box belongs to another layer.
 ```mermaid
 graph LR
   csharp["C#"] --> net[".NET"]
-  results["JSdotNet.Results"] --> csharp
-  domain["JSdotNet.Domain"] --> results
-  validation["JSdotNet.Validation"] --> results
-  handlers["JSdotNet.Handlers"] --> results
-  handlers --> validation
   otel["OpenTelemetry"] --> net
   json["JSON"]
+  structurizr["Structurizr DSL"]
 ```
+
+**Backend**
+
+```mermaid
+graph LR
+  handlers["JSdotNet.Handlers"] --> validation["JSdotNet.Validation"]
+  handlers --> results["JSdotNet.Results"]
+  validation --> domain["JSdotNet.Domain"]
+  validation --> mev["Microsoft.Extensions.Validation"]
+  domain --> results
+  results --> csharp["C#"]
+  mev --> net[".NET"]
+  http["Microsoft.Extensions.Http.Resilience"] --> net
+  mcp["Model Context Protocol C# SDK"] --> net
+  dpapi["Windows Data Protection API"] --> windows["Windows"]
+  style csharp stroke-dasharray: 4 4
+  style net stroke-dasharray: 4 4
+  style windows stroke-dasharray: 4 4
+```
+
+bunq API and CBS Open Data stand alone.
 
 **Desktop**
 
@@ -53,35 +94,37 @@ graph LR
   maui --> windows["Windows"]
   maui --> net[".NET"]
   webview --> windows
-  dpapi["Windows Data Protection API"] --> windows
   msix["MSIX"] --> windows
-  mcp["Model Context Protocol C# SDK"] --> net
-  http["Microsoft.Extensions.Http.Resilience"] --> net
-  insights["Application Insights"] --> otel["OpenTelemetry"]
   style net stroke-dasharray: 4 4
-  style otel stroke-dasharray: 4 4
 ```
-
-bunq API and CBS Open Data stand alone.
 
 **Testing**
 
 ```mermaid
 graph LR
-  xunit["xUnit v3"] --> net[".NET"]
-  nsub["NSubstitute"] --> xunit
+  nsa["NSubstitute.Analyzers.CSharp"] --> nsub["NSubstitute"]
+  nsub --> xunit["xUnit v3"]
   bogus["Bogus"] --> xunit
   awesome["AwesomeAssertions"] --> xunit
   arch["NetArchTest"] --> xunit
+  cov["Microsoft.Testing.Extensions.CodeCoverage"] --> xunit
   proofs["JSdotNet.Domain.Testing"] --> xunit
   proofs --> domain["JSdotNet.Domain"]
-  bunit["bUnit"] --> xunit
+  xunit --> net[".NET"]
+  faketime["FakeTimeProvider"] --> net
+  style net stroke-dasharray: 4 4
+  style domain stroke-dasharray: 4 4
+```
+
+```mermaid
+graph LR
+  bunit["bUnit"] --> xunit["xUnit v3"]
   bunit --> blazor["Blazor Hybrid"]
   pwnet["Playwright for .NET"] --> xunit
   pwnet --> webview["WebView2"]
-  pwnet --> aspire["Aspire"]
-  style net stroke-dasharray: 4 4
-  style domain stroke-dasharray: 4 4
+  pwnet --> aspiretest["Aspire Testing"]
+  aspiretest --> aspire["Aspire"]
+  aspiretest --> xunit
   style blazor stroke-dasharray: 4 4
   style webview stroke-dasharray: 4 4
   style aspire stroke-dasharray: 4 4
@@ -97,23 +140,31 @@ graph LR
   btools --> backlog["Backlog App"]
   dependabot["Dependabot"] --> gha["GitHub Actions"]
   codeql["CodeQL"] --> gha
+```
+
+```mermaid
+graph LR
   aspire["Aspire"] --> net[".NET"]
   aspiremaui["Aspire.Hosting.Maui"] --> aspire
   aspiremaui --> maui[".NET MAUI"]
   nuget["NuGet"] --> net
-  c4["JSdotNet.Generators.C4"] --> net
+  c4["JSdotNet.Generators.C4"] --> aspire
+  c4 --> structurizr["Structurizr DSL"]
+  insights["Application Insights"] --> otel["OpenTelemetry"]
   style net stroke-dasharray: 4 4
   style maui stroke-dasharray: 4 4
+  style structurizr stroke-dasharray: 4 4
+  style otel stroke-dasharray: 4 4
 ```
 
-OpenSpec CLI and Playwright CLI stand alone.
+OpenSpec CLI, Playwright CLI, and PowerShell stand alone.
 
 ## Open questions
 
 - `.mcp.json` declares three MCP servers that no chapter registers: Microsoft Learn, the Aspire
   CLI, and Playwright MCP. Whether each is in use, and whether Playwright MCP replaces
   or sits beside Playwright CLI, is not yet recorded.
-- The `JSdotNet.*` chapters carry no version. The first project pins them.
+- The versions come from the defaults. The first project pins the real ones.
 
 ## Status ladder
 

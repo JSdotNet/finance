@@ -9,16 +9,16 @@ No feature reopens the boundaries below.
 ## Technical Constraints
 
 ```meta
-related: [.devbook/arc42/adr/0001-desktop-stack.md, .devbook/arc42/adr/0002-storage.md, .devbook/arc42/adr/0008-runtime.md, .devbook/arc42/adr/0006-orchestration.md]
+related: [.devbook/arc42/adr/0010-frontend.md, .devbook/arc42/adr/0005-persistence.md, .devbook/arc42/adr/0001-platform-and-build.md, .devbook/arc42/adr/0003-aspire-configuration-and-infrastructure.md]
 ```
 
 | Constraint | Implication |
 | --- | --- |
 | Windows only | The application targets Windows desktops. No macOS, Linux, mobile, or browser release is planned. |
-| .NET stack | The application, its libraries, and its tests are .NET. See [desktop stack](adr/0001-desktop-stack.md) and [runtime](adr/0008-runtime.md). |
-| Aspire starts the repository | In development an AppHost starts the application and ServiceDefaults wires its telemetry. See [orchestration](adr/0006-orchestration.md). |
+| .NET stack | The application, its libraries, and its tests are .NET. See [frontend](adr/0010-frontend.md) and [platform and build](adr/0001-platform-and-build.md). |
+| Aspire starts the repository | In development an AppHost starts the application and ServiceDefaults wires its telemetry. See [Aspire, configuration and infrastructure](adr/0003-aspire-configuration-and-infrastructure.md). |
 | No server side | Finance hosts nothing on a network. It has no web API, database server, or sync service. Its MCP server answers this PC only. |
-| Files are the store | The records are JSON files in a folder under the user's OneDrive, as [the storage record](adr/0002-storage.md) sets out. |
+| Files are the store | The records are JSON files in a folder under the user's OneDrive, as [the persistence record](adr/0005-persistence.md) sets out. |
 | One PC per data folder | One PC uses a data folder, with one running copy of Finance. Finance handles no conflict between PCs. |
 | OneDrive is the backup | Copying files off the PC is the OneDrive client's job. Finance never talks to OneDrive's API. |
 

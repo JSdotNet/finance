@@ -5,24 +5,42 @@ index: root
 related: [.devbook/arc42/09-architecture-decisions.md]
 ```
 
-One record per concern. A new decision on a concern changes its record and adds a row to the
-record's history.
+One record per concern. The numbers up to 0019 are those of the organization's
+[app defaults](https://github.com/JSdotNet/app-defaults/blob/main/defaults/arc42/09-architecture-decisions.md),
+and Finance's own concerns follow from 0020. Each record says what it changed compared with its
+default. A new decision on a concern changes its record and adds a row to the record's history.
 
-| Concern | Standing choice | Status |
-| --- | --- | --- |
-| [Desktop stack](0001-desktop-stack.md) | One .NET MAUI Blazor Hybrid application on .NET 11, Windows only, started by Aspire in development. | proposed |
-| [Storage](0002-storage.md) | JSON files in a folder under the user's OneDrive, for one PC, saved as one unit per command, with no database and no sync service. | proposed |
-| [Runtime](0008-runtime.md) | .NET 11 and C# 15 in every project, SDK pinned in `global.json`, one build policy with every warning an error, in a `.slnx` solution. | proposed |
-| [Package management](0007-package-management.md) | Central Package Management with transitive pinning, lock files, and a minimum publish age of 72 hours. | proposed |
-| [Orchestration](0006-orchestration.md) | Aspire 17 in development only, which starts the MAUI application and scripted stand-ins for the online sources. | proposed |
-| [Observability](0005-observability.md) | OpenTelemetry through `Finance.ServiceDefaults` with no financial data, a local log, and Application Insights as an opt-in. | proposed |
-| [Modularity](0004-modularity.md) | A modular monolith: one project per bounded context with feature folders, a `.Contracts` project each, and a shared kernel for Money. | proposed |
-| [Error handling](0003-error-handling.md) | Expected outcomes are the union `Result<T>` of `JSdotNet.Results`, and technical faults stay exceptions until the pipeline. | proposed |
-| [Scripting](0009-scripting.md) | One file per task under `scripts/`: PowerShell 7 to run commands, a C# file-based app for logic. | proposed |
-| [Styling](0010-styling.md) | Every colour, font, size, and spacing value is a CSS custom property declared once in the UI library, with values owned by `.devbook/design/`. | proposed |
-| [Bank connections](0012-bank-connections.md) | bunq through its REST API with a personal API key, on the person's command, secrets per PC under DPAPI; RegioBank through a CSV file. | proposed |
-| [Test stack](0011-test-stack.md) | One C# test set on xUnit v3, with bUnit, knockout tests, and Playwright driving the real Windows application under Aspire. | proposed |
-| [Application layer](0013-application-layer.md) | One handler per use case in the `JSdotNet.Handlers` pipeline, called in process by screens and MCP tools. | proposed |
-| [Domain layer](0014-domain-layer.md) | Immutable aggregates as a trial, with named rules only for invariants that refuse a change. | proposed |
-| [MCP server](0015-mcp-server.md) | The running application serves four tools for importing and budgeting to an agent on the same PC, over local HTTP. | proposed |
-| [Packaging and release](0016-packaging-and-release.md) | A signed MSIX from GitHub Releases, updated through App Installer. | proposed |
+| ADR | Concern | Standing choice | Status |
+| --- | --- | --- | --- |
+| **Solution setup** | | | |
+| [0001](0001-platform-and-build.md) | Platform and Build | The newest generally available .NET, and one build policy with every warning an error | accepted |
+| [0002](0002-package-management.md) | Package Management | Central versions, lock files, and a 72-hour publish age except for `JSdotNet.*` | accepted |
+| [0003](0003-aspire-configuration-and-infrastructure.md) | Aspire, Configuration and Infrastructure | Aspire starts Finance and its stand-ins, in development only | accepted |
+| [0004](0004-solution-structure.md) | Solution Structure | A modular monolith with one file per use case and a `.Contracts` project per module | accepted |
+| **Persistence to frontend** | | | |
+| [0005](0005-persistence.md) | Persistence | JSON files in a OneDrive folder, saved as one unit per command | accepted |
+| [0005a](0005-persistence.md#proposed) | Shared Transaction Across Modules | A step across modules shares one file save | proposed |
+| [0006](0006-domain-layer.md) | Domain Layer | Rich aggregates, with named rules for what refuses a change | accepted |
+| [0006a](0006-domain-layer.md#proposed) | Immutable Domain Layer | A behaviour returns the next state of an immutable aggregate; on trial | proposed |
+| [0007](0007-application-layer.md) | Application Layer | One handler per use case in a pipeline, returning a `Result<T>` union | accepted |
+| [0008](0008-messaging.md) | Messaging | In-process change notices after a save; no outbox and no integration events | accepted |
+| [0010](0010-frontend.md) | Frontend | Blazor components in one MAUI Blazor Hybrid application, styled by design tokens | accepted |
+| **Cross-cutting concerns** | | | |
+| [0011](0011-security.md) | Security | No sign-in; secrets stay on the PC under Windows data protection | accepted |
+| [0012](0012-observability.md) | Observability | OpenTelemetry without financial data, a local log, and Application Insights as an opt-in | accepted |
+| [0013](0013-resilience.md) | Resilience | The standard HTTP resilience handler in each online adapter | accepted |
+| [0014](0014-testing.md) | Testing | One C# test set on xUnit v3, with Playwright on the real Windows application | accepted |
+| **Remaining** | | | |
+| [0015](0015-scripts.md) | Scripts | PowerShell 7 to run commands, a C# file-based app for logic | accepted |
+| [0016](0016-setting-up-mcp.md) | Setting Up MCP | The running application serves tools to an agent on the same PC | accepted |
+| [0019](0019-generated-c4-model.md) | Generated C4 Model | The C4 levels below the system context are generated from the code | accepted |
+| **Finance's own** | | | |
+| [0020](0020-bank-connections.md) | Bank Connections | bunq through its API with a personal key, RegioBank through a CSV file | accepted |
+| [0021](0021-packaging-and-release.md) | Packaging and Release | A signed MSIX from GitHub Releases, updated through App Installer | accepted |
+
+A number with a letter is a proposal beside the standing choice. It sits in that record's `Proposed`
+section, because a record's file name takes four digits only.
+
+Three numbers have no record. 0009 (HTTP API) and 0017 (Agents in Applications) are skipped, for the
+reasons in [chapter 09](../09-architecture-decisions.md#compared-with-the-defaults). The
+organization does not use 0018.
