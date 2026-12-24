@@ -34,3 +34,14 @@ in either place holds instructions for your machine only: read it when it exists
 treat it as this file's last word. What else lives there, each plugin says for itself.
 Put no secret in it — your home directory is not private.
 <!-- devbook:end -->
+
+## Runtime tools
+
+Aspire and the browser are driven through their CLIs in the shell, never through an MCP server;
+`.mcp.json` and `.vscode/mcp.json` declare neither.
+
+- **Aspire** — `aspire describe` for resource state, `aspire logs <resource>` for console output,
+  `aspire otel logs` and `aspire otel traces` for telemetry. Pass `--apphost <path>` when
+  `aspire ps` lists more than one AppHost.
+- **Browser** — `playwright-cli`, with a named session (`-s=<name>`) that is closed when done. When
+  `playwright-cli --version` does not answer, name `npm install -g @playwright/cli@latest` and stop.
