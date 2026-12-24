@@ -24,8 +24,11 @@ say so and return no items. For a new test's failing run — red first, before t
 makes it pass — run only that test into its own folder:
 
 ```bash
-dotnet test --filter "FullyQualifiedName~<test>" --logger "trx;LogFileName=red.trx" --results-directory .evidence/red
+dotnet test --filter "FullyQualifiedName~<test>" --logger "trx;LogFilePrefix=<name>" --results-directory .evidence/red
 ```
+
+`<name>` is the test's own name. A prefix, unlike `LogFileName`, adds the framework and time to
+the file name, so a later run or another project never overwrites an earlier failing run.
 
 ## Map
 
@@ -43,6 +46,7 @@ One manifest item per matched result, paths relative to the worktree root:
 | Field | Value |
 | --- | --- |
 | `claim` | the chapter address that links the test, `<path>#<slug>` |
+| `link` | the `tests` entry it answers, as the chapter writes it; not on a `red-run` |
 | `kind` | `test`; `red-run` for the failing run above |
 | `path` | the TRX file the result is in |
 | `outcome` | TRX `Passed` → `passed`, `Failed` or `Error` → `failed`, `NotExecuted` → `skipped` |
