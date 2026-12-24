@@ -22,7 +22,7 @@ when the user asks for its data.
 ## Technical Context
 
 ```meta
-related: [.devbook/arc42/07-deployment-view.md, .devbook/arc42/adr/0012-bank-connections.md, .devbook/arc42/adr/0015-mcp-server.md, .devbook/arc42/adr/0005-observability.md]
+related: [.devbook/arc42/07-deployment-view.md, .devbook/arc42/adr/0020-bank-connections.md, .devbook/arc42/adr/0016-setting-up-mcp.md, .devbook/arc42/adr/0012-observability.md]
 ```
 
 | Neighbour | Channel | What crosses it |
@@ -30,12 +30,12 @@ related: [.devbook/arc42/07-deployment-view.md, .devbook/arc42/adr/0012-bank-con
 | ME | Desktop window on Windows | All user interaction. |
 | Local file system | Windows file APIs | The JSON files in the data folder. |
 | OneDrive client | The same folder on disk | Nothing direct: the client backs the folder up independently of Finance. |
-| bunq API | HTTPS | Accounts and payments, read with the user's own API key. See [Bank Connections](adr/0012-bank-connections.md). |
+| bunq API | HTTPS | Accounts and payments, read with the user's own API key. See [Bank Connections](adr/0020-bank-connections.md). |
 | RegioBank | A CSV file the user picks | The transactions the user exported at the bank. |
 | Crypto price service | HTTPS | Out: the names of the assets to price. In: their prices. |
 | CBS open data | HTTPS | In: figures of the consumer price index. |
-| AI agent on the same PC | Model Context Protocol (MCP) over HTTP on `127.0.0.1` | The four tools of [the MCP server record](adr/0015-mcp-server.md). |
-| Application Insights | HTTPS, off by default | The fields on the allow-list of [the observability record](adr/0005-observability.md#what-may-leave-the-pc). |
+| AI agent on the same PC | Model Context Protocol (MCP) over HTTP on `127.0.0.1` | The four tools of [the MCP record](adr/0016-setting-up-mcp.md). |
+| Application Insights | HTTPS, off by default | The fields on the allow-list of [the observability record](adr/0012-observability.md#what-may-leave-the-pc). |
 
 ## Out of Scope
 

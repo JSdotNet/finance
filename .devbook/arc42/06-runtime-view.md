@@ -14,7 +14,7 @@ related: [.devbook/arc42/05-building-block-view.md#level-1, .devbook/arc42/08-cr
 
 Finance first reads the data folder's path from local settings, and it asks ME for a folder only
 when none is configured. An interrupted save is finished or discarded before anything loads, per
-[Storage](adr/0002-storage.md#saving-several-files-as-one). Each file's schema version is
+[Persistence](adr/0005-persistence.md#saving-several-files-as-one). Each file's schema version is
 checked, and an older file is migrated in memory.
 
 Finance loads every record into memory at start. A single person's finance records stay
@@ -25,7 +25,7 @@ therefore never overwrites data written by a newer one.
 ## Save a Change
 
 ```meta
-related: [.devbook/arc42/adr/0002-storage.md, .devbook/arc42/adr/0013-application-layer.md, .devbook/arc42/08-crosscutting-concepts.md#persistence]
+related: [.devbook/arc42/adr/0005-persistence.md, .devbook/arc42/adr/0007-application-layer.md, .devbook/arc42/08-crosscutting-concepts.md#persistence]
 ```
 
 ![Save a Change](c4:save-a-change)
@@ -38,7 +38,7 @@ Finance does not wait for OneDrive, and works the same when OneDrive is offline 
 ## Change the Budget Through an Agent
 
 ```meta
-related: [.devbook/arc42/adr/0015-mcp-server.md, .devbook/domain/budgeting/domain.budget.md#budget]
+related: [.devbook/arc42/adr/0016-setting-up-mcp.md, .devbook/domain/budgeting/domain.budget.md#budget]
 ```
 
 ![Change the Budget Through an Agent](c4:change-budget-through-agent)
@@ -65,7 +65,7 @@ The call comes first and the save after it, so a slow source never holds a half-
 ## Development Run with Playwright
 
 ```meta
-related: [.devbook/arc42/07-deployment-view.md#development, .devbook/arc42/adr/0001-desktop-stack.md]
+related: [.devbook/arc42/07-deployment-view.md#development, .devbook/arc42/adr/0010-frontend.md]
 ```
 
 ![Development Run with Playwright](c4:development-run)

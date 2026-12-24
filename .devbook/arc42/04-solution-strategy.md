@@ -4,23 +4,24 @@
 related: [.devbook/arc42/09-architecture-decisions.md, .devbook/arc42/01-introduction-and-goals.md#quality-goals]
 ```
 
-Seven moves turn the goals and constraints into an architecture. Each one names the quality
+Eight moves turn the goals and constraints into an architecture. Each one names the quality
 goal it serves and links the record that carries its reasons.
 
 | Move | Serves | Record or chapter |
 | --- | --- | --- |
-| One local-first desktop application | Availability, privacy, low cost | [Desktop stack](adr/0001-desktop-stack.md) |
-| JSON files in a OneDrive folder, which OneDrive backs up | Ownership, durability, low cost | [Storage](adr/0002-storage.md) |
-| One module per bounded context, with a UI-free model | Testability, durability | [Modularity](adr/0004-modularity.md) |
-| One handler per use case, for screens and agents alike | Testability, durability | [Application layer](adr/0013-application-layer.md) |
-| Immutable aggregates, as a trial | Durability, testability | [Domain layer](adr/0014-domain-layer.md) |
-| Signed packages from GitHub Releases | Low cost | [Packaging and release](adr/0016-packaging-and-release.md) |
+| One local-first desktop application | Availability, privacy, low cost | [Frontend](adr/0010-frontend.md) |
+| JSON files in a OneDrive folder, which OneDrive backs up | Ownership, durability, low cost | [Persistence](adr/0005-persistence.md) |
+| One module per bounded context, with a UI-free model | Testability, durability | [Solution Structure](adr/0004-solution-structure.md) |
+| One handler per use case, for screens and agents alike | Testability, durability | [Application Layer](adr/0007-application-layer.md) |
+| Immutable aggregates, as a trial | Durability, testability | [Domain Layer](adr/0006-domain-layer.md) |
+| Shared building blocks from the organization | Testability, low cost | [Building blocks](building-blocks/README.md) |
+| Signed packages from GitHub Releases | Low cost | [Packaging and Release](adr/0021-packaging-and-release.md) |
 | Aspire and Playwright for development | Testability | [07. Deployment View](07-deployment-view.md#development) |
 
 ## Local-first Desktop Application
 
 ```meta
-related: [.devbook/arc42/adr/0001-desktop-stack.md]
+related: [.devbook/arc42/adr/0010-frontend.md]
 ```
 
 Finance is one .NET MAUI Blazor Hybrid application on Windows. MAUI supplies the native
@@ -31,7 +32,7 @@ fetch from an online source, and an outage there leaves every record as it was.
 ## Files as the Store
 
 ```meta
-related: [.devbook/arc42/adr/0002-storage.md, .devbook/arc42/08-crosscutting-concepts.md#persistence]
+related: [.devbook/arc42/adr/0005-persistence.md, .devbook/arc42/08-crosscutting-concepts.md#persistence]
 ```
 
 The records live as JSON files in the data folder, under the user's OneDrive. Finance saves
@@ -57,5 +58,5 @@ related: [.devbook/arc42/07-deployment-view.md#development, .devbook/arc42/08-cr
 
 An Aspire AppHost starts the desktop application with a stand-in for each online source, and
 shows its logs and traces in the Aspire dashboard. Playwright drives the UI by attaching to
-WebView2's debugging port, which [a spike](adr/0011-test-stack.md#end-to-end-spike) proves first.
+WebView2's debugging port, which [a spike](adr/0014-testing.md#end-to-end-spike) proves first.
 Neither Aspire nor Playwright ships to the user.

@@ -6,17 +6,17 @@
 ## Risks
 
 ```meta
-related: [.devbook/arc42/adr/0002-storage.md, .devbook/arc42/adr/0014-domain-layer.md, .devbook/arc42/adr/0015-mcp-server.md]
+related: [.devbook/arc42/adr/0005-persistence.md, .devbook/arc42/adr/0006-domain-layer.md, .devbook/arc42/adr/0016-setting-up-mcp.md]
 ```
 
 | # | Risk | Mitigation direction |
 | --- | --- | --- |
 | R1 | A second PC opens the data folder, although only one is supported. | Accepted. Finance says so at first start and gives no warning later. |
 | R2 | OneDrive's Files On-Demand leaves a file as an online-only placeholder, and opening it offline fails. | Ask the user to keep the folder available offline. Report a clear error for an unreadable file. |
-| R3 | The records grow beyond what loading everything at start handles comfortably. | Measure against Q6 in [10](10-quality-requirements.md#quality-scenarios). The file split of [Storage](adr/0002-storage.md) allows loading older months later. |
+| R3 | The records grow beyond what loading everything at start handles comfortably. | Measure against Q6 in [10](10-quality-requirements.md#quality-scenarios). The file split of [Persistence](adr/0005-persistence.md) allows loading older months later. |
 | R4 | Financial data sits unencrypted in OneDrive. Anyone with access to either account can read it. | Accepted for now. Revisit if the data or the threat changes. |
-| R5 | MAUI Blazor Hybrid adds tooling weight, and Playwright's CDP attach to WebView2 may prove brittle. | [The spike](adr/0011-test-stack.md#end-to-end-spike) tests this first. `Finance.App.Web` is the fallback. |
-| R6 | Immutable aggregates follow an organization record that is still a proposal. | Judge the trial after the first journey, per [Domain layer](adr/0014-domain-layer.md). |
+| R5 | MAUI Blazor Hybrid adds tooling weight, and Playwright's CDP attach to WebView2 may prove brittle. | [The spike](adr/0014-testing.md#end-to-end-spike) tests this first. `Finance.App.Web` is the fallback. |
+| R6 | Immutable aggregates follow an organization record that is still a proposal. | Judge the trial after the first journey, per [Domain Layer](adr/0006-domain-layer.md#proposed). |
 | R7 | An agent acts on text it reads, such as a payment description, and changes the budget. | No tool returns a bank line, and every change needs the user's confirmation. |
 | R8 | `Aspire.Hosting.Maui` is in preview and may change or stop. | Only development depends on it. |
 
@@ -25,14 +25,14 @@ related: [.devbook/arc42/adr/0002-storage.md, .devbook/arc42/adr/0014-domain-lay
 ## Open Questions
 
 ```meta
-related: [.devbook/arc42/05-building-block-view.md#integration-seam, .devbook/arc42/adr/0011-test-stack.md#end-to-end-spike, .devbook/arc42/adr/0002-storage.md]
+related: [.devbook/arc42/05-building-block-view.md#integration-seam, .devbook/arc42/adr/0014-testing.md#end-to-end-spike, .devbook/arc42/adr/0005-persistence.md]
 ```
 
 A question keeps its number, and an answered one leaves the table.
 
 | # | Question | Owner |
 | --- | --- | --- |
-| O2 | Is `Finance.App.Web` built, or does Playwright on the Windows application suffice? | [The spike](adr/0011-test-stack.md#end-to-end-spike) |
+| O2 | Is `Finance.App.Web` built, or does Playwright on the Windows application suffice? | [The spike](adr/0014-testing.md#end-to-end-spike) |
 | O7 | Does every bunq plan offer a personal API key, and does a wildcard key carry conditions? bunq's docs do not say. | ME, in the bunq app |
 | O9 | How long does a bunq session last before the app's auto-logout ends it? The docs give no absolute figure. | First implementation |
 | O10 | Which RSA key size does bunq's installation accept? The docs do not state one. | First implementation |

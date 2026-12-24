@@ -11,7 +11,11 @@ workspace "finance" {
                 maui = component "Finance.App.Maui" "MAUI shell: opens the window, hosts WebView2, registers every module" ".NET MAUI"
                 ui = component "Finance.App.Components" "Razor class library with every page and component, and no file access" "Razor"
                 mcp = component "MCP server" "Offers importing and budgeting to an agent on the same PC, as tools" "Model Context Protocol"
-                core = component "Finance.Core" "Handler pipeline, and the file unit of work that saves every changed file as one" ".NET library"
+                core = component "Finance.Core" "File unit of work that saves every changed file as one, and change notices" ".NET library"
+                pipeline = component "JSdotNet.Handlers" "Tracing, validation, and errors around every handler" "NuGet package"
+                validation = component "JSdotNet.Validation" "Checks a domain rule on a command or a form" "NuGet package"
+                rules = component "JSdotNet.Domain" "Base types of the domain model, and named rules" "NuGet package"
+                results = component "JSdotNet.Results" "The Result union every layer returns" "NuGet package"
                 kernel = component "Finance.SharedKernel" "Money, the one value object the three modules share" ".NET library"
                 personal = component "Finance.Personal" "The finance bounded context: months, subscriptions, loans, savings, investments, pension, and planning" ".NET library" {
                     tags "Core"
@@ -31,6 +35,15 @@ workspace "finance" {
                 maui -> ui "Hosts and renders"
                 maui -> core "Finishes an interrupted save through, then loads the records"
                 maui -> defaults "References"
+                core -> pipeline "Wraps every handler with"
+                pipeline -> validation "Checks a command with"
+                pipeline -> results "Returns"
+                validation -> rules "Asks a rule of"
+                rules -> results "Returns"
+                ui -> validation "Shows a rule's error in a form with"
+                personal -> rules "Derives its model from"
+                banking -> rules "Derives its model from"
+                budgeting -> rules "Derives its model from"
                 ui -> personal "Sends commands and queries to"
                 ui -> banking "Starts an import and files transactions through"
                 ui -> budgeting "Sets and adjusts the budget through"
@@ -53,11 +66,13 @@ workspace "finance" {
             data = container "Data folder" "The JSON files that hold the records, in a folder under the user's OneDrive" "JSON files"
         }
 
-        harness = softwareSystem "Development harness" "The projects and tools that exist only to run and test Finance; nothing here ships" {
+        harness = softwareSystem "Development harness" "The projects and tools that exist only to build, run, and test Finance; nothing here ships" {
             apphost = container "Finance.AppHost" "Aspire entry point that starts Finance, its stand-ins, and the dashboard" "Aspire"
             dashboard = container "Aspire dashboard" "Shows Finance's logs and traces during development" "Aspire"
             standins = container "Source stand-ins" "The Finance.Harness projects, which answer like bunq, the crypto price service, and CBS from scripted cases" "ASP.NET Core"
             playwright = container "Finance.E2ETests" "End-to-end tests that drive the Windows application" "Playwright for .NET"
+            c4generator = container "JSdotNet.Generators.C4" "Writes the lower levels of the C4 model from the code" ".NET tool"
+            pipeline = container "CI/CD pipeline" "Checks every pull request and publishes each signed release" "GitHub Actions"
         }
 
         onedrive = softwareSystem "OneDrive" "Microsoft's file service and its Windows client, which backs up the data folder" "External"
@@ -88,6 +103,9 @@ workspace "finance" {
         dev -> harness.playwright "Runs"
         harness.apphost -> finance.app "Launches against a test data folder"
         harness.apphost -> harness.standins "Launches"
+        harness.pipeline -> harness.playwright "Runs"
+        harness.pipeline -> harness.c4generator "Checks the generated levels with"
+        harness.c4generator -> harness.apphost "Reads the resources of"
         harness.playwright -> harness.apphost "Starts through Aspire's testing builder"
         finance.app -> harness.standins "Calls in place of the online sources" "HTTP"
         finance.app -> harness.dashboard "Sends logs and traces" "OTLP"
@@ -137,6 +155,12 @@ workspace "finance" {
             autolayout tb
         }
 
+        component finance.app building-blocks {
+            title "Building blocks from the app defaults"
+            include finance.app.ui finance.app.personal finance.app.banking finance.app.budgeting finance.app.core finance.app.pipeline finance.app.validation finance.app.rules finance.app.results
+            autolayout tb
+        }
+
         component finance.app adapters {
             title "Adapters for the outside sources"
             include me finance.app.personal finance.app.banking finance.app.bunqadapter finance.app.csvadapter finance.app.priceadapter finance.app.indexadapter bunqapi pricesapi cbsapi
@@ -145,7 +169,7 @@ workspace "finance" {
 
         container harness development-harness {
             title "Development Harness"
-            include harness.apphost harness.dashboard harness.standins harness.playwright finance.app
+            include harness.apphost harness.dashboard harness.standins harness.playwright harness.c4generator harness.pipeline finance.app
             autolayout lr
         }
 
