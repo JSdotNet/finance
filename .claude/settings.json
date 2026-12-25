@@ -8,12 +8,16 @@
     }
   },
   "enabledPlugins": {
-    "architecture@jsdotnet-ai-plugins": true,
-    "qa@jsdotnet-ai-plugins": true,
-    "domain-design@jsdotnet-ai-plugins": true,
-    "ux-design@jsdotnet-ai-plugins": true,
-    "documentation@jsdotnet-ai-plugins": true,
-    "csharp-coding@jsdotnet-ai-plugins": true,
-    "github@jsdotnet-ai-plugins": true
-  }
+    "architecture@jsdotnet-ai-plugins": false,
+    "qa@jsdotnet-ai-plugins": false,
+    "domain-design@jsdotnet-ai-plugins": false,
+    "ux-design@jsdotnet-ai-plugins": false,
+    "documentation@jsdotnet-ai-plugins": false,
+    "csharp-coding@jsdotnet-ai-plugins": false,
+    "github@jsdotnet-ai-plugins": false,
+    "jira@jsdotnet-ai-plugins": false,
+    "spec-builder@jsdotnet-ai-plugins": false,
+    "watch@claude-video": false
+  },
+  "disableClaudeAiConnectors": true
 }
