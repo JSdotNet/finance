@@ -21,9 +21,9 @@ flowchart LR
 ```
 
 The person sees what a gross salary leaves net per month, and what a lease car changes
-about it. A lease car adds bijtelling to the taxable wage. Bijtelling is the Dutch addition
-for private use of a company car: a share of the car's catalogue value, which depends on the
-kind of car and on when it was first admitted.
+about it. A lease car adds bijtelling to the taxable wage. Bijtelling is the Dutch
+addition for private use of a company car: a share of the car's catalogue value. The share
+depends on the kind of car and on when it was first admitted.
 
 Finance works the estimate out from the published rules of one tax year, and names that
 year. The result is an estimate and not a payslip. The employer withholds the tax, and
@@ -69,9 +69,9 @@ type: sub-feature
 demo: [.devbook/design/finance-app.demo.html#salary/breakdown, .devbook/design/finance-app.demo.html#salary-ev-60k/breakdown, .devbook/design/finance-app.demo.html#salary-fuel-60k/breakdown]
 ```
 
-A breakdown shows how the estimate is built: the gross salary, the bijtelling with the rates
-behind it, the own contribution, the marginal rate, the extra tax from the bijtelling, and
-the net cost of the car.
+A breakdown shows how the estimate is built: the gross salary, the bijtelling with the
+rates behind it, and the own contribution. The marginal rate, the extra tax from the
+bijtelling, and the net cost of the car follow.
 
 ### Year figures and holiday pay
 
@@ -81,8 +81,8 @@ related: [.devbook/domain/finance/features.months.md#extra-income]
 demo: [.devbook/design/finance-app.demo.html#salary/per-year]
 ```
 
-The page shows the year as well: the gross salary with holiday pay, the holiday pay and the
-month it is paid, and the taxable wage with the bijtelling in it.
+The page shows the year as well. It gives the gross salary with holiday pay, the holiday
+pay and the month it is paid, and the taxable wage with the bijtelling in it.
 
 ### Bijtelling rules of the tax year
 
@@ -92,9 +92,10 @@ related: [.devbook/domain/finance/tax-years.md, .devbook/domain/finance/domain.t
 demo: [.devbook/design/finance-app.demo.html#salary/rules]
 ```
 
-A table lists the bijtelling rules of the tax year with their percentages: the reduced rate
-for an electric car up to the cap, and the general rate above the cap and for every other
-car. The rate and the cap follow from the car's month of first admission and the tax year.
+A table lists the bijtelling rules of the tax year with their percentages. An electric car
+takes the reduced rate up to the cap. The general rate holds above the cap and for every
+other car. The rate and the cap follow from the car's month of first admission and the tax
+year.
 
 ### Estimate and its limits
 
