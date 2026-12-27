@@ -13,8 +13,8 @@ type: tax-years
 
 ### Box 1 2025
 
-Box 1 is the part of Dutch income tax on income from work and from the own home. The rates
-hold for a person under the state pension age.
+These are the brackets of [box 1](domain.md#box-1). The rates hold for a person under the
+state pension age.
 
 | Rule | Value | Source |
 |---|---|---|
@@ -64,8 +64,7 @@ Health insurance follows its own act, in the table below.
 
 ### Net metering 2026
 
-Net metering is the Dutch salderen: the supplier sets the electricity a home returns to the
-grid against the electricity it takes. A kWh is a kilowatt-hour.
+[Net metering](domain.md#net-metering) is the Dutch salderen. A kWh is a kilowatt-hour.
 
 | Rule | Value | Source |
 |---|---|---|
