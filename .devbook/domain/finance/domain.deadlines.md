@@ -41,8 +41,8 @@ It records nothing, and it sets no date itself.
 | Goal reached | The reach month | The amount to go | [Goal Progress](domain.goal-progress.md#goal-progress) |
 | Salary review | The next review | The raise that holds purchasing power, per month | [Purchasing Power](domain.purchasing-power.md#purchasing-power) |
 
-The dates the law sets, such as the deposit deadline and the last day for cancelling a
-health insurance, belong to a year and are on [Tax Years](tax-years.md).
+The dates the law sets belong to a year and are on [Tax Years](tax-years.md). Examples are
+the deposit deadline and the last day for cancelling a health insurance.
 
 Invocation semantics: query/composition-oriented. The overview asks it for Coming up, and
 Planning asks it for its deadlines.
