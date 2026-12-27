@@ -12,9 +12,10 @@ aliases: [ChargingProfile, Example tariffs]
 related: [.devbook/domain/finance/domain.charging-profile.invariants.md#charging-profile, .devbook/domain/finance/features.energy.md#charging-comparison, .devbook/domain/finance/domain.charging-comparison.md#charging-comparison, .devbook/domain/finance/domain.md#money, .devbook/domain/finance/domain.md#charging-reimbursement, .devbook/domain/finance/tax-years.md]
 ```
 
-What the comparison of charging ways reckons with: how much the car uses, how far it drives
-per month, what a kilowatt-hour (kWh) costs per way of charging, and what the employer pays
-back. It is a consistency boundary because these figures make one comparison together.
+What the comparison of charging ways reckons with: how much the car uses and how far it
+drives per month. It also holds what a kilowatt-hour (kWh) costs per way of charging, and
+what the employer pays back. It is a consistency boundary because these figures make one
+comparison together.
 
 | Fact | Recorded or derived |
 |---|---|
