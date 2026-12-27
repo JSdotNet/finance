@@ -169,4 +169,4 @@ cancelled subscription the column shows the state instead.
 | Out of contract | An energy contract ran past its end date. |
 | Monthly cancellable | A consumer subscription ran past its end date. The person can cancel it with a month's notice. |
 | Switch window open | A health insurance can be cancelled now for the coming year. |
-| Price jump | The per-month amount rose on the year before by more than the [rise threshold](context.md#rise-threshold). The list names that year. |
+| Price jump | The subscription had a [price jump](domain.md#price-jump). The list names the year. |
