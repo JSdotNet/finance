@@ -18,7 +18,7 @@ and get revisited once real data exists.
 | Q2 | Durability | The process is killed in the middle of a save. | After a restart either every file of that save is new or every one is old, and each one parses. |
 | Q3 | Durability | A file has a newer `schemaVersion` than the running build knows. | Finance refuses to load and overwrites nothing. |
 | Q4 | Ownership | ME opens a file from the data folder in a text editor. | The content is readable, indented JSON. |
-| Q5 | Privacy | All network traffic of Finance is inspected during normal use. | Finance contacts only the sources the user uses. It sends only what the request needs, such as the names of the crypto assets to price. |
+| Q5 | Privacy | All network traffic of Finance is inspected during normal use. | Finance contacts only the sources the user uses, and sends only what the request needs. |
 | Q6 | Responsiveness | Finance starts with several years of personal records. | The main view is usable within about two seconds. |
 | Q7 | Responsiveness | ME saves a change. | The UI confirms the save within about 200 ms, whatever OneDrive's state. |
 | Q8 | Testability | A developer runs the end-to-end suite. | The AppHost starts Finance against a test data folder, and Playwright drives it with no manual step. |
