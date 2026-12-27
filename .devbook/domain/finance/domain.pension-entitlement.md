@@ -48,4 +48,4 @@ related: [.devbook/domain/finance/domain.md#state-pension, .devbook/domain/finan
 | Value | Meaning |
 |---|---|
 | Workplace pension | A pension built up at a pension fund through an employer. |
-| State pension | The Dutch AOW, which the state pays from the state pension age. Its published amounts are in [State pension 2026](tax-years.md#state-pension-2026). |
+| State pension | The [state pension](domain.md#state-pension), the Dutch AOW. Its published amounts are in [State pension 2026](tax-years.md#state-pension-2026). |
