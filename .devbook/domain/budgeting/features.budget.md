@@ -19,8 +19,8 @@ flowchart LR
     D -->|update the monthly amounts| P
 ```
 
-The person plans a year as a monthly amount per cost category. That is the budget. It is a
-budget for the year, which the person adjusts as the year goes.
+The person plans a year as a monthly amount per cost category. That is the budget. The
+person adjusts it as the year goes.
 
 Banking brings every transaction in, so Finance shows for each month what it really spent
 [beside what the budget planned](../finance/features.months.md#budget-against-actual). Where
