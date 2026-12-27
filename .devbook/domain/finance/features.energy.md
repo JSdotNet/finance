@@ -82,8 +82,9 @@ demo: [.devbook/design/finance-app.demo.html#energy/ev-compare, .devbook/design/
 ```
 
 The page compares what 100 km costs when charging at home, at home on the own solar power,
-at a public charger, and at a fast charger, beside a comparable petrol car. The person picks
-a distance per month. The page names the consumption and the prices behind the figures.
+at a public charger, and at a fast charger. A comparable petrol car stands beside them.
+The person picks a distance per month. The page names the consumption and the prices
+behind the figures.
 
 ### Home charging and reimbursement
 
@@ -93,10 +94,10 @@ related: [.devbook/domain/finance/tax-years.md, .devbook/domain/finance/features
 demo: [.devbook/design/finance-app.demo.html#energy/ev-compare, .devbook/design/finance-app.demo.html#walkthrough/decide-on-a-lease-ev]
 ```
 
-For a lease car charged at home, the page shows per month the electricity charged, what it
-adds to the energy bill, what the employer pays back, and the net result. The amount paid
-back follows the person's own agreement with the employer, because the tax rules name no
-standard rate.
+For a lease car charged at home, the page shows four figures per month. They are the
+electricity charged, what it adds to the energy bill, what the employer pays back, and the
+net result. The amount paid back follows the person's own agreement with the employer,
+because the tax rules name no standard rate.
 
 ### End of net metering
 
