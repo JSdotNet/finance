@@ -122,7 +122,7 @@ The CI host that runs the repository's two workflows.
   `.github/workflows/devbook-meta.yml`. `.github/workflows/auto-merge.yml` merges a pull
   request marked ready once its other checks finish green.
 - **Planned** — the build, nightly, and release runs of
-  [CI/CD Pipeline](../arc42/building-blocks/ci-cd-pipeline.md).
+  [CI/CD Pipeline](../architecture/building-blocks/ci-cd-pipeline.md).
 
 ## Dependabot
 
@@ -144,7 +144,7 @@ GitHub's dependency updater, configured in `.github/dependabot.yml`.
 rating: candidate
 type: tool
 depends-on: [".devbook/tech/tooling.md#github-actions"]
-related: [.devbook/arc42/building-blocks/ci-cd-pipeline.md]
+related: [.devbook/architecture/building-blocks/ci-cd-pipeline.md]
 ```
 
 - **Used for** — a security scan of the code on every pull request.
@@ -157,11 +157,11 @@ rating: candidate
 type: framework
 version: "17.0.0"
 depends-on: [".devbook/tech/shared.md#net"]
-related: [.devbook/arc42/adr/0003-aspire-configuration-and-infrastructure.md]
+related: [.devbook/architecture/adr/0003-aspire-configuration-and-infrastructure.md]
 ```
 
 - **Used for** — starting the application, its stand-ins, and the dashboard, in development only.
-- **Why** — one command starts everything, per [Aspire](../arc42/adr/0003-aspire-configuration-and-infrastructure.md).
+- **Why** — one command starts everything, per [Aspire](../architecture/adr/0003-aspire-configuration-and-infrastructure.md).
 
 ## Aspire.Hosting.Maui
 
@@ -169,7 +169,7 @@ related: [.devbook/arc42/adr/0003-aspire-configuration-and-infrastructure.md]
 rating: candidate
 type: package
 depends-on: [".devbook/tech/tooling.md#aspire", ".devbook/tech/desktop.md#net-maui"]
-related: [.devbook/arc42/adr/0003-aspire-configuration-and-infrastructure.md]
+related: [.devbook/architecture/adr/0003-aspire-configuration-and-infrastructure.md]
 ```
 
 - **Used for** — starting the Windows application from the AppHost. The package is a preview.
@@ -181,11 +181,11 @@ related: [.devbook/arc42/adr/0003-aspire-configuration-and-infrastructure.md]
 rating: candidate
 type: tool
 depends-on: [".devbook/tech/shared.md#net"]
-related: [.devbook/arc42/adr/0002-package-management.md]
+related: [.devbook/architecture/adr/0002-package-management.md]
 ```
 
 - **Used for** — packages with central versions, lock files, and a minimum publish age.
-- **Why** — each rule is set out in [Package Management](../arc42/adr/0002-package-management.md).
+- **Why** — each rule is set out in [Package Management](../architecture/adr/0002-package-management.md).
 
 ## PowerShell
 
@@ -193,12 +193,12 @@ related: [.devbook/arc42/adr/0002-package-management.md]
 rating: candidate
 type: language
 version: "7"
-related: [.devbook/arc42/adr/0015-scripts.md]
+related: [.devbook/architecture/adr/0015-scripts.md]
 alternatives: ["Bash", "Python"]
 ```
 
 - **Used for** — scripts that only run commands.
-- **Why** — it runs the same on a PC and in CI, per [Scripts](../arc42/adr/0015-scripts.md).
+- **Why** — it runs the same on a PC and in CI, per [Scripts](../architecture/adr/0015-scripts.md).
 
 ## Application Insights
 
@@ -206,14 +206,14 @@ alternatives: ["Bash", "Python"]
 rating: candidate
 type: service
 depends-on: [".devbook/tech/shared.md#opentelemetry"]
-related: [.devbook/arc42/adr/0012-observability.md]
+related: [.devbook/architecture/adr/0012-observability.md]
 ```
 
 Finance exports to it through the package `Azure.Monitor.OpenTelemetry.Exporter`.
 
 - **Used for** — faults of the installed application, only after the user switches it on.
 - **Why** — it takes OpenTelemetry signals, and an allow-list keeps financial data out, per
-  [Observability](../arc42/adr/0012-observability.md#what-may-leave-the-pc).
+  [Observability](../architecture/adr/0012-observability.md#what-may-leave-the-pc).
 
 ## JSdotNet.Generators.C4
 
@@ -221,7 +221,7 @@ Finance exports to it through the package `Azure.Monitor.OpenTelemetry.Exporter`
 rating: candidate
 type: tool
 depends-on: [".devbook/tech/tooling.md#aspire", ".devbook/tech/shared.md#structurizr-dsl"]
-related: [.devbook/arc42/adr/0019-generated-c4-model.md, .devbook/arc42/building-blocks/c4-generator.md, .devbook/arc42/05-building-block-view.md#generated-model]
+related: [.devbook/architecture/adr/0019-generated-c4-model.md, .devbook/architecture/building-blocks/c4-generator.md, .devbook/architecture/05-building-block-view.md#generated-model]
 ```
 
 - **Used for** — writing the container, component, and code levels of the C4 model from the code.

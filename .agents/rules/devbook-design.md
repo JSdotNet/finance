@@ -12,15 +12,9 @@ requirements, and the component-library recommendation per channel.
 It is guideline-level only. Concrete artifacts produced *from* these
 guidelines — wireframes, user flows, prototypes, screenshots — are not stored
 here. The agreed screens of a bounded context are its demos, in
-`.devbook/domain/<context>/*.demo.html`, per `devbook-domain.md`.
+`.devbook/domain/<context>/*.demo.html`, per `devbook-demos.md`.
 
-Finance's one exception is `finance-app.demo.html`: the whole product's design
-as a click demo, kept in `design/` until the domain is modelled and its screens
-move to the contexts' demos. It follows `devbook-domain.md`'s demo rules except
-that it may keep more than one variant, carries no personal data, and is named
-by the `demo` field of `README.md#provenance`.
-
-Beside it, the one HTML file `design/` holds is `demo-template.html`: the template every
+The one HTML file `design/` holds is `demo-template.html`: the template every
 demo is built on, beside the tokens and guidelines it is built from. It changes
 through the same flow as any other `design/` file, carries no `meta` block, and
 has no reading position. The change that edits it runs
@@ -45,28 +39,24 @@ stable, reviewable, offline copy:
 When no upstream source exists, `design/` is itself authoritative and its
 chapters carry the rationale directly.
 
-## Context-loading policy
+## Where a fact lives
 
-- Load `design/` per "Loading a folder" in `devbook-writing.md`, only for design,
-  UX, or UI-implementation tasks, normally after routing through the
-  repository's design flow or a UX specialist agent.
-- UI implementation work (feature or bug) consults `design/` when the change
-  touches visual design, interaction behavior, editing behavior, or
-  accessibility — not by default.
+Which folder keeps a fact, and how a task loads one, is "One folder keeps a fact" in
+`devbook-writing.md`. `design/` ranks second, after `architecture/`. Load it for design and UX
+work, and for UI work that touches visual design, interaction, editing, or accessibility.
 
-## Relationship to other devbook folders
-
-- What each folder answers is "One folder keeps a fact" in `devbook-writing.md`.
-- Channel and stack facts live in `arc42/` and `tech/` — `design/` links to them
-  rather than restating them.
-- `design/` does not define domain concepts; it uses the ubiquitous
-  language from the context's `term` chapters, in `.devbook/domain/<context>/domain.md`.
-- Work items link to the
-  `design/` chapter they realize via `related`.
+- Link to `architecture/` for UI behaviour, a channel, or a stack fact it states, and never
+  restate it here.
+- `component-libraries.md` keeps the adopted library and the reason for it. The
+  library's `tech/` chapter holds its version and rating and links here.
+- A design requirement covers only what a component keeps on its own. A rule it
+  shares with a domain requirement stays in `domain/`, and the design chapter links to it.
+- A work item links to the `design/` chapter it realizes through `related`.
 
 ## Structure
 
-Create files only when a topic has real content.
+Create files only when a topic has real content — do not scaffold empty
+placeholders.
 
 ```
 .devbook/design/
@@ -78,14 +68,13 @@ Create files only when a topic has real content.
   accessibility.md
   component-libraries.md     (per-channel recommendation + rationale)
   demo-template.html         (optional: the template every demo is built on)
-  finance-app.demo.html      (Finance only: the product design as a click demo)
 ```
 
 Add a file only when a topic genuinely does not belong to an existing one, and
 register it in `README.md`'s index in the same change. Reading order needs no
 declaration: `README.md` is `design/`'s root document and is read first, then the
 files in the order shown in the tree above, with anything extra sorted by
-filename after them. See `devbook-chapter-metadata.md`.
+filename after them. See `devbook-chapter-fields.md`.
 
 ## Folder rules
 
@@ -93,7 +82,7 @@ filename after them. See `devbook-chapter-metadata.md`.
   constraint that holds for the whole product (for example a single fixed theme,
   an always-on autosave model, or a canonical content format) belongs in the
   relevant chapter as a prescriptive rule, so no guideline, mock, or example can
-  quietly contradict it. Ground such a constraint in `arc42/` when it also has
+  quietly contradict it. Ground such a constraint in `architecture/` when it also has
   an architectural cause, and link rather than restate.
 - Rules must be prescriptive and testable. Prefer tables, token names, and
   explicit thresholds over prose.
@@ -105,10 +94,10 @@ filename after them. See `devbook-chapter-metadata.md`.
   without a pointer.
 - Cross-channel guidance states the shared rule first, then per-stack mapping —
   it does not fork into unrelated per-stack designs.
-- `component-libraries.md` records a recommendation with rationale, a
-  comparison table, and known gaps. It does not add or pin dependencies;
-  dependency changes go through the repository's package-update workflow, and
-  the adopted result is recorded in `tech/`.
+- `component-libraries.md` records the adopted library per channel with its
+  rationale, a comparison table, and known gaps. It does not add or pin
+  dependencies; dependency changes go through the repository's package-update
+  workflow, and the version lands in `tech/`.
 
 ## Requirements
 
@@ -116,8 +105,7 @@ A rule a component either keeps or breaks — a keyboard path, a token it must
 consume, an accessibility threshold — is a `### Requirement:` chapter under that
 component's own chapter, `type: requirement`, one SHALL sentence, with
 `#### Scenario:` cases beneath it and `tests` naming what proves it. The reason
-is `devbook-domain.md`'s: the heading shape is OpenSpec's, so a tool that reads
-OpenSpec reads these rules without being taught anything.
+is `devbook-domain-behaviour.md`'s: the prefix tells a rule from the guidance around it.
 
 ```markdown
 ### Requirement: Reorder by keyboard
@@ -138,8 +126,9 @@ The sortable list SHALL let every item be moved without a pointer.
 
 A design requirement is proved `e2e`: the rendered component driven by
 keyboard or pointer, or compared by a visual test. A requirement with no
-scenario, or whose `tests` reach no `e2e`, is reported as a coverage warning.
-A requirement that no longer holds is removed by a change's `REMOVED` delta.
+scenario is reported as a warning; one with no `tests`, or whose `tests` reach
+no `e2e`, as a warning below `policy["testing.level"]` 2 and an error from 2.
+A requirement that no longer holds is removed.
 Guidance a component cannot break on its own — a principle, a rationale, a
 comparison — stays prose in the component chapter.
 
@@ -149,9 +138,8 @@ Every `design/` file and every `##` chapter carries a metadata block per
 `devbook-chapter-metadata.md`.
 
 A block carries no `status`: a merged guideline is agreed and binding for
-implementation. A guideline that is no longer to be followed is removed by a
-change's `REMOVED` delta, per `devbook-changes.md`; one still being written is
-an open change, not a chapter here.
+implementation. A guideline that is no longer to be followed is removed;
+one still being written is an open change, not a chapter here.
 
 `type` is `requirement` on a requirement chapter and absent everywhere else, so
 a guideline's block ends up empty. **Keep the empty `meta` fence** — it

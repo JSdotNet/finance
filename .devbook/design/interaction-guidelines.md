@@ -1,7 +1,7 @@
 # Interaction Guidelines
 
 ```meta
-related: [.devbook/design/design-principles.md#no-save-buttons, .devbook/design/accessibility.md, .devbook/arc42/08-crosscutting-concepts.md#persistence]
+related: [.devbook/design/design-principles.md#no-save-buttons, .devbook/design/accessibility.md, .devbook/architecture/08-crosscutting-concepts.md#persistence]
 ```
 
 > Binding interaction rules for Finance, adapted from Backlog's `interaction-guidelines.md`,
@@ -20,7 +20,7 @@ related: [.devbook/design/design-principles.md#no-save-buttons, .devbook/design/
 ## Auto-Save
 
 ```meta
-related: [.devbook/design/design-principles.md#no-save-buttons, .devbook/arc42/08-crosscutting-concepts.md#persistence]
+related: [.devbook/design/design-principles.md#no-save-buttons, .devbook/architecture/08-crosscutting-concepts.md#persistence]
 ```
 
 There is no manual save anywhere in Finance. Every edit is written to the user's data folder
@@ -109,7 +109,7 @@ Rules:
 ### Changes from Another PC
 
 ```meta
-related: [.devbook/arc42/08-crosscutting-concepts.md#persistence]
+related: [.devbook/architecture/08-crosscutting-concepts.md#persistence]
 ```
 
 OneDrive can replace a data file while Finance is open, when the user edited on another PC.

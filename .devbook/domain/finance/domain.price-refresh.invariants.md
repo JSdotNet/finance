@@ -20,7 +20,7 @@ related: [.devbook/domain/finance/domain.price-refresh.md#price-refresh]
 
 ```meta
 type: invariant
-related: [.devbook/arc42/08-crosscutting-concepts.md#external-integration]
+related: [.devbook/architecture/08-crosscutting-concepts.md#external-integration]
 ```
 
 When the price service gives no answer, a refresh adds no valuation to any holding

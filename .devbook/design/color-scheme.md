@@ -405,7 +405,7 @@ Rules:
 ## Per-Stack Token Mapping
 
 ```meta
-related: [.devbook/design/component-libraries.md, .devbook/arc42/04-solution-strategy.md#local-first-desktop-application]
+related: [.devbook/design/component-libraries.md, .devbook/architecture/04-solution-strategy.md#local-first-desktop-application]
 ```
 
 Finance renders its UI in WebView2, so the tokens are CSS custom properties. The MAUI shell

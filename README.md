@@ -13,19 +13,19 @@ drafted in [`.devbook/`](.devbook/); the first feature slices come next.
 
 | Decision | Why | Record |
 | --- | --- | --- |
-| One .NET MAUI Blazor Hybrid desktop app | Works fully offline; nothing to host | [Frontend](.devbook/arc42/adr/0010-frontend.md) |
-| JSON files in a OneDrive folder, written whole and atomically | The user owns and can read their data | [Persistence](.devbook/arc42/adr/0005-persistence.md) |
-| A UI-free model and store behind the desktop shell | Testable in memory and end to end | [Building block view](.devbook/arc42/05-building-block-view.md) |
-| Aspire and Playwright for development | One command to start, one path to test | [Deployment view](.devbook/arc42/07-deployment-view.md#development) |
+| One .NET MAUI Blazor Hybrid desktop app | Works fully offline; nothing to host | [Frontend](.devbook/architecture/adr/0010-frontend.md) |
+| JSON files in a OneDrive folder, written whole and atomically | The user owns and can read their data | [Persistence](.devbook/architecture/adr/0005-persistence.md) |
+| A UI-free model and store behind the desktop shell | Testable in memory and end to end | [Building block view](.devbook/architecture/05-building-block-view.md) |
+| Aspire and Playwright for development | One command to start, one path to test | [Deployment view](.devbook/architecture/07-deployment-view.md#development) |
 
-Start reading at [01. Introduction and Goals](.devbook/arc42/01-introduction-and-goals.md) and
+Start reading at [01. Introduction and Goals](.devbook/architecture/01-introduction-and-goals.md) and
 the [`finance` context](.devbook/domain/finance/context.md).
 
 ## Repository layout
 
 ```text
 .devbook/
-  arc42/    architecture chapters and decision records
+  architecture/  architecture chapters and decision records
   domain/   the finance bounded context and its language
   design/   design principles, tokens, and component guidelines
   tech/     the technology graph
