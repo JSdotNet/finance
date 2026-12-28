@@ -21,7 +21,7 @@ related: [.devbook/domain/banking/domain.transaction-import.md#transaction-impor
 
 ```meta
 type: invariant
-related: [.devbook/domain/banking/domain.bank-connection.md#bank-connection, .devbook/arc42/05-building-block-view.md#integration-seam]
+related: [.devbook/domain/banking/domain.bank-connection.md#bank-connection, .devbook/architecture/05-building-block-view.md#integration-seam]
 ```
 
 An import records transactions only from the lines of a bank connection, so only from a

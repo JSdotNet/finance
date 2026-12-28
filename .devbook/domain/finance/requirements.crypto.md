@@ -161,7 +161,7 @@ The system SHALL show per year the cashback of a platform's payment card, with t
 
 ```meta
 type: requirement
-related: [.devbook/domain/finance/features.crypto.md#price-refresh, .devbook/domain/finance/domain.price-refresh.md#price-refresh, .devbook/arc42/05-building-block-view.md#integration-seam]
+related: [.devbook/domain/finance/features.crypto.md#price-refresh, .devbook/domain/finance/domain.price-refresh.md#price-refresh, .devbook/architecture/05-building-block-view.md#integration-seam]
 ```
 
 The system SHALL set the value of the holdings from the prices of the price service when the person chooses Refresh prices and the service answers.
@@ -190,7 +190,7 @@ Proved by: scenarios.md#the-failed-refresh-is-named-and-nothing-changed
 
 ```meta
 type: requirement
-related: [.devbook/domain/finance/features.crypto.md#price-refresh, .devbook/design/interaction-guidelines.md#error-states, .devbook/arc42/adr/0007-application-layer.md]
+related: [.devbook/domain/finance/features.crypto.md#price-refresh, .devbook/design/interaction-guidelines.md#error-states, .devbook/architecture/adr/0007-application-layer.md]
 ```
 
 The system SHALL say in an error on Crypto that the prices could not be refreshed, what failed, the day of the last entry, and that nothing was changed.
@@ -218,7 +218,7 @@ The system SHALL offer Try again in the refresh error, which starts the price re
 
 ```meta
 type: requirement
-related: [.devbook/domain/finance/features.crypto.md#price-refresh, .devbook/arc42/08-crosscutting-concepts.md#external-integration]
+related: [.devbook/domain/finance/features.crypto.md#price-refresh, .devbook/architecture/08-crosscutting-concepts.md#external-integration]
 ```
 
 The system SHALL keep Crypto and every other page usable while the price service does not answer.

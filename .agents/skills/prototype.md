@@ -52,7 +52,7 @@ A question that is both is two prototypes.
 | Design system | `.devbook/design/` — principles, tokens, component guidelines; `src/Orders.Web/theme/tokens.css` | colour, type, spacing, and radius tokens; component anatomy and states; the do/don't rules |
 | Storybook | `src/Orders.Web/**/*.stories.tsx`, run with `npm run storybook` | each component's rendered markup, its variants, and the copy and states the stories show |
 | Existing screens | `src/Orders.Web/Pages/` | layout, navigation, and how screens are composed |
-| Prototypes | `prototypes/<slug>.html`, ignored by git | where this procedure writes — never under `.devbook/` or `openspec/` |
+| Prototypes | `prototypes/<slug>.html`, ignored by git | where this procedure writes — never under `.devbook/` |
 
 - A token or component the design system names wins over one a story or a screen improvises.
   With Storybook running, take a component's markup from its rendered story.
@@ -137,7 +137,7 @@ when one context's screens outgrow one file. Past 500 KB is allowed; say the siz
 - Open it in the host's inline browser when it has one; otherwise give the path.
 - **The answer, one line, first**, for whoever asked — never written into the file. Then where it
   lands: a UI answer as the file itself, carried into `domain/` as a demo with one variant — in a
-  `flow-spec` pull request or by a proposal, its author's choice; a
+  `flow-spec` pull request; a
   logic answer as a delta to `domain.md` or an invariants subpage; or nowhere, the
   file kept as evidence of what was tried. A person decides; the answer is a proposal until they do.
 - Then the path, the size, the screens or walkthroughs shown, per convention the guideline,
@@ -146,7 +146,7 @@ when one context's screens outgrow one file. Past 500 KB is allowed; say the siz
 
 ## Never
 
-- Write into `.devbook/` or `openspec/`. A person carries the answer there, never this procedure.
+- Write into `.devbook/`. A person carries the answer there, never this procedure.
 - Write a stage, status, verdict, or page name into the file.
 - Change a source file, a story, or a guideline to make the prototype fit. A gap is a finding.
 - Merge the prototype, harden it, or present it as the implementation.

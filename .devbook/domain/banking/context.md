@@ -4,7 +4,7 @@
 index: root
 type: context
 c4: [finance.app]
-related: [.devbook/domain/banking/domain.md, .devbook/domain/finance/context.md, .devbook/domain/budgeting/context.md, .devbook/arc42/05-building-block-view.md#integration-seam, .devbook/arc42/08-crosscutting-concepts.md#external-integration, .devbook/arc42/adr/0004-solution-structure.md]
+related: [.devbook/domain/banking/domain.md, .devbook/domain/finance/context.md, .devbook/domain/budgeting/context.md, .devbook/architecture/05-building-block-view.md#integration-seam, .devbook/architecture/08-crosscutting-concepts.md#external-integration, .devbook/architecture/adr/0004-solution-structure.md]
 demo: [.devbook/design/finance-app.demo.html#overview/import]
 ```
 
@@ -32,8 +32,8 @@ money.
 | The budget | [Budgeting](../budgeting/context.md) |
 | The months, and every figure built on the transactions | [Finance](../finance/context.md) |
 | Subscriptions and loans, and which of them a payment belongs to | [Finance](../finance/context.md) |
-| How the API of a bank is reached, and where its credentials are kept | arc42, at the [Integration Seam](../../arc42/05-building-block-view.md#integration-seam) |
-| Where the code of a second bounded context lives | arc42, in [Solution Structure](../../arc42/adr/0004-solution-structure.md) |
+| How the API of a bank is reached, and where its credentials are kept | arc42, at the [Integration Seam](../../architecture/05-building-block-view.md#integration-seam) |
+| Where the code of a second bounded context lives | arc42, in [Solution Structure](../../architecture/adr/0004-solution-structure.md) |
 | Paying, transferring, and trading | Nobody. Banking reads and never acts at the bank. |
 
 **Published language**
@@ -84,15 +84,15 @@ Every row is an ACL, so the table leaves the pattern out. No contract is designe
 CSV is a text file of comma-separated values.
 
 Each source reaches the model through the adapter that the
-[Integration Seam](../../arc42/05-building-block-view.md#integration-seam) reserves. The
+[Integration Seam](../../architecture/05-building-block-view.md#integration-seam) reserves. The
 call to bunq follows
-[External Integration](../../arc42/08-crosscutting-concepts.md#external-integration), so an
+[External Integration](../../architecture/08-crosscutting-concepts.md#external-integration), so an
 outage leaves local work untouched.
 
 ### Inbound dependents (known)
 
 | Consumer | DDD pattern | What it relies on | Mechanism and contract |
 |---|---|---|---|
-| [Finance](../finance/context.md) | ACL, on Finance's side | The cost categories with their roles, the bank accounts with their balance, the categorised transactions, and Payment Match. | The adapter of the [Integration Seam](../../arc42/05-building-block-view.md#integration-seam). No contract is designed yet. |
+| [Finance](../finance/context.md) | ACL, on Finance's side | The cost categories with their roles, the bank accounts with their balance, the categorised transactions, and Payment Match. | The adapter of the [Integration Seam](../../architecture/05-building-block-view.md#integration-seam). No contract is designed yet. |
 | [Budgeting](../budgeting/context.md) | ACL, on Budgeting's side | The cost categories, which a budget line names by id. | In the app, through Banking's published language. No contract is designed yet. |
 | [Finance](../finance/context.md) and [Budgeting](../budgeting/context.md) | Shared Kernel | [Money](../finance/domain.md#money), which all three contexts use for an amount. | No contract is designed yet. |

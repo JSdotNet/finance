@@ -21,7 +21,7 @@ related: [.devbook/domain/finance/features.inflation.md#inflation]
 
 ```meta
 type: requirement
-related: [.devbook/domain/finance/features.inflation.md#price-index-from-cbs, .devbook/domain/finance/domain.price-index.md#yearly-rate, .devbook/domain/finance/tax-years.md, .devbook/arc42/05-building-block-view.md#integration-seam]
+related: [.devbook/domain/finance/features.inflation.md#price-index-from-cbs, .devbook/domain/finance/domain.price-index.md#yearly-rate, .devbook/domain/finance/tax-years.md, .devbook/architecture/05-building-block-view.md#integration-seam]
 ```
 
 The system SHALL use as a year's price change the official yearly rate of the consumer price index that CBS publishes, and not a rate worked out from a rebased index.
@@ -242,7 +242,7 @@ The system SHALL show on Inflation the change of the gross pay since the first y
 
 ```meta
 type: requirement
-related: [.devbook/domain/finance/features.inflation.md#price-index-from-cbs, .devbook/arc42/08-crosscutting-concepts.md#external-integration]
+related: [.devbook/domain/finance/features.inflation.md#price-index-from-cbs, .devbook/architecture/08-crosscutting-concepts.md#external-integration]
 ```
 
 The system SHALL keep Inflation and every other page usable while CBS does not answer.
