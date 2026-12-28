@@ -108,7 +108,7 @@ as a background. A failed save state is a small mark, so it takes `color-pill-re
 | `color-error` | `#FBE4E2` | Danger alert, validation summaries |
 | `color-error-text` | `#B42318` | A loss, error text and icons, invalid input outlines, a destructive quiet button |
 | `color-info` | `#F1F5FC` | Info alert, the highlighted row of a table |
-| `color-info-text` | `#2457C5` | The financial room, and the stripe of an info alert |
+| `color-info-text` | `#2457C5` | The financial room, a figure the page points out, and the stripe of an info alert |
 
 ### Neutral and Text
 
@@ -306,6 +306,9 @@ Rules:
 - **Text in a chart MUST reach 4.5:1.** Which colours it takes is in `components.md#charts`.
 - **A neutral column**, such as a year that is not the subject or a "not updated" bar, takes
   `chart-neutral`. The one column the chart is about takes a hue.
+- **A reference bar is muted ink.** When a list compares two bars, the reference bar, such as
+  "Without car" or "Needed to keep pace", takes `chart-ink-muted`. The bar the page is about
+  takes its hue.
 - **Light steps are legend-backed.** Ramp steps 1 to 5 and `chart-forecast` sit below the 3:1
   a mark owes its surface. A chart using them MUST print every part's value beside its
   swatch, so the figure never depends on telling the steps apart.
@@ -557,7 +560,7 @@ MUST be replaced by a token.
 | `color-pill-purple` | `#F1E8F7` |
 | `color-pill-purple-ink` | `#6B2E8F` |
 
-These forty-seven palette tokens, the eleven ramp tokens in `#brand-ramp`, and the tokens in
+These forty-eight palette tokens, the eleven ramp tokens in `#brand-ramp`, and the tokens in
 `#amount-tokens` and `#chart-roles` are the whole colour palette. The chart ramp steps, `chart-forecast`, and `chart-money-out` are values of
 their own because the boards draw them and no palette token holds them.
 

@@ -64,7 +64,9 @@ shows each state in the vocabulary below.
 ```
 
 One indicator beside what is being edited says what has been written. It stands in the head of
-the card, or above the table, per `components.md#save-state`. A screen without fields shows none.
+the card, or above the table, per `components.md#save-state`. A screen with nothing to edit shows none.
+A control that only feeds a calculation, and whose value Finance does not keep, needs none, per
+`design-principles.md#no-save-buttons`.
 The vocabulary is fixed.
 
 | State | Label | Icon | Colour | Meaning |

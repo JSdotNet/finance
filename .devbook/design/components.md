@@ -111,6 +111,7 @@ A key figure card holds a label, one figure, and one line under it.
 | The figure is | Colour |
 |---|---|
 | The financial room | `color-info-text` |
+| A figure the page points out, such as net income since 2020, what the person earns now, or a multiplier | `color-info-text` |
 | Good news, such as a debt-free year brought forward | `color-success-text` |
 | Something that needs the person's attention | `color-warning-text` |
 
@@ -134,7 +135,7 @@ balance sheet instead.
 ## Button
 
 ```meta
-related: [.devbook/design/design-principles.md#low-chrome-content-first, .devbook/design/design-principles.md#no-save-buttons]
+related: [.devbook/design/design-principles.md#low-chrome-content-first, .devbook/design/design-principles.md#no-save-buttons, .devbook/domain/finance/requirements.savings-goals.md#requirement-a-new-goal-starts-in-a-form]
 demo: [.devbook/design/finance-app.demo.html#overview/close-month, .devbook/design/finance-app.demo.html#overview/import, .devbook/design/finance-app.demo.html#savings-new/new-goal]
 ```
 
@@ -152,6 +153,7 @@ demo: [.devbook/design/finance-app.demo.html#overview/close-month, .devbook/desi
 | Pressed | Primary takes `color-primary-dark`. |
 | Text only | A button MUST NOT carry an icon. |
 | Wording | The text starts with a verb and SHOULD name its object: "Close October", "Import bank CSV". |
+| Wording for a blank form | A button that opens a blank form MAY instead say New and the object: "New goal". |
 | Element | An action is a `button`. A move to another screen MAY be a link with a button's look. |
 
 ## Link
@@ -219,7 +221,7 @@ demo: [.devbook/design/finance-app.demo.html#cashflow/categories, .devbook/desig
 | Cell | `spacing-sm` above and below, `spacing-ms` at the sides, with a `color-divider-subtle` rule under each row. |
 | Hover | The row takes `color-background-hover`. |
 | Amount column | Right-aligned under a right-aligned header. |
-| Date | `font-family-mono`. |
+| Date, month, or year | `font-family-mono`, left-aligned under a left-aligned header. |
 | Group row | `color-background` with `color-text-primary`. It spans the table and heads the rows below it. |
 | Highlighted row | The row the page is about: `color-info` with `font-weight-bold`. |
 | Muted row | `color-text-secondary`, for a row that no longer counts. |
@@ -303,6 +305,7 @@ demo: [.devbook/design/finance-app.demo.html#savings-new/new-goal, .devbook/desi
 | Hint | Below the field at `font-size-sm` in `color-text-secondary`, linked through `aria-describedby`. |
 | Fields that belong together | A `fieldset` with a `legend` in the **Field label** style. |
 | Layout | Columns of at least 200 px, with a `spacing-md` gap. |
+| Short number fields | In a side card, up to three in one fieldset MAY share a row below that width, such as the low, expected, and high return. |
 | Invalid | The edge takes `color-error-text`, with the message `interaction-guidelines.md#entering-amounts` describes. |
 
 ## Save State
@@ -317,7 +320,7 @@ meanings are in `interaction-guidelines.md#save-state-indicator-vocabulary`.
 
 | Rule | Requirement |
 |---|---|
-| Place | At the right in the head of the card being edited, or above the table being edited. |
+| Place | At the right in the head of the card being edited, above the table being edited, or beside a segmented control whose choice Finance keeps. |
 | Look | An `icon-sm` icon and `font-size-sm` text in `color-text-secondary`. |
 | Failed | `color-pill-red` with `color-pill-red-ink`, `border-radius-md`, and a quiet Retry button. |
 
@@ -352,7 +355,8 @@ A fact list shows a short calculation or a few named figures.
 |---|---|
 | Term | At the left in `color-text-secondary`. |
 | Figure | At the right, right-aligned, per `typography-and-layout.md#amounts`. |
-| Result | The last row, `font-weight-semibold`. |
+| Result | In a calculation that ends in a result, the last row, `font-weight-semibold`. |
+| Separate figures | A list of separate figures has no result row. |
 | Accessible form | A description list, `dl`. |
 
 ## Goal Card
@@ -434,6 +438,8 @@ demo: [.devbook/design/finance-app.demo.html#overview/split, .devbook/design/fin
 | Rule | Requirement |
 |---|---|
 | Size | At least `font-size-xs` at every size the chart is drawn. |
+| Month and year labels | Under an axis they take `font-family-base`. |
+| Amounts | `font-family-mono`. |
 | Colour | `chart-ink`, `chart-ink-muted`, or the series colour when that reaches 4.5:1. |
 | Label of an orange series | `color-warning-text`. |
 | Label of a light ramp step | `chart-ink-muted`. |

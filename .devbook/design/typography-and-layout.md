@@ -18,7 +18,7 @@ related: [.devbook/design/color-scheme.md, .devbook/design/design-principles.md#
 |---|---|---|
 | `font-family-base` | `'Hanken Grotesk', 'Segoe UI Variable', 'Segoe UI', sans-serif` | Body text, labels, inputs, buttons |
 | `font-family-heading` | `'Hanken Grotesk', 'Segoe UI Variable', 'Segoe UI', sans-serif` | Headings and display text |
-| `font-family-mono` | `'IBM Plex Mono', 'Cascadia Mono', Consolas, monospace` | Amounts, dates, and every other figure; raw data views |
+| `font-family-mono` | `'IBM Plex Mono', 'Cascadia Mono', Consolas, monospace` | Amounts, dates, and every other figure, except month and year labels under a chart axis; raw data views |
 
 Rules:
 
@@ -248,6 +248,9 @@ Columns share the width equally and wrap when one would fall below its minimum.
 | Goal cards | 280 px |
 | Legend entries | 220 px |
 | Form fields, steps | 200 px |
+
+Up to three short number fields of one fieldset MAY share a row in a side card below that
+width, per `components.md#form-fields`.
 
 A main card with a side card takes two thirds and one third, and the side is at least 280 px.
 
