@@ -5,7 +5,7 @@ related: [.devbook/architecture/adr/README.md]
 ```
 
 Each record holds the decision on one concern in full. The [index](adr/README.md) adds the standing
-choice and the status of each.
+choice of each.
 
 | Group | Records |
 | --- | --- |

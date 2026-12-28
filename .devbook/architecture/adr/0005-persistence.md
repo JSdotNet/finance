@@ -1,7 +1,7 @@
 # Persistence
 
 ```meta
-date: 2026-12-24
+date: 2026-12-29
 related: [.devbook/architecture/04-solution-strategy.md#files-as-the-store, .devbook/architecture/08-crosscutting-concepts.md#persistence, .devbook/architecture/07-deployment-view.md#production, .devbook/architecture/adr/0007-application-layer.md]
 ```
 
@@ -170,6 +170,12 @@ flowchart TD
 
 The change counts from the moment the marker exists. A crash before it leaves every old file, and a
 crash after it is finished at the next start.
+
+- A temporary file has the name of its original with `.tmp` behind it, and the marker is `save.commit`.
+  Finance reads neither as a record, so a copy that OneDrive uploads does no harm.
+- A failure before the marker exists fails the save. Finance deletes the temporary files it wrote.
+- A failure after it, such as a file OneDrive has locked, does not undo the save. Finance tries the
+  replace again before the next save, and at the next start at the latest.
 
 ### Read Side
 

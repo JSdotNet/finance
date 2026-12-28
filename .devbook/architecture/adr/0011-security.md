@@ -38,7 +38,7 @@ data. Its secrets stay on the PC, encrypted by Windows for the current user.
 ```
 
 - Anyone with access to the Windows or OneDrive account can read the records.
-  [Risk R4](../11-risks-and-technical-debt.md#risks) accepts that.
+  [Risk R4](../11-risks-and-technical-debt.md#risks) covers that.
 - A secret does not move to a new PC. The user sets it up again.
 
 ## Where Finance Differs

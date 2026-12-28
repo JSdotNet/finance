@@ -17,8 +17,8 @@ related: [.devbook/architecture/adr/0005-persistence.md, .devbook/architecture/a
 
 | Node | Runs | Notes |
 | --- | --- | --- |
-| Windows PC | Finance and its libraries | One installation, as a signed MSIX package per [Packaging and Release](adr/0021-packaging-and-release.md). |
-| Data folder | The JSON files | A folder the user picks under their OneDrive. Its layout is in [08](08-crosscutting-concepts.md#persistence). |
+| Windows PC | Finance and its libraries, `Finance.ServiceDefaults` included | One installation, as a signed MSIX package per [Packaging and Release](adr/0021-packaging-and-release.md). |
+| Data folder | The JSON files | A folder the user picks under their OneDrive and sets to stay available offline. Its layout is in [08](08-crosscutting-concepts.md#persistence). |
 | Local application data | Settings, bunq secrets, the call log, and the diagnostic log | Never in the data folder, so OneDrive never gets them. |
 | OneDrive client | Microsoft's sync client | Backs up the data folder. Finance neither starts nor controls it. |
 | OneDrive | Microsoft's cloud storage | Holds the backup and its version history. It is the user's own account, not a Finance resource. |
