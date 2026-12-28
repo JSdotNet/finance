@@ -7,7 +7,7 @@
 <script type="application/json" id="demo-meta">{"question": ""}</script>
 </head>
 <body>
-<!-- template:begin hash=sha256:a293a0ff25c482c7a38568679666f2d1e98583290444623b46ff7249ac16de38 -->
+<!-- template:begin hash=sha256:5233024d023f212b5a6ee8e790028ada682b3e2458ee9271c63a531b6fd0d383 -->
 <!--
   The managed region of the demo template. A demo copies it byte for byte and never edits it:
   a change to it is a change to .devbook/design/demo-template.html, and every demo is refreshed
@@ -84,6 +84,7 @@
     --color-background-step: #FAFBF9;
     --color-background-overlay: rgba(21,32,28,0.45);
     --color-border: #CBD2CC;
+    --color-border-control: #7A857F;
     --color-border-strong: #8A948E;
     --color-border-focus: #0E5E50;
     --color-divider: #E2E5E0;
@@ -220,20 +221,20 @@
   .room { color: var(--color-info-text); }
   .caution { color: var(--color-warning-text); }
 
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--spacing-sm); min-height: 44px; padding: 0 var(--spacing-md); border: var(--border-width) solid var(--color-border); border-radius: var(--border-radius-md); background: var(--color-background-alt); color: var(--color-text-primary); font: var(--font-weight-semibold) var(--font-size-sm) var(--font-family-base); text-decoration: none; cursor: pointer; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--spacing-sm); min-height: 44px; padding: 0 var(--spacing-md); border: var(--border-width) solid var(--color-border-control); border-radius: var(--border-radius-md); background: var(--color-background-alt); color: var(--color-text-primary); font: var(--font-weight-semibold) var(--font-size-sm) var(--font-family-base); text-decoration: none; cursor: pointer; }
   .btn:hover { background: var(--color-background-hover); }
   .btn-primary { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-text-inverse); }
   .btn-primary:hover { background: var(--color-primary-light); border-color: var(--color-primary-light); }
   .btn-primary:active { background: var(--color-primary-dark); border-color: var(--color-primary-dark); }
   .btn-danger { color: var(--color-error-text); border-color: var(--color-error-text); }
   .btn-ghost { border-color: transparent; background: transparent; color: var(--color-text-link); }
-  .seg { display: inline-flex; border: var(--border-width) solid var(--color-border); border-radius: var(--border-radius-md); overflow: hidden; background: var(--color-background-alt); }
+  .seg { display: inline-flex; border: var(--border-width) solid var(--color-border-control); border-radius: var(--border-radius-md); overflow: hidden; background: var(--color-background-alt); }
   .seg button { min-height: 44px; padding: 0 var(--spacing-md); border: 0; background: none; color: var(--color-text-primary); font: var(--font-weight-semibold) var(--font-size-sm) var(--font-family-base); cursor: pointer; }
   .seg button[aria-pressed="true"] { background: var(--color-nav-background); color: var(--color-nav-text-strong); }
 
   .field { display: grid; gap: var(--spacing-xs); }
   .field > span, .field > label, .demo-stage legend { font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold); }
-  .demo-stage input:not([type="checkbox"], [type="radio"], [type="range"]), .demo-stage select, .demo-stage textarea { min-height: 44px; padding: 0 var(--spacing-ms); border: var(--border-width) solid var(--color-border); border-radius: var(--border-radius-md); background: var(--color-background-alt); color: var(--color-text-primary); font: var(--font-weight-medium) var(--font-size-base) var(--font-family-base); }
+  .demo-stage input:not([type="checkbox"], [type="radio"], [type="range"]), .demo-stage select, .demo-stage textarea { min-height: 44px; padding: 0 var(--spacing-ms); border: var(--border-width) solid var(--color-border-control); border-radius: var(--border-radius-md); background: var(--color-background-alt); color: var(--color-text-primary); font: var(--font-weight-medium) var(--font-size-base) var(--font-family-base); }
   .demo-stage input[inputmode="decimal"], .demo-stage input[type="number"] { font-family: var(--font-family-mono); font-variant-numeric: var(--font-variant-amount); }
   .demo-stage input[type="range"] { accent-color: var(--color-primary); min-height: 44px; }
   .demo-stage input:user-invalid { border-color: var(--color-error-text); }

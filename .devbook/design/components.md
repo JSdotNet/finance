@@ -141,7 +141,7 @@ demo: [.devbook/design/finance-app.demo.html#overview/close-month, .devbook/desi
 | Kind | Use | Look |
 |---|---|---|
 | Primary | The one main action of a page header, a dialog, or an empty state | `color-primary` fill, `color-text-inverse` |
-| Secondary | Every other action | `color-background-alt` fill, `color-border` edge |
+| Secondary | Every other action | `color-background-alt` fill, `color-border-control` edge |
 | Quiet | A small action beside a message, such as Retry | No edge or fill, `color-text-link` |
 | Quiet, destructive | Throwing something away, such as Discard goal | No edge or fill, `color-error-text` |
 
@@ -179,7 +179,7 @@ calculation. Examples are Years or Months, and Regular schedule or Snowball.
 
 | Rule | Requirement |
 |---|---|
-| Shape | One `color-border` edge at `border-radius-md` holds all options, with `color-border` hairlines between them. |
+| Shape | One `color-border-control` edge at `border-radius-md` holds all options, with hairlines of the same colour between them. |
 | Text | `font-size-sm`, `font-weight-semibold`, `color-text-primary`. |
 | Selected | Exactly one option: `color-nav-background` fill with `color-nav-text-strong`. |
 | Hover | `color-background-hover` on an option that is not selected. |
@@ -198,7 +198,7 @@ Filter chips narrow the list below them to one group.
 
 | Rule | Requirement |
 |---|---|
-| Shape | Separate pills with a `color-border` edge, `border-radius-full`, and a `spacing-sm` gap. They wrap. |
+| Shape | Separate pills with a `color-border-control` edge, `border-radius-full`, and a `spacing-sm` gap. They wrap. |
 | Text | `font-size-sm`, `font-weight-semibold`, `color-text-primary`. |
 | Options | "All" comes first. Exactly one chip is selected. |
 | Selected | `color-nav-background` fill and edge, with `color-nav-text-strong`. |
@@ -297,7 +297,7 @@ demo: [.devbook/design/finance-app.demo.html#savings-new/new-goal, .devbook/desi
 | Rule | Requirement |
 |---|---|
 | Label | Above the field, always visible, in the **Field label** style. |
-| Field | `color-border` edge, `border-radius-md`, `spacing-ms` at the sides, `font-size-base`, `font-weight-medium`. |
+| Field | `color-border-control` edge, `border-radius-md`, `spacing-ms` at the sides, `font-size-base`, `font-weight-medium`. |
 | Amount or percentage | `font-family-mono`, right-aligned, without `€` or `%` in the field. |
 | Unit | It stands in the label: "Yearly increase (%)". |
 | Hint | Below the field at `font-size-sm` in `color-text-secondary`, linked through `aria-describedby`. |

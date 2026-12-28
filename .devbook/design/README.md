@@ -158,11 +158,12 @@ with the tokens here, and every value the boards use was given a token:
 
 Each value and the token it lands on is listed in `color-scheme.md#finance-app-design-mapping`
 and `typography-and-layout.md#finance-app-design-mapping`. Where the design misses an
-accessibility threshold, `color-scheme.md#contrast-rules` records the gap for the user to settle.
+accessibility threshold, `color-scheme.md#contrast-rules` records what Finance does instead.
 
 **The demo.** `finance-app.demo.html` is that design as a click demo. On 2026-12-28 the user
 made it leading over these chapters and over the boards. The accessibility, keyboard, and
-failure rules a demo cannot show stay in force.
+failure rules a demo cannot show stay in force. The demo leads on how a screen looks, not on
+what Finance does: where it and a requirement in `.devbook/domain/` differ, the demo changes.
 
 ## Metadata
 
