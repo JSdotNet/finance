@@ -4,20 +4,10 @@
 related: [.devbook/design/color-scheme.md, .devbook/design/design-principles.md#low-chrome-content-first, .devbook/design/accessibility.md]
 ```
 
-> Finance's non-colour tokens, plus how amounts of money are set. Adapted from Backlog's
-> `typography-and-layout.md`, which drew on the JSdotNet design style guide, and brought in
-> line with the Finance App Design named in `README.md#provenance`. This file declares the
-> non-colour token values. Colour values live in `color-scheme.md`, and every other file
-> references token names.
-
-The tokens cover:
-
-- Type scale and fonts.
-- Spacing and density.
-- Layout.
-- Radius.
-- Elevation and z-index.
-- Iconography.
+> This file declares every token value that is not a colour, and says how amounts of money are
+> set. It is adapted from Backlog's `typography-and-layout.md`, which drew on the JSdotNet design
+> style guide, and brought in line with the Finance App Design named in `README.md#provenance`.
+> Colour values live in `color-scheme.md`, and every other file references token names.
 
 ## Font Families
 
@@ -38,8 +28,9 @@ Rules:
 - The fonts MUST ship as `woff2` files in the UI library's own `wwwroot`, loaded with
   `@font-face`. Finance is local-first, so a web font service is not an option. Backlog
   declared its fonts and never loaded them; Finance MUST NOT repeat that.
-- Hanken Grotesk is bundled at weights 400, 500, 600, and 700, and IBM Plex Mono at 400 and
-  500. These are the weights the Finance App Design loads.
+- Hanken Grotesk and IBM Plex Mono are both bundled at weights 400, 500, 600, and 700. Totals
+  and highlighted rows set amounts at 600 and 700, and a weight that is not bundled would be
+  drawn as a false bold.
 - Headings keep their own token, with the base value, so a later display face changes one
   token and no component.
 - IBM Plex Mono is the amount font: every digit has one width, so columns of figures line
@@ -52,8 +43,8 @@ Rules:
 related: [.devbook/design/accessibility.md#target-sizes-and-text]
 ```
 
-A modular scale on a 16 px (1 rem) base. Use `rem` in the WebView2 UI. MUST NOT introduce
-sizes outside this scale. The Finance App Design's fourteen sizes all fall on it or within
+The type scale is modular, on a 16 px (1 rem) base. The WebView2 UI sets sizes in `rem`.
+Product code MUST NOT use a size outside this scale. The Finance App Design's fourteen sizes all fall on it or within
 one step of it; `#finance-app-design-mapping` lists where each one lands. A calculator's result is
 a normal key figure, with no size of its own.
 
@@ -326,6 +317,23 @@ Inputs and chips are flat. A pressed control changes colour and takes no inset s
 | `z-index-tooltip` | 500 | Tooltips (always on top) |
 
 Product code MUST NOT use arbitrary z-index values such as `9999`. Use only the scale.
+
+## Motion Tokens
+
+```meta
+related: [.devbook/design/interaction-guidelines.md#motion-and-reduced-motion]
+```
+
+Which interaction takes which token is in
+`interaction-guidelines.md#motion-and-reduced-motion`.
+
+| Duration token | Value | Easing token | Value |
+|---|---|---|---|
+| `transition-instant` | 0ms | `ease-linear` | linear |
+| `transition-fast` | 150ms | `ease-in` | cubic-bezier(0.4,0,1,1) |
+| `transition-base` | 250ms | `ease-out` | cubic-bezier(0,0,0.2,1) |
+| `transition-slow` | 350ms | `ease-in-out` | cubic-bezier(0.4,0,0.2,1) |
+| `transition-page` | 500ms | `ease-bounce` | cubic-bezier(0.34,1.56,0.64,1) |
 
 ## Iconography
 

@@ -46,7 +46,10 @@ minimums are these:
 | Text in a chart | 4.5:1 |
 | Focus ring, control borders, icons, chart marks | 3:1 (non-text) |
 
-- `color-text-disabled` and `color-divider` are exempt.
+- `color-text-disabled`, `color-divider`, and `color-divider-subtle` are exempt.
+- `chart-track`, `chart-grid`, and `chart-axis` are exempt, because they carry no figure. The
+  light ramp steps and `chart-forecast` are exempt under the rule for light steps in
+  `color-scheme.md#chart-roles`.
 - Colour MUST NOT be the only way information is conveyed. Pair it with text, an icon, a
   sign, or shape. An amount's direction is carried by its `+` or `−` sign, or by its label.
 - The pairs that miss their minimum are listed in `color-scheme.md#contrast-rules`.
@@ -70,7 +73,7 @@ related: [.devbook/design/design-principles.md#keyboard-first, .devbook/design/i
 | Reorder | Reordering MUST be possible from the keyboard. See `interaction-guidelines.md#keyboard-accessible-reordering`. |
 | Table cells | In a data table, arrow keys SHOULD move between cells. |
 | Row actions | A row's actions MUST be reachable without a pointer. |
-| Shortcuts | Shortcuts MUST be discoverable through the command palette, and MUST NOT override Windows or assistive-technology shortcuts. |
+| Shortcuts | Shortcuts MUST be discoverable in a list of shortcuts that opens from the keyboard, and MUST NOT override Windows or assistive-technology shortcuts. |
 | Custom controls | An element that is not natively focusable but becomes interactive MUST get `tabindex="0"` and a visible focus style. |
 
 ## Screen Reader Announcements

@@ -8,8 +8,7 @@ related: [.devbook/architecture/04-solution-strategy.md#local-first-desktop-appl
 > turn them into tokens and interaction specifications. They are adapted from Backlog's
 > design principles, which in turn drew on the JSdotNet design style guide.
 
-Each principle lists testable rules. Treat every MUST and MUST NOT as a design review
-acceptance criterion.
+How to read MUST, MUST NOT, and SHOULD is in `README.md#how-to-use-this-folder`.
 
 ## One Light Theme
 
@@ -39,8 +38,7 @@ are an accessibility setting rather than a theme choice. See
 related: [.devbook/architecture/04-solution-strategy.md#local-first-desktop-application, .devbook/architecture/08-crosscutting-concepts.md#persistence]
 ```
 
-Finance is local-first. Its records are JSON files in the user's own data folder, and no
-workflow needs a network.
+What local-first means is in the [glossary](../architecture/12-glossary.md#terms).
 
 | Rule | Requirement |
 |---|---|
@@ -56,8 +54,6 @@ workflow needs a network.
 ```meta
 related: [.devbook/design/interaction-guidelines.md#auto-save]
 ```
-
-Every change is saved automatically.
 
 | Rule | Requirement |
 |---|---|
@@ -85,8 +81,6 @@ The pointer is an accelerator, not a requirement.
 
 ```meta
 ```
-
-The chrome recedes so the user's own figures are the main surface.
 
 | Rule | Requirement |
 |---|---|
