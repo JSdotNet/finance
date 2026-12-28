@@ -128,7 +128,8 @@ Directory.Build.props, Directory.Packages.props, global.json, nuget.config, Fina
 | `Finance.App.Maui` | Everything the application ships |
 
 - Nothing under `Domain/` uses files, HTTP, MCP, `Storage/`, or a use case.
-- Only `Storage/` reads and writes files.
+- Only `Storage/` reads and writes files, with one exception. An import adapter may read the file the user
+  picked, such as a [RegioBank CSV file](0020-bank-connections.md). It never writes one.
 - Only the bank, price, and price index adapters use HTTP.
 - `Contracts` references nothing of its own module. It holds the commands and queries other code sends,
   their responses, and the `I…Spec` interfaces.
