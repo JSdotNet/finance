@@ -2,11 +2,11 @@
 
 ```meta
 index: root
-related: [.devbook/arc42/02-constraints.md#technical-constraints, .devbook/arc42/04-solution-strategy.md#local-first-desktop-application]
+related: [.devbook/architecture/02-constraints.md#technical-constraints, .devbook/architecture/04-solution-strategy.md#local-first-desktop-application]
 ```
 
 > `.devbook/design/` holds the UX and visual design guidelines for Finance: how the product
-> looks and behaves for the one person who uses it. It complements `.devbook/arc42/`, which
+> looks and behaves for the one person who uses it. It complements `.devbook/architecture/`, which
 > says how Finance is built, and `.devbook/domain/`, which says what Finance is about. This
 > folder holds guidelines, the demo template, and one product demo. Wireframes, user flows,
 > and other prototypes live outside it.
@@ -19,7 +19,7 @@ related: [.devbook/arc42/02-constraints.md#technical-constraints, .devbook/arc42
 Finance is one Windows desktop application. It is .NET MAUI Blazor Hybrid: a native MAUI
 window that renders its whole UI as Razor components inside WebView2, Microsoft's embedded
 Chromium browser control. The stack itself is recorded in
-[the frontend record](../arc42/adr/0010-frontend.md). These files set the binding,
+[the frontend record](../architecture/adr/0010-frontend.md). These files set the binding,
 testable rules that keep every screen of it consistent:
 
 - one set of **design tokens**, declared in `color-scheme.md` and `typography-and-layout.md`,

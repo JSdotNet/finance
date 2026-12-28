@@ -9,7 +9,7 @@ type: domain
 ```meta
 type: aggregate
 aliases: [PriceIndex, CPI, Consumer price index]
-related: [.devbook/domain/finance/domain.price-index.invariants.md#price-index, .devbook/domain/finance/domain.purchasing-power.md#purchasing-power, .devbook/domain/finance/features.inflation.md#inflation, .devbook/domain/finance/tax-years.md, .devbook/arc42/05-building-block-view.md#integration-seam, .devbook/arc42/08-crosscutting-concepts.md#external-integration]
+related: [.devbook/domain/finance/domain.price-index.invariants.md#price-index, .devbook/domain/finance/domain.purchasing-power.md#purchasing-power, .devbook/domain/finance/features.inflation.md#inflation, .devbook/domain/finance/tax-years.md, .devbook/architecture/05-building-block-view.md#integration-seam, .devbook/architecture/08-crosscutting-concepts.md#external-integration]
 ```
 
 The consumer price index (CPI) of Statistics Netherlands (CBS) as Finance holds it: the
@@ -32,8 +32,8 @@ figure comes out are in
 are data, and no chapter lists them.
 
 CBS is an outside source. Its answer reaches the model through the adapter of the
-[Integration Seam](../../arc42/05-building-block-view.md#integration-seam), under the rules
-of [External Integration](../../arc42/08-crosscutting-concepts.md#external-integration).
+[Integration Seam](../../architecture/05-building-block-view.md#integration-seam), under the rules
+of [External Integration](../../architecture/08-crosscutting-concepts.md#external-integration).
 
 The rules are on [the invariants page](domain.price-index.invariants.md#price-index).
 

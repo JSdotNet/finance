@@ -67,7 +67,7 @@ electricity used less the electricity returned.
 
 ```meta
 type: sub-feature
-related: [.devbook/arc42/05-building-block-view.md#integration-seam]
+related: [.devbook/architecture/05-building-block-view.md#integration-seam]
 demo: [.devbook/design/finance-app.demo.html#energy/usage-empty]
 ```
 

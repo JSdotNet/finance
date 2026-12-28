@@ -1,12 +1,12 @@
 # Component Libraries
 
 ```meta
-related: [.devbook/arc42/04-solution-strategy.md#local-first-desktop-application, .devbook/design/color-scheme.md#per-stack-token-mapping, .devbook/design/accessibility.md#keyboard-navigation]
+related: [.devbook/architecture/04-solution-strategy.md#local-first-desktop-application, .devbook/design/color-scheme.md#per-stack-token-mapping, .devbook/design/accessibility.md#keyboard-navigation]
 ```
 
 > The component-library recommendation for Finance's one channel: a .NET MAUI Blazor Hybrid
 > desktop app that renders Razor components in WebView2. The stack is fixed by
-> [the frontend record](../arc42/adr/0010-frontend.md). This file recommends the
+> [the frontend record](../architecture/adr/0010-frontend.md). This file recommends the
 > component layer on top of it. It adds no dependency: a package is adopted through the
 > package-update workflow and then recorded in `.devbook/tech/`. No packages were installed.
 > Where a claim is a judgement rather than a fact, the text says so.

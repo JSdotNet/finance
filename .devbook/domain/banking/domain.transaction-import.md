@@ -9,7 +9,7 @@ type: domain
 ```meta
 type: domain-service
 aliases: [TransactionImport, Bank import, Import bank CSV]
-related: [.devbook/domain/banking/domain.transaction-import.invariants.md#transaction-import, .devbook/domain/banking/domain.transaction.md#transaction, .devbook/domain/banking/domain.cost-category.md#categorisation-rule, .devbook/domain/banking/domain.bank-connection.md#bank-connection, .devbook/domain/banking/domain.bank-account.md#bank-account, .devbook/domain/banking/features.transactions.md#bank-import, .devbook/arc42/05-building-block-view.md#integration-seam]
+related: [.devbook/domain/banking/domain.transaction-import.invariants.md#transaction-import, .devbook/domain/banking/domain.transaction.md#transaction, .devbook/domain/banking/domain.cost-category.md#categorisation-rule, .devbook/domain/banking/domain.bank-connection.md#bank-connection, .devbook/domain/banking/domain.bank-account.md#bank-account, .devbook/domain/banking/features.transactions.md#bank-import, .devbook/architecture/05-building-block-view.md#integration-seam]
 ```
 
 ```mermaid
@@ -31,7 +31,7 @@ about every transaction on record, and its category comes from the rules of the
 both, so it is a service.
 
 The lines reach it through the adapter of the
-[Integration Seam](../../arc42/05-building-block-view.md#integration-seam), fetched from the
+[Integration Seam](../../architecture/05-building-block-view.md#integration-seam), fetched from the
 API of the bank or read from the CSV file the person picked. The service itself knows no
 bank format.
 

@@ -32,7 +32,7 @@ estimate, and the page marks it.
 
 ```meta
 type: sub-feature
-related: [.devbook/domain/finance/tax-years.md, .devbook/domain/finance/domain.price-index.md#price-index, .devbook/arc42/05-building-block-view.md#integration-seam]
+related: [.devbook/domain/finance/tax-years.md, .devbook/domain/finance/domain.price-index.md#price-index, .devbook/architecture/05-building-block-view.md#integration-seam]
 demo: [.devbook/design/finance-app.demo.html#inflation]
 ```
 

@@ -9,7 +9,7 @@ type: domain
 ```meta
 type: aggregate
 aliases: [PensionEntitlement, Pension fund, Fund, Pension pot]
-related: [.devbook/domain/finance/domain.pension-entitlement.invariants.md#pension-entitlement, .devbook/domain/finance/features.pension.md#pension, .devbook/domain/finance/domain.pension-forecast.md#pension-forecast, .devbook/domain/finance/domain.md#money, .devbook/domain/finance/tax-years.md, .devbook/arc42/05-building-block-view.md#integration-seam]
+related: [.devbook/domain/finance/domain.pension-entitlement.invariants.md#pension-entitlement, .devbook/domain/finance/features.pension.md#pension, .devbook/domain/finance/domain.pension-forecast.md#pension-forecast, .devbook/domain/finance/domain.md#money, .devbook/domain/finance/tax-years.md, .devbook/architecture/05-building-block-view.md#integration-seam]
 ```
 
 One pension the person has a right to: a workplace pension built up at one fund through one
@@ -31,7 +31,7 @@ change together.
 One fund can hold two entitlements, each built up with another employer. The figures reach
 Finance from the pension overview the person downloads at mijnpensioenoverzicht.nl, through
 the adapter of the
-[Integration Seam](../../arc42/05-building-block-view.md#integration-seam). What that site
+[Integration Seam](../../architecture/05-building-block-view.md#integration-seam). What that site
 says about its amounts is in [Pension overview 2026](tax-years.md#pension-overview-2026).
 
 The rules are on
