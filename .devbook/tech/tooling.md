@@ -44,7 +44,7 @@ machine.
 ```meta
 rating: adopted
 type: plugin
-version: "1.46.0"
+version: "1.50.0"
 depends-on: [".devbook/tech/tooling.md#claude-code"]
 ```
 
