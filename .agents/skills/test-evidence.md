@@ -15,6 +15,7 @@ wrapper's goal and the manifest shape in `.devbook/_tools/devbook-meta/evidence-
 <!-- This seed runs .NET tests. Replace the command for another runner, then delete this comment. -->
 
 ```bash
+rm -rf .evidence/tests
 dotnet build
 dotnet test --no-build --logger "trx" --results-directory .evidence/tests
 ```
@@ -22,7 +23,8 @@ dotnet test --no-build --logger "trx" --results-directory .evidence/tests
 Use the configuration the `run` recipe starts the application in, in every command here, so
 nothing is compiled twice. Build after every edit: `--no-build` tests whatever was built last.
 
-One TRX file per test project lands under `.evidence/tests/`, which is never committed: keep
+One TRX file per test project lands under `.evidence/tests/`, emptied first so an earlier run's failure
+never counts, which is never committed: keep
 `.evidence/` in `.gitignore`. A build error is no result:
 say so and return no items. For a new test's failing run — red first, before the code that
 makes it pass — run only that test into its own folder:
@@ -43,6 +45,9 @@ carries each chapter's address and `tests` and writes nothing. For each
 `dotnet` link, match its selector against each TRX `UnitTestResult`: a selector names a test
 when it equals the result's fully qualified `testName` or is a namespace or class prefix of it
 followed by a dot. A test no link names is reported once, never given a claim.
+
+**Map alone** when a caller changed only `tests` links since the last run: read the result files
+under `.evidence/tests/` again and run nothing.
 
 ## Return
 
