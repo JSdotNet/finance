@@ -54,19 +54,19 @@ related: [.devbook/design/accessibility.md#target-sizes-and-text]
 
 A modular scale on a 16 px (1 rem) base. Use `rem` in the WebView2 UI. MUST NOT introduce
 sizes outside this scale. The Finance App Design's fourteen sizes all fall on it or within
-one step of it; `#finance-app-design-mapping` lists where each one lands.
+one step of it; `#finance-app-design-mapping` lists where each one lands. A calculator's result is
+a normal key figure, with no size of its own.
 
 | Token | rem | px | Usage |
 |---|---|---|---|
-| `font-size-xs` | `0.75rem` | 12 | Labels, table headers, badges, chart axis letters |
-| `font-size-sm` | `0.875rem` | 14 | Secondary body, table cells, buttons, the line under a key figure (minimum readable size) |
-| `font-size-base` | `1rem` | 16 | Default body text, inputs |
+| `font-size-xs` | `0.75rem` | 12 | Labels, table headers, badges, text in a chart |
+| `font-size-sm` | `0.875rem` | 14 | Secondary body, table cells, buttons, field labels, metadata lines, a unit after a key figure |
+| `font-size-base` | `1rem` | 16 | Body text, inputs |
 | `font-size-lg` | `1.125rem` | 18 | Card and section headings |
 | `font-size-xl` | `1.25rem` | 20 | The product name in the navigation |
-| `font-size-2xl` | `1.5rem` | 24 | A secondary key figure |
-| `font-size-3xl` | `1.875rem` | 30 | A key figure |
+| `font-size-2xl` | `1.5rem` | 24 | A figure on a summary tile or a goal card |
+| `font-size-3xl` | `1.875rem` | 30 | A key figure: an amount, a count, a year, or a percentage |
 | `font-size-4xl` | `2.25rem` | 36 | The page title |
-| `font-size-5xl` | `3rem` | 48 | Display: the one figure a calculator screen is about |
 
 Backlog's `font-size-2xs` (10 px) is not carried over. It existed only for Backlog's DEV and
 BETA flags.
@@ -78,19 +78,18 @@ BETA flags.
 
 | Weight token | Value | Line-height token | Value | Letter-spacing token | Value |
 |---|---|---|---|---|---|
-| `font-weight-light` | 300 | `line-height-none` | 1 | `letter-spacing-tight` | -0.025em |
-| `font-weight-normal` | 400 | `line-height-tight` | 1.25 | `letter-spacing-normal` | 0 |
-| `font-weight-medium` | 500 | `line-height-normal` | 1.5 | `letter-spacing-wide` | 0.05em |
-| `font-weight-semibold` | 600 | `line-height-relaxed` | 1.75 | `letter-spacing-widest` | 0.1em |
+| `font-weight-normal` | 400 | `line-height-tight` | 1.25 | `letter-spacing-tight` | -0.025em |
+| `font-weight-medium` | 500 | `line-height-normal` | 1.5 | `letter-spacing-normal` | 0 |
+| `font-weight-semibold` | 600 | | | `letter-spacing-wide` | 0.05em |
 | `font-weight-bold` | 700 | | | | |
 
 Rules:
 
-- Body text MUST NOT go below `font-size-sm` (14 px).
-- `font-weight-light` (300) is allowed only at `font-size-3xl` and above.
-- Use `font-weight-semibold` (600) for emphasis in body text, not `font-weight-bold`.
-- Body text uses `line-height-normal` or `line-height-relaxed`. Headings use
-  `line-height-tight`.
+- Running text MUST NOT go below `font-size-sm` (14 px).
+- `font-size-xs` (12 px) is only for labels, table headers, badges, and text in a chart.
+- Use `font-weight-semibold` (600) for emphasis in body text. `font-weight-bold` is for
+  headings, a highlighted row, and the title of an alert or a step.
+- Body text uses `line-height-normal`. Headings and figures use `line-height-tight`.
 
 ### Heading Defaults
 
@@ -103,15 +102,17 @@ Rules:
 | H2, a card or section heading | `font-size-lg` | `font-weight-bold` | `line-height-tight` | `letter-spacing-normal` | `font-family-heading` |
 | H3 | `font-size-base` | `font-weight-semibold` | `line-height-tight` | `letter-spacing-normal` | `font-family-heading` |
 | Label | `font-size-xs`, upper case | `font-weight-semibold` | `line-height-normal` | `letter-spacing-wide` | `font-family-base` |
+| Field label | `font-size-sm`, sentence case | `font-weight-semibold` | `line-height-normal` | `letter-spacing-normal` | `font-family-base` |
 | Key figure | `font-size-3xl` | `font-weight-medium` | `line-height-tight` | `letter-spacing-normal` | `font-family-mono` |
 | Body | `font-size-base` | `font-weight-normal` | `line-height-normal` | `letter-spacing-normal` | `font-family-base` |
 | Small | `font-size-sm` | `font-weight-normal` | `line-height-normal` | `letter-spacing-normal` | `font-family-base` |
-| Mono | `font-size-sm` | `font-weight-normal` | `line-height-relaxed` | `letter-spacing-normal` | `font-family-mono` |
+| Mono | `font-size-sm` | `font-weight-normal` | `line-height-normal` | `letter-spacing-normal` | `font-family-mono` |
 
 The ramp is compact, as the Finance App Design draws it. A page has one title, and below it
-every card and section heading is `font-size-lg`. A label sits above the figure or field it
-names, in `color-text-secondary`, and table headers take the same style. A screen MUST NOT go
-deeper than H3. Backlog's H1 of `font-size-5xl`, and its H4 to H6, do not apply.
+every card and section heading is `font-size-lg`, a goal card's included. A **Label** sits above
+a figure or a page title, in `color-text-secondary`, and table headers take the same style. A
+**Field label** sits above a form field, in `color-text-primary`. A screen MUST NOT go deeper
+than H3.
 
 ## Amounts
 
@@ -128,19 +129,30 @@ Every amount of money in Finance is set the same way, by one formatter in the UI
 | Rule | Requirement |
 |---|---|
 | Tabular figures | An amount MUST use `font-family-mono` with `font-variant-amount`, so every digit has the same width and columns line up. |
-| Two decimals | An amount MUST show two decimals, including `,00`. A rounded figure is allowed only under `design-principles.md#exact-amounts`. |
+| Two decimals | An amount MUST show two decimals, including `,00`, except in the forms this table names. |
+| Rounded | A rounded amount has one decimal, a comma, and `k`: `€ 26,4k`. Where it may stand is in `design-principles.md#exact-amounts`. |
 | Right-aligned | Amounts in a column or a list MUST be right-aligned, so the decimal separators line up. |
-| Sign first | An amount with a direction MUST start with its sign. |
+| Signed | An amount MUST print its sign where money in and money out stand together. |
+| Change | A change, such as a gain or a fall since last year, MUST print its sign. |
+| Unsigned | An amount MAY leave out its sign where its label names the direction, such as Fixed costs or Per month. |
+| Sign first | The sign stands before the currency symbol. |
 | Sign characters | The sign is `+` for money in and `−` (U+2212 MINUS SIGN) for money out. |
 | Forbidden forms | An amount MUST NOT use the hyphen-minus `-` or accounting brackets. |
 | Zero | Zero has no sign. |
-| Currency symbol | The amount MUST show `€` where the currency is the subject. |
+| Currency symbol | The amount MUST show `€` in text, in a figure, and in a table cell. |
+| Form field | A form field shows no `€`. Its label names the amount. |
+| Whole euros | A published limit or an offered round choice MAY leave out the decimals: `€ 45.000`. |
+| Other currency | An amount in another currency shows its own symbol: a crypto target price is `$ 150.000`. |
 | Currency column | In a column where every value is in euros, the symbol MAY move to the header. |
 | Never truncated | An amount MUST NOT be truncated or wrapped. The label beside it gives up room first. |
-| Colour | Colour follows `color-scheme.md#amount-tokens`, and it never replaces the sign. |
+| Colour | Colour follows `color-scheme.md#amount-tokens`, and it never replaces the sign or the label. |
 | Headline figure | A key figure is set as **Key figure** in `#heading-defaults`, `font-size-3xl` and `font-weight-medium`. |
-| Secondary figure | A secondary key figure MAY drop to `font-size-2xl`. |
+| Secondary figure | A summary tile and a goal card set their figure at `font-size-2xl`. |
 | Headline rules | A key figure keeps every rule above. |
+
+Money in and money out stand together in a month table, a balance sheet, a ledger, and a
+calculation, so amounts print their sign there. The year view of cost categories does not need
+it, because each row's label names its direction.
 
 The formatter writes the sign, then the amount as the culture formats a positive currency
 value. Under the Dutch culture (`nl-NL`) that gives these forms:
@@ -150,11 +162,31 @@ value. Under the Dutch culture (`nl-NL`) that gives these forms:
 | Money in, 1234.56 | `+€ 1.234,56` |
 | Money out, 1234.56 | `−€ 1.234,56` |
 | Zero | `€ 0,00` |
-| A balance, no direction | `€ 1.234,56` |
+| A balance, or a direction the label names | `€ 1.234,56` |
 
-`[TODO: clarify]` Whether amounts follow the Windows display culture, or Finance fixes
-`nl-NL`. Following Windows is the default until the user decides. All amounts are in euros
-until the domain models another currency.
+`[TODO: clarify]` Whether amounts follow the Windows display culture, or Finance fixes `nl-NL`.
+Following Windows is the default until the user decides. All amounts are in euros except a
+crypto [target price](../domain/finance/domain.crypto-holding.md), which carries its own
+currency.
+
+### Other Figures
+
+```meta
+```
+
+These forms hold wherever the figure stands. In a table column and a key figure it uses
+`font-family-mono`.
+
+| Figure | Form |
+|---|---|
+| Percentage | `49,5%`, without a space |
+| Change in percent | `+4,8%` or `−32%`, always signed, with `−` as U+2212 |
+| Multiple | `3,0×` |
+| Quantity | The number, a space, and the unit: `310 m³` |
+| Amount per period | The amount and `/mo` or `/yr`: `€ 599,62/mo` |
+| Estimate | `≈` before the amount |
+| Date | `31 Dec 2026`, or `Mar 2029` when only the month matters |
+| No value | An em dash, `—` |
 
 ## Spacing Scale
 
@@ -162,20 +194,19 @@ until the domain models another currency.
 ```
 
 The scale has a 4 px (0.25 rem) base and a geometric progression. Always use a scale token.
-Product code MUST NOT use one-off values such as `13px`.
+Product code MUST NOT use one-off values such as `13px`. The only exceptions are the sizes
+`components.md` declares for one component.
 
 | Token | rem | px | Common usage |
 |---|---|---|---|
 | `spacing-0` | 0 | 0 | Explicit zero |
-| `spacing-xs` | 0.25rem | 4 | Icon-to-label gap, label-to-value gap, badge padding |
-| `spacing-sm` | 0.5rem | 8 | Table header padding, inline gaps, legend gaps, toast gap |
-| `spacing-ms` | 0.75rem | 12 | Table cell and navigation link padding, gaps inside a card |
-| `spacing-md` | 1rem | 16 | Default component padding, the gutter between cards, form field spacing |
+| `spacing-xs` | 0.25rem | 4 | Icon-to-label gap, label-to-value gap, the gap between tabs |
+| `spacing-sm` | 0.5rem | 8 | Padding above and below a table cell, inline gaps, legend gaps, toast gap |
+| `spacing-ms` | 0.75rem | 12 | Padding beside a table cell or navigation link, gaps inside a card |
+| `spacing-md` | 1rem | 16 | Button and tab padding, the gutter between cards, form field spacing, page padding in a narrow window |
 | `spacing-lg` | 1.5rem | 24 | Card padding, the gap between page sections |
-| `spacing-xl` | 2rem | 32 | Page padding, modal padding |
-| `spacing-2xl` | 3rem | 48 | Large section padding, page vertical rhythm |
-| `spacing-3xl` | 4rem | 64 | Large whitespace |
-| `spacing-4xl` | 6rem | 96 | Wide-window page margins |
+| `spacing-xl` | 2rem | 32 | Page padding |
+| `spacing-2xl` | 3rem | 48 | Page padding at the bottom |
 
 ## Density
 
@@ -187,32 +218,63 @@ Default to a **comfortable but compact** density.
 
 | Rule | Requirement |
 |---|---|
-| Component padding | `spacing-md` inside components, `spacing-lg` or `spacing-xl` for outer sections. |
-| List and table rows | Rows use `spacing-sm` vertical padding and MUST keep a pointer target of at least 44 px. See `accessibility.md#target-sizes-and-text`. |
-| Control height | Buttons, inputs, navigation links, segmented controls, and chips are at least 44 px high. |
+| Component padding | `spacing-lg` in a card or a dialog, `spacing-ms` or `spacing-md` in a smaller component. |
+| List and table rows | Rows use `spacing-sm` above and below, and are at least 38 px high. |
+| Control height | Buttons, inputs, navigation links, tabs, segmented controls, and chips are at least 44 px high. |
+| Editing row | A field in an editing row is 36 px high. |
+| Text link | A link inside a row or a sentence keeps the height of its text line. |
 | Line length | Running text SHOULD stay within about 72 to 90 characters per line. |
 | No cramped controls | Controls MUST keep their minimum target size at compact density. |
 
-- **Control height:** The Finance App Design draws navigation links at 40 px, chips at 36 px, and one segmented control at 40 px. Finance raises each to 44 px.
+- **Text link:** Rows of 38 px keep links 24 px apart, as `accessibility.md#target-sizes-and-text` asks.
+- **Control height:** The boards draw navigation links at 40 px, chips at 36 px, and one segmented control at 40 px. Finance raises each to 44 px.
 
 ## Layout Grid and Breakpoints
 
 ```meta
+related: [.devbook/design/components.md#navigation-sidebar, .devbook/design/components.md#tabs, .devbook/domain/finance/features.overview.md#summary-tiles]
+demo: [.devbook/design/finance-app.demo.html#overview, .devbook/design/finance-app.demo.html#flow, .devbook/design/finance-app.demo.html#investments]
 ```
 
-| Concept | Value |
-|---|---|
-| Column count | 12 |
-| Default gutter | `spacing-md` (16 px) |
-| Narrow container max-width | 640 px |
-| Default container max-width | 1280 px |
-| Wide container max-width | 1536 px |
-| Breakpoints | `sm` ≥ 640 · `md` ≥ 768 · `lg` ≥ 1024 · `xl` ≥ 1280 · `2xl` ≥ 1536 |
+A sidebar stands beside one page. The sidebar links to Overview, Monthly, Wealth, and
+Planning, and tabs on the page lead to the screens of a group. Both are in
+`components.md#navigation-sidebar` and `components.md#tabs`.
 
-Finance is one desktop window, so the breakpoints are window widths. The layout targets the
-`lg` range and up with a navigation rail beside the content. Below `lg`, the rail collapses
-to icons with labels in tooltips, and every feature MUST stay usable. At 200% zoom the
-content MUST reflow without loss, per `accessibility.md#target-sizes-and-text`.
+| Part | Value |
+|---|---|
+| Sidebar | 248 px wide |
+| Page | At most 1280 px wide, centred in the space beside the sidebar |
+| Page padding | `spacing-xl`, with `spacing-2xl` at the bottom |
+| Gap between page sections | `spacing-lg` |
+| Gap between cards | `spacing-md` |
+
+Columns share the width equally and wrap when one would fall below its minimum.
+
+| Columns of | Minimum width |
+|---|---|
+| Key figures and summary tiles | 210 px |
+| Two cards side by side | 380 px |
+| Goal cards | 280 px |
+| Legend entries | 220 px |
+| Form fields, steps | 200 px |
+
+A main card with a side card takes two thirds and one third, and the side is at least 280 px.
+
+**One breakpoint, at 760 px:**
+
+| Measured on | At 760 px and below |
+|---|---|
+| The page area | Page padding drops to `spacing-md`, and a main and side card stack. |
+| The window | The sidebar becomes a bar above the page. |
+
+| Rule | Requirement |
+|---|---|
+| Reflow | Every feature MUST stay usable at any width and at 200% zoom, per `accessibility.md#target-sizes-and-text`. |
+| Wide content | A wide table or chart scrolls inside its own card. The page itself MUST NOT scroll sideways. |
+| Widths to check | A screen is reviewed at full width, at 834 px, and at 390 px. |
+
+**The sideways-scroll gap.** The demo itself still scrolls sideways on a few screens, such as
+Investments at 1440 px. That is a limit of the prototype, not the design.
 
 `[TODO: clarify]` The minimum window size Finance enforces.
 
@@ -224,14 +286,12 @@ content MUST reflow without loss, per `accessibility.md#target-sizes-and-text`.
 | Radius token | Value | Usage | Width token | Value |
 |---|---|---|---|---|
 | `border-radius-none` | 0 | Tables | `border-width` | 1px (default) |
-| `border-radius-sm` | 0.25rem (4px) | Bar tops, legend swatches, progress bars | `border-width-2` | 2px (focus, selected, dashed placeholders) |
-| `border-radius-md` | 0.5rem (8px) | Inputs, buttons, navigation links, segmented controls, step boxes | `border-width-4` | 4px (accent stripes, progress) |
-| `border-radius-lg` | 1rem (16px) | Cards, panels, modals | | |
-| `border-radius-xl` | 1.5rem (24px) | Feature cards | | |
-| `border-radius-full` | 9999px | Badges, pills, chips, avatars | | |
+| `border-radius-sm` | 0.25rem (4px) | Column tops in a chart | `border-width-2` | 2px (focus ring, current tab, current or unknown column) |
+| `border-radius-md` | 0.5rem (8px) | Inputs, buttons, navigation links, segmented controls, step boxes, alerts | `border-width-4` | 4px (stripe of an alert or a selected row) |
+| `border-radius-lg` | 1rem (16px) | Cards, dialogs | | |
+| `border-radius-full` | 9999px | Badges, chips, progress bars | | |
 
-Interactive controls use `border-radius-md`. Focus rings and selected states use
-`border-width-2`.
+Interactive controls use `border-radius-md`, except filter chips.
 
 ## Shadows and Elevation
 
@@ -245,11 +305,10 @@ floats above the page, and takes these values as written.
 | Token | Value | Usage |
 |---|---|---|
 | `shadow-none` | none | Flat surfaces |
-| `shadow-sm` | 0 1px 2px rgba(0,0,0,0.05) | Subtle lift: inputs, inline chips |
 | `shadow-md` | 0 4px 6px rgba(0,0,0,0.10) | A dragged row or card while it moves |
-| `shadow-lg` | 0 10px 15px rgba(0,0,0,0.15) | Dropdowns, popovers |
-| `shadow-xl` | 0 20px 25px rgba(0,0,0,0.20) | Modals, drawers, toasts |
-| `shadow-inner` | inset 0 2px 4px rgba(0,0,0,0.06) | Pressed states, inset inputs |
+| `shadow-xl` | 0 20px 25px rgba(0,0,0,0.20) | Dialogs, popovers, dropdowns, drawers, toasts |
+
+Inputs and chips are flat. A pressed control changes colour and takes no inset shadow.
 
 ### Z-Index Scale
 
@@ -259,11 +318,11 @@ floats above the page, and takes these values as written.
 | Token | Value | Layer |
 |---|---|---|
 | `z-index-base` | 0 | Document flow |
-| `z-index-raised` | 10 | Sticky headers, table headers |
+| `z-index-raised` | 10 | Navigation sidebar, sticky table headers |
 | `z-index-dropdown` | 100 | Dropdown menus, popovers |
 | `z-index-overlay` | 200 | Side drawers, slide-over panels |
 | `z-index-modal` | 300 | Modal dialogs |
-| `z-index-toast` | 400 | Toasts, save-state notifications |
+| `z-index-toast` | 400 | Toasts |
 | `z-index-tooltip` | 500 | Tooltips (always on top) |
 
 Product code MUST NOT use arbitrary z-index values such as `9999`. Use only the scale.
@@ -281,15 +340,17 @@ project-local registry. The app icon is not part of this set. It is specified in
 
 | Token | Size | Usage |
 |---|---|---|
-| `icon-xs` | 12px | Inline badge indicator |
-| `icon-sm` | 16px | Inline text icons, dense table actions, refresh spinner |
-| `icon-md` | 20px | Default in buttons, inputs, navigation items, drag handle |
-| `icon-base` | 24px | Standalone icon on the base grid |
-| `icon-lg` | 32px | Section headers |
-| `icon-xl` | 48px | Empty-state illustrations |
-| `icon-2xl` | 64px | Large empty states only |
+| `icon-sm` | 16px | Save state, title of a danger alert, field error, refresh spinner |
+| `icon-md` | 20px | Drag handle, dismiss control of a toast |
+| `icon-lg` | 32px | Inline empty state |
+| `icon-xl` | 48px | Full empty state |
 
 Rules:
+
+- **An icon marks a state, not a command.** Buttons, navigation links, tabs, and badges have no
+  icon. The drag handle and a toast's dismiss control are the exceptions.
+- `↗` and `▲` are text glyphs, not icons. Each is `aria-hidden`, and hidden text beside it says
+  what it means.
 
 - Icons inherit colour through `currentColor`. Product code MUST NOT hard-code `fill` or
   `stroke`. The default icon colour is `color-text-primary`, and supporting icons use
@@ -313,14 +374,15 @@ count, or a tag. It is one pattern wherever it appears.
 
 | Rule | Requirement |
 |---|---|
-| Size | A metadata line is set at `font-size-xs` in `color-text-secondary`. It MUST NOT compete with its title. |
+| Size | A metadata line is set at `font-size-sm` in `color-text-secondary`. It MUST NOT compete with its title. |
+| Separator | A middle dot with a space on each side, ` · `, stands between two facts. |
 | Order | Facts follow what a reader asks first. |
 | Emphasis | A fact that makes the item urgent MAY take `color-text-primary`. |
 | Emphasis limit | A line MAY bring at most two facts forward. |
 | Glyphs | A glyph decorates the words and never replaces them. |
 | Glyph accessibility | The glyph is `aria-hidden`, and its meaning is in text or a visually hidden span. |
-| Absent facts | An absent fact is left out, never shown as a placeholder or a dash. |
-| Tags | Tags are chips, set smaller than the title, so a chip cannot outshout the title. |
+| Absent facts | An absent fact is left out, never shown as a placeholder or a dash. A table cell does show a dash. |
+| Tags | A tag is a badge, set smaller than the title. |
 | Truncation | The metadata line gives up room before the title. |
 | Truncated text | Truncated text MUST stay in the DOM, so a screen reader still reads it. |
 | Amounts | An amount on a metadata line keeps every rule in `#amounts`. |
@@ -335,7 +397,8 @@ related: [.devbook/design/README.md#provenance, .devbook/design/color-scheme.md#
 ```
 
 This section maps every value the eleven boards of the Finance App Design use to the
-token it lands on. It covers:
+token it lands on. Where a board and the demo differ, the demo wins and its token is listed.
+The section covers:
 
 - Font family.
 - Font size.
@@ -369,9 +432,10 @@ The boards' `system-ui` fallback becomes the Windows chain in `#font-families`.
 | 12 | Labels, table headers, pills, chart axis letters | `font-size-xs` | 12 |
 | 13 | The line under a key figure, a legend, a field label | `font-size-sm` | 14 |
 | 14 | Navigation links, buttons, table cells | `font-size-sm` | 14 |
-| 15 | Inputs, list rows | `font-size-base` | 16 |
-| 16 | A unit after a key figure | `font-size-base` | 16 |
-| 17 | A goal's amount | `font-size-lg` | 18 |
+| 15 | Inputs | `font-size-base` | 16 |
+| 15 | List rows | `font-size-sm` | 14 |
+| 16 | A unit after a key figure | `font-size-sm` | 14 |
+| 17 | A goal's amount | `font-size-2xl` | 24 |
 | 18 | Card and section headings | `font-size-lg` | 18 |
 | 19 | The product name in the navigation | `font-size-xl` | 20 |
 | 24 | A secondary key figure | `font-size-2xl` | 24 |
@@ -379,7 +443,7 @@ The boards' `system-ui` fallback becomes the Windows chain in `#font-families`.
 | 28 | A key figure | `font-size-3xl` | 30 |
 | 30 | A key figure on the overview | `font-size-3xl` | 30 |
 | 34 | The page title | `font-size-4xl` | 36 |
-| 44 | The net salary on the calculator | `font-size-5xl` | 48 |
+| 44 | The net salary on the calculator | `font-size-3xl` | 30 |
 
 **Weights, letter spacing, line height**
 
@@ -412,10 +476,10 @@ The boards' padding, margin, and gap values.
 
 | Board px | Where | Token | px |
 |---|---|---|---|
-| 3 | Legend swatches | `border-radius-sm` | 4 |
+| 3 | Legend swatches | none; a size of `components.md#charts` | 3 |
 | 4 | Bar tops | `border-radius-sm` | 4 |
-| 6 | Bar tops, progress bars | `border-radius-sm` | 4 |
-| 7 | Slim progress bars | `border-radius-md` | 8 |
+| 6 | Bar tops | `border-radius-sm` | 4 |
+| 6, 7 | Progress bars | `border-radius-full` | 9999 |
 | 8 | Navigation links, the split bar | `border-radius-md` | 8 |
 | 10 | Buttons, inputs, segmented controls, panels | `border-radius-md` | 8 |
 | 12 | Step boxes | `border-radius-md` | 8 |

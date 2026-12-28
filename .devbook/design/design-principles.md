@@ -21,7 +21,8 @@ related: [.devbook/design/color-scheme.md#palette, .devbook/design/color-scheme.
 |---|---|
 | Single theme | Finance MUST render only the light palette defined in `color-scheme.md`, the Finance App Design's. |
 | No toggle | There MUST NOT be a light or dark switch anywhere in settings or chrome. Finance does not follow the Windows app mode. |
-| Dark sidebar | The navigation sidebar is the one dark surface. It MUST use the `color-nav-*` tokens and no others. |
+| Dark sidebar | The navigation sidebar is the one dark area. It MUST use the `color-nav-*` tokens and no others. |
+| Navigation tokens | Outside the sidebar, only a selected segment or chip uses `color-nav-*` tokens. |
 | No literals | Components MUST NOT hard-code a colour. They MUST reference palette token names. |
 | Media | Images and charts MUST be authored for the light ground and white cards. A chart takes its colours from `color-scheme.md#chart-roles`. |
 | Flat cards | A card is a white surface with a `color-divider` edge and no shadow. Only a surface floating above the page carries one. See `color-scheme.md#elevation-by-color`. |
@@ -62,7 +63,7 @@ Every change is saved automatically.
 |---|---|
 | No save affordance | There MUST NOT be a Save button, menu item, or save-only keyboard gesture anywhere in the product. |
 | Continuous persistence | Every edit MUST save automatically. Timing, the indicator, and failure handling are in `interaction-guidelines.md#auto-save`. |
-| Visible save state | The current save state (saving, saved, failed) MUST be visible without the user doing anything. |
+| Visible save state | Wherever something can be edited, its save state MUST be visible without the user doing anything. |
 
 ## Keyboard-First
 
@@ -90,10 +91,12 @@ The chrome recedes so the user's own figures are the main surface.
 | Rule | Requirement |
 |---|---|
 | Minimal persistent chrome | Toolbars and rails MUST be minimal. |
-| Contextual affordances | Prefer contextual and on-demand affordances over always-visible rows of buttons. |
+| Text, not icons | Buttons and navigation are text without icons. See `typography-and-layout.md#iconography`. |
+| Few buttons | A page header holds at most one primary button. See `components.md#page-header`. |
+| Row actions stay visible | An action on a table row MUST be visible without hover. |
 | No redundant controls | Because there are no save buttons, toolbars MUST NOT bring back a save or commit affordance. |
 | Content contrast first | The highest-contrast text token, `color-text-primary`, is for content. Chrome uses `color-text-secondary`. |
-| Progressive disclosure | Advanced actions SHOULD appear on focus or through the command surface rather than permanently. |
+| Progressive disclosure | Advanced actions SHOULD be reached through the command surface rather than take a permanent place. |
 | Density | Default to a comfortable but compact density. See `typography-and-layout.md#density`. |
 
 ## Exact Amounts
@@ -108,9 +111,10 @@ the figures around it.
 | Rule | Requirement |
 |---|---|
 | Exact by default | An amount MUST be shown to the cent wherever it is the subject. |
-| Rounded figure | A rounded figure, such as "€ 1.2k", MAY appear only where the exact one is one step away. |
-| Sign in text | Whether an amount is money in or money out MUST be readable from its sign alone. |
-| Colour | Colour adds to the sign and never replaces it. |
+| Rounded figure | A rounded figure, such as `€ 26,4k`, MAY appear on a chart axis, in a chart label, and in a forecast range. |
+| Never rounded | A table or a key figure MUST NOT round an amount. |
+| Direction without colour | Whether an amount is money in or money out MUST be readable from its sign or its label. |
+| Colour | Colour adds to the sign or the label and never replaces it. |
 | Comparable | Amounts in a column MUST line up digit under digit. See `typography-and-layout.md#amounts`. |
 | One format | Every amount in the product MUST use the one format in `typography-and-layout.md#amounts`. |
 | Own formatting | A component MUST NOT format money its own way. |

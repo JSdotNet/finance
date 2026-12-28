@@ -24,13 +24,14 @@ testable rules that keep every screen of it consistent:
 
 - one set of **design tokens**, declared in `color-scheme.md` and `typography-and-layout.md`,
 - consistent **typography, spacing, and layout**, including how amounts of money are set,
+- one set of **components**, built from those tokens,
 - consistent **interaction behavior**: auto-save, keyboard alternatives, feedback, and motion,
 - one **accessibility** target, WCAG 2.2 Level AA,
 - a **component-library** recommendation with its rationale,
 - the **app icon**, specified in `color-scheme.md#app-icon` and drawn in `assets/`.
 
-The domain is not modelled yet, so no chapter here describes a Finance screen. The rules
-are written for the components every screen will be built from.
+The chapters in `.devbook/domain/` describe the screens and what they mean. `components.md`
+describes the components those screens are built from.
 
 ## Headline Principles
 
@@ -52,11 +53,15 @@ them.
 
 - Treat every rule marked **MUST** or **MUST NOT** as an acceptance criterion for design
   review. **SHOULD** marks a default that needs a reason to break.
-- Before building a screen or component, read `color-scheme.md`,
-  `typography-and-layout.md`, and `interaction-guidelines.md`. They settle most decisions.
+- Before building a screen or component, read its chapter in `components.md`, then the
+  chapters that one names.
+- The demo leads on how a screen looks. Where a chapter and the demo differ, the chapter
+  changes. Keyboard, screen-reader, contrast, and failure rules stand even where the demo
+  does not show them.
 - Token names are canonical. Product code references a token by name, such as
   `color-primary`, and never by its hex value. Only `color-scheme.md` and
-  `typography-and-layout.md` declare token values. Every other file names tokens.
+  `typography-and-layout.md` declare token values. Every other file names tokens. A size that
+  belongs to one component is declared in `components.md`.
 - A decision these files have not settled is marked `[TODO: clarify]`. Resolve it before the
   area it governs ships.
 
@@ -70,7 +75,8 @@ them.
 | [`design-principles.md`](design-principles.md) | Product-level UX principles: one light theme, local-first UX, no save buttons, keyboard-first, low chrome, exact amounts. |
 | [`color-scheme.md`](color-scheme.md) | Every colour token and its value, measured contrast and its known gaps, elevation, the token mappings, and the app icon. |
 | [`typography-and-layout.md`](typography-and-layout.md) | Fonts, type scale, spacing, density, layout, radius, shadows, z-index, iconography, metadata lines, and how amounts are set. |
-| [`interaction-guidelines.md`](interaction-guidelines.md) | Auto-save, undo, reordering with keyboard equivalents, entering amounts, feedback, motion, focus and selection, and empty, loading, and error states. |
+| [`components.md`](components.md) | Every component the screens use: its size, tokens, states, and accessible form, each with its place in the demo. |
+| [`interaction-guidelines.md`](interaction-guidelines.md) | Auto-save, undo, reordering with keyboard equivalents, entering amounts, feedback, motion, focus and selection, segmented controls and chips, and empty, loading, and error states. |
 | [`accessibility.md`](accessibility.md) | The WCAG 2.2 AA target, keyboard navigation, announcements, focus visibility, Windows contrast themes, reduced motion, and target sizes. |
 | [`component-libraries.md`](component-libraries.md) | The component-library recommendation for the desktop app, with a comparison and the known gaps. |
 
@@ -79,9 +85,9 @@ built on, styled by the tokens above. It is not a chapter and has no reading pos
 
 [`finance-app.demo.html`](finance-app.demo.html) is the Finance App Design as a click demo on
 that template: Kasboek's eleven screens in the tokens above, with a flat and a grouped
-navigation variant. Its names, dates, quantities, and figures are made up at a real ledger's
-density, so its totals do not add up. It is not a chapter either; the Provenance chapter names
-it.
+navigation variant. The grouped one is the rule, per `components.md#navigation-sidebar`. Its
+names, dates, quantities, and figures are made up at a real ledger's density, so its totals do
+not add up. It is not a chapter either; the Provenance chapter names it.
 
 The app icon's source files sit in [`assets/`](assets/). `app-icon-background.svg` and
 `app-icon-foreground.svg` are the two layers the app builds from, and `app-icon.svg` is the
@@ -151,9 +157,12 @@ with the tokens here, and every value the boards use was given a token:
   inks.
 
 Each value and the token it lands on is listed in `color-scheme.md#finance-app-design-mapping`
-and `typography-and-layout.md#finance-app-design-mapping`. The artifact leads: where it and a
-rule here disagree, the rule changes. Where the artifact misses an accessibility threshold,
-`color-scheme.md#contrast-rules` records the gap for the user to settle.
+and `typography-and-layout.md#finance-app-design-mapping`. Where the design misses an
+accessibility threshold, `color-scheme.md#contrast-rules` records the gap for the user to settle.
+
+**The demo.** `finance-app.demo.html` is that design as a click demo. On 2026-12-28 the user
+made it leading over these chapters and over the boards. The accessibility, keyboard, and
+failure rules a demo cannot show stay in force.
 
 ## Metadata
 

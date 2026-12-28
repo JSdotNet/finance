@@ -14,7 +14,8 @@ related: [.devbook/design/design-principles.md#one-light-theme, .devbook/design/
 ```
 
 - **Source.** The Finance App Design, the artifact named in `README.md#provenance`. Its eleven
-  boards are the look; on 2026-10-22 the user made the design leading over this folder.
+  boards are the look, and the demo in `README.md#provenance` draws them. The demo leads over
+  this folder and over the boards.
 - **What changed.** Until then this file held Backlog's dark palette, with the boards'
   colours translated onto it by role. The palette is now the boards' own values. Every
   board colour has a token, listed in `#finance-app-design-mapping`.
@@ -64,10 +65,10 @@ These are the only colour values the product uses.
 
 | Token | Value | Usage |
 |---|---|---|
-| `color-primary` | `#0E5E50` | Primary actions, links, sliders, the edge of a selected card |
-| `color-primary-light` | `#0A463C` | Hover states. Darker than the primary, because hover darkens on a light page |
-| `color-primary-dark` | `#083A32` | Pressed states |
-| `color-primary-subtle` | `#E3F1EC` | Tinted background: the active navigation link, a highlighted step |
+| `color-primary` | `#0E5E50` | Primary button, link, underline of the current tab, progress fill |
+| `color-primary-light` | `#0A463C` | A hovered primary button or link. Darker than the primary, because hover darkens on a light page |
+| `color-primary-dark` | `#083A32` | A pressed primary button |
+| `color-primary-subtle` | `#E3F1EC` | Tinted background: an editing row, a selected row, the final step of a plan |
 | `color-secondary` | `#4A544F` | Secondary labels, the ink of a grey pill |
 
 ### Navigation
@@ -75,7 +76,8 @@ These are the only colour values the product uses.
 ```meta
 ```
 
-The sidebar is the one dark surface. Its tokens are used by the navigation and nowhere else.
+The sidebar is the one dark area. Outside it, only a selected segment or chip uses these
+tokens.
 
 | Token | Value | Usage |
 |---|---|---|
@@ -83,7 +85,7 @@ The sidebar is the one dark surface. Its tokens are used by the navigation and n
 | `color-nav-hover` | `#1B3029` | A hovered navigation link |
 | `color-nav-text` | `#C9D4CE` | Navigation link text |
 | `color-nav-text-strong` | `#FFFFFF` | The product name, a hovered link, text on a selected segment or chip |
-| `color-nav-active` | `#E3F1EC` | The active navigation link's fill, and the focus ring inside the sidebar |
+| `color-nav-active` | `#E3F1EC` | The active navigation link's fill, and the focus ring in the sidebar and on a selected segment |
 | `color-nav-text-active` | `#0F1F1A` | The active navigation link's text |
 
 ### Semantic
@@ -91,21 +93,21 @@ The sidebar is the one dark surface. Its tokens are used by the navigation and n
 ```meta
 ```
 
-Semantic colours are **surfaces first**. A banner or panel is painted in the surface token,
-and its text is `color-text-primary`. The four `-text` tokens are the foregrounds, for a
-status line, a figure, an icon, or an outline with no semantic surface behind it. They are
-never painted as a background.
+Semantic colours are **surfaces first**. An alert is painted in the surface token, and its
+text is `color-text-primary`. The matching `-text` token draws its stripe. The four `-text`
+tokens are also the foregrounds for a figure, an icon, or an outline. They are never painted
+as a background. A failed save state is a small mark, so it takes `color-pill-red` and its ink.
 
 | Token | Value | Usage |
 |---|---|---|
-| `color-success` | `#E3F1EC` | Success banners, confirmation panels |
-| `color-success-text` | `#12784A` | A change for the better, and money coming in (see `#amount-tokens`) |
-| `color-warning` | `#FDEBDD` | Warning banners, caution panels |
-| `color-warning-text` | `#B4490F` | A figure over its budget, an expired contract |
-| `color-error` | `#FBE4E2` | Error banners, validation summaries |
-| `color-error-text` | `#B42318` | A loss, error text and icons, invalid input outlines |
-| `color-info` | `#F1F5FC` | The financial-room row, a note panel |
-| `color-info-text` | `#2457C5` | The financial room and other figures the product points out, not as a status |
+| `color-success` | `#E3F1EC` | Success alert |
+| `color-success-text` | `#12784A` | A change for the better, money coming in, good news (see `#amount-tokens`) |
+| `color-warning` | `#FDEBDD` | Warning alert |
+| `color-warning-text` | `#B4490F` | What needs attention without being a fault (see `#amount-tokens`) |
+| `color-error` | `#FBE4E2` | Danger alert, validation summaries |
+| `color-error-text` | `#B42318` | A loss, error text and icons, invalid input outlines, a destructive quiet button |
+| `color-info` | `#F1F5FC` | Info alert, the highlighted row of a table |
+| `color-info-text` | `#2457C5` | The financial room, and the stripe of an info alert |
 
 ### Neutral and Text
 
@@ -142,7 +144,7 @@ never painted as a background.
 | Token | Value | Usage |
 |---|---|---|
 | `color-border` | `#CBD2CC` | Button, input, chip, and segmented-control edge, a dashed placeholder |
-| `color-border-strong` | `#8A948E` | Emphasized borders |
+| `color-border-strong` | `#8A948E` | Emphasized borders, a neutral chart mark |
 | `color-border-focus` | `#0E5E50` | Keyboard focus ring. The same value as `color-primary` |
 | `color-divider` | `#E2E5E0` | Card edge, table header rule, chart gridlines |
 | `color-divider-subtle` | `#EEF0EC` | Table row rule |
@@ -160,8 +162,9 @@ threshold disagree, `#contrast-rules` records the gap instead of changing the lo
 page reads as one family with the primary and the sidebar.
 
 **One dark surface.** The sidebar is the only dark area, and it has its own tokens so no
-light-surface rule has to bend for it. Its focus ring is `color-nav-active`, because the
-primary measures 2.22:1 on `color-nav-background`.
+light-surface rule has to bend for it. A selected segment or chip borrows its fill. The focus
+ring there and in the sidebar is `color-nav-active`, because the primary measures 2.22:1 on
+`color-nav-background`. A chip keeps `color-border-focus`, because its ring stands on the card.
 
 **Success and primary share a surface.** `color-success` and `color-primary-subtle` are the
 same `#E3F1EC`, as on the boards. They stay apart by their foregrounds. `color-success-text`
@@ -184,27 +187,34 @@ went. Each token is a reference to a palette token, so it adds no new colour.
 | Token | Value | Used for |
 |---|---|---|
 | `color-amount-positive` | `color-success-text` | Money coming in, written with a `+` sign |
-| `color-amount-negative` | `color-text-primary` | Money going out, written with a `−` sign (U+2212) |
-| `color-amount-flagged` | `color-error-text` | A figure the product flags as a problem |
+| `color-amount-negative` | `color-text-primary` | Money going out, with or without a `−` sign (U+2212) |
+| `color-amount-flagged` | `color-error-text` | A loss the product flags, per the rules below |
 | `color-change-better` | `color-success-text` | A change for the better: income up, debt down, a real raise |
 | `color-change-worse` | `color-error-text` | A change for the worse: a loss, a raise below inflation |
 
 Rules:
 
-- **The sign carries the meaning.** Every amount that has a direction MUST print its sign.
-  A change prints its own sign too: `−€ 20.385,00 since Jan 2025` is debt down, so it is
-  `color-change-better` although its sign is a minus. Colour is an addition, per
-  `accessibility.md#contrast`.
+- **The sign or the label carries the meaning.** When an amount prints its sign is in
+  `typography-and-layout.md#amounts`. A change always prints its own sign:
+  `−€ 20.385,00 since Jan 2025` is debt down, so it is `color-change-better` although its sign
+  is a minus. Colour is an addition, per `accessibility.md#contrast`.
 - **Money going out is not red.** Most rows in a personal ledger are spending, so outgoing
   amounts stay in the body text colour.
-- **Red is kept for problems and losses.** `[TODO: clarify]` Which figures count as problems
-  is the domain's call. List them here once `.devbook/domain/` models them.
+- **Red is kept for losses.** These figures are red: a portfolio worth less than the year
+  before, and a year whose raise stayed below inflation.
+- **Orange asks for attention.** These figures take `color-warning-text`, not red: a rise above
+  the [rise threshold](../domain/finance/context.md#rise-threshold), a gap to a target, an
+  expired contract, a count of things that need action, and the net cost of the lease car.
+- **Good news may be green without a sign**, such as a debt-free year brought forward.
+- **A balance below zero is plain text.** A negative net worth prints its `−` and stays in
+  `color-text-primary`.
 - **No green or red surfaces.** An amount is coloured text on an ordinary surface.
 - **Totals and balances** follow the same rule as single amounts.
 
 ## Badge and Chip Tones
 
 ```meta
+related: [.devbook/design/components.md#badge, .devbook/domain/finance/domain.subscription.md#subscription-status]
 ```
 
 A badge is a short value on a pill: a fill and an ink of its own, no edge, as on the boards.
@@ -220,14 +230,14 @@ scale once.
 | grey | `color-pill-grey` | `#EEF0EC` | `color-pill-grey-ink` | `#4A544F` | 6.85:1 |
 | purple | `color-pill-purple` | `#F1E8F7` | `color-pill-purple-ink` | `#6B2E8F` | 7.31:1 |
 
-| Tone | Meaning | Pill |
-|---|---|---|
-| `quiet` | Nothing has happened to it yet: draft, unset, not linked | grey |
-| `live` | In progress, and the product may act on it | blue |
-| `alert` | Wants attention, but is not a fault | orange |
-| `fault` | Failed, blocked, or contradicted | red |
-| `settled` | Finished and correct | green |
-| `archived` | Out of force: cancelled, paid off | grey |
+| Tone | Meaning | Values | Pill |
+|---|---|---|---|
+| `quiet` | Nothing has happened to it yet | Draft, Never, Not linked | grey |
+| `live` | In progress, or open for the person to act on | Open, Switch window open, `103%`, `€ 228,20 assigned` | blue |
+| `alert` | Wants attention, but is not a fault | Behind, To do, Monthly cancellable, a price jump, Not updated | orange |
+| `fault` | Failed, blocked, or run out | Out of contract | red |
+| `settled` | Finished, or running as it should | Active, In contract, Renews yearly, Booked, Closed, On track, Funded | green |
+| `archived` | Out of force | Cancelled, Paid off | grey |
 
 An **area pill** names a category, not a state, and takes the pill its area owns: Energy
 orange, Pension green, Subscription blue, Debt purple. A new area takes a pill no other area
@@ -243,7 +253,7 @@ Rules:
 ## Chart Roles
 
 ```meta
-related: [.devbook/design/component-libraries.md#recommendation]
+related: [.devbook/design/components.md#charts, .devbook/design/component-libraries.md#recommendation]
 ```
 
 A chart sits on `color-background-alt`. Every ratio below is measured against it.
@@ -278,11 +288,20 @@ Rules:
   separated by a 2px gap. A chart with more parts than steps folds the smallest into "Other".
 - **Money in is blue, money out is orange.** A chart comparing income with spending draws
   them as `chart-money-in` and `chart-money-out`, each with a legend label. The orange is a
-  series colour, not the warning foreground: a month over budget is still marked in
-  `color-warning-text` with a sign or a word.
+  series colour, not the warning foreground: a rise above the threshold is still marked in
+  `color-warning-text` with `▲` and a word.
+- **The same pair shows electricity used and returned:** used is `chart-money-in`, returned is
+  `chart-money-out`.
+- **Orange marks the costly one.** Among neutral or green columns and bars, `chart-money-out`
+  marks the peak year or the expensive option. It also draws the fixed-costs line. Green marks
+  the person's own or cheaper option.
 - **A line chart may carry several series** when each has a legend label and its own hue or
   dash. A reference line is dashed `chart-ink`, a schedule or "paid in" line dashed
   `chart-neutral`.
+- **Growth scenarios have fixed colours.** Expected is `chart-series`, high is
+  `chart-highlight`, paid in is dashed `chart-neutral`, and low is `chart-ramp-2`. The low line
+  misses its contrast, per `#contrast-rules`.
+- **Text in a chart MUST reach 4.5:1.** Which colours it takes is in `components.md#charts`.
 - **A neutral column**, such as a year that is not the subject or a "not updated" bar, takes
   `chart-neutral`. The one column the chart is about takes a hue.
 - **Light steps are legend-backed.** Ramp steps 1 to 5 and `chart-forecast` sit below the 3:1
@@ -308,7 +327,9 @@ WCAG 2.2 Level AA is the minimum. Primary body text targets AAA.
 | `color-text-inverse` on every primary state | **4.5:1** | Covers rest, hover, and pressed. |
 | Navigation text on `color-nav-background` | **4.5:1** | The sidebar's own pairs. |
 | Large text (24 px and up, or 18.66 px bold and up) | **3:1** | Headings only. |
-| A focus ring vs its adjacent surface | **3:1** | `color-border-focus` on light surfaces, `color-nav-active` in the sidebar. |
+| Text in a chart | **4.5:1** | It is small text on a card. |
+| A chart line or mark vs the card | **3:1** | Light ramp steps are legend-backed, per `#chart-roles`. **Not met** by the low-return line; see below. |
+| A focus ring vs its adjacent surface | **3:1** | `color-border-focus` on light surfaces, `color-nav-active` in the sidebar and on a selected segment. |
 | `color-border` vs adjacent surface | **3:1** | Non-text contrast for control boundaries. **Not met**; see below. |
 
 Rules:
@@ -318,48 +339,70 @@ Rules:
 - State MUST NOT be shown by colour alone. Pair colour with text, an icon, a sign, or shape.
 - On a `color-primary` fill, label text uses `color-text-inverse`.
 
-**The control-edge gap.** The boards draw control edges in `#CBD2CC`, which measures 1.54:1
-on a card and 1.41:1 on the ground. That is under the 3:1 WCAG 1.4.11 asks of a boundary that
-identifies a control. `[TODO: clarify]` Keep the boards' edge and accept the gap, or move
-`color-border` to `color-border-strong` (`#8A948E`, 3.13:1 on a card) and give up a little of
-the boards' lightness. Until then a text field MUST also carry a visible label above it.
+**The control-edge gap.** The boards draw control edges in `#CBD2CC`, which measures 1.54:1 on
+a card, 1.41:1 on the ground, and 1.32:1 in an editing row. That is under the 3:1 WCAG 1.4.11
+asks of a boundary that identifies a control. `[TODO: clarify]` Keep the boards' edge and
+accept the gap, or move `color-border` to `color-border-strong` (`#8A948E`, 3.13:1 on a card)
+and give up a little of the boards' lightness. Until then a text field MUST also carry a
+visible label above it, or in its column header.
+
+**The low-return line.** The growth chart draws its low scenario in `chart-ramp-2`, which
+measures 1.30:1 on a card where a line needs 3:1. `[TODO: clarify]` Keep the light line, or
+move it to `chart-ramp-6`, at 4.39:1.
+
+**The low-return label.** The same chart prints that line's amount in `chart-ramp-2`, at 1.30:1
+where text needs 4.5:1. `[TODO: clarify]` Keep the light label, or move it to
+`chart-ink-muted`, at 5.98:1.
 
 ## Measured Pairs
 
 ```meta
 ```
 
-Every binding pair is measured below. All pass except the control edge.
+Every binding pair is measured below. These fail: the control edge, the low-return line and its
+label, and `color-border-focus` on a selected segment, which therefore takes `color-nav-active`.
 
 | Pairing | Required | Measured |
 |---|---|---|
 | `color-text-primary` on `color-background` | 7:1 | **15.29:1** |
 | `color-text-primary` on `color-background-alt` | 4.5:1 | **16.73:1** |
 | `color-text-primary` on `color-background-hover` | 4.5:1 | **14.59:1** |
+| `color-text-primary` on `color-primary-subtle` | 4.5:1 | **14.39:1** |
+| `color-text-primary` on `color-background-step` | 4.5:1 | **16.12:1** |
 | `color-text-secondary` on `color-background` | 4.5:1 | **5.46:1** |
 | `color-text-secondary` on `color-background-alt` | 4.5:1 | **5.98:1** |
 | `color-text-secondary` on `color-background-hover` | 4.5:1 | **5.21:1** |
+| `color-text-secondary` on `color-background-step` | 4.5:1 | **5.76:1** |
 | `color-text-secondary` on `color-primary-subtle` | 4.5:1 | **5.14:1** |
 | `color-text-secondary` on `color-info` | 4.5:1 | **5.47:1** |
 | `color-secondary` on `color-background-alt` | 4.5:1 | **7.86:1** |
 | `color-primary` on `color-background` | 4.5:1 | **7.01:1** |
 | `color-primary` on `color-background-alt` | 4.5:1 | **7.68:1** |
 | `color-primary` on `color-primary-subtle` | 4.5:1 | **6.60:1** |
+| `color-primary` on `color-background-hover` | 4.5:1 | **6.69:1** |
+| `color-primary` on `color-info` | 4.5:1 | **7.02:1** |
+| `color-primary` on `color-pill-red` | 4.5:1 | **6.32:1** |
+| `color-primary-light` on `color-background-hover` | 4.5:1 | **9.37:1** |
 | `color-text-inverse` on `color-primary` | 4.5:1 | **7.68:1** |
 | `color-text-inverse` on `color-primary-light` | 4.5:1 | **10.75:1** |
 | `color-text-inverse` on `color-primary-dark` | 4.5:1 | **12.64:1** |
 | `color-success-text` on `color-background` | 4.5:1 | **5.04:1** |
 | `color-success-text` on `color-background-alt` | 4.5:1 | **5.51:1** |
+| `color-success-text` on `color-background-hover` | 4.5:1 | **4.80:1** |
 | `color-success-text` on `color-success` | 4.5:1 | **4.74:1** |
 | `color-success-text` on `color-info` | 4.5:1 | **5.04:1** |
 | `color-warning-text` on `color-background` | 4.5:1 | **4.92:1** |
 | `color-warning-text` on `color-background-alt` | 4.5:1 | **5.38:1** |
+| `color-warning-text` on `color-background-hover` | 4.5:1 | **4.69:1** |
 | `color-warning-text` on `color-warning` | 4.5:1 | **4.64:1** |
 | `color-error-text` on `color-background` | 4.5:1 | **6.01:1** |
 | `color-error-text` on `color-background-alt` | 4.5:1 | **6.57:1** |
+| `color-error-text` on `color-background-hover` | 4.5:1 | **5.73:1** |
 | `color-error-text` on `color-error` | 4.5:1 | **5.42:1** |
+| `color-pill-red-ink` on `color-pill-red` | 4.5:1 | **6.79:1** |
 | `color-info-text` on `color-background` | 4.5:1 | **5.91:1** |
 | `color-info-text` on `color-background-alt` | 4.5:1 | **6.47:1** |
+| `color-info-text` on `color-background-hover` | 4.5:1 | **5.64:1** |
 | `color-info-text` on `color-info` | 4.5:1 | **5.92:1** |
 | `color-info-text` on `color-primary-subtle` | 4.5:1 | **5.57:1** |
 | `color-text-primary` on `color-success` | 4.5:1 | **14.39:1** |
@@ -372,13 +415,25 @@ Every binding pair is measured below. All pass except the control edge.
 | `color-nav-text-active` on `color-nav-active` | 4.5:1 | **14.67:1** |
 | `color-border-focus` vs `color-background` | 3:1 | **7.01:1** |
 | `color-border-focus` vs `color-background-alt` | 3:1 | **7.68:1** |
+| `color-border-focus` vs `color-background-hover` | 3:1 | **6.69:1** |
+| `color-border-focus` vs `color-background-step` | 3:1 | **7.40:1** |
+| `color-border-focus` vs `color-primary-subtle` | 3:1 | **6.60:1** |
+| `color-border-focus` vs `color-info` | 3:1 | **7.02:1** |
+| `color-border-focus` vs `color-pill-red` | 3:1 | **6.32:1** |
+| `color-border-focus` vs `color-nav-background` | 3:1 | **2.22:1** — fails |
 | `color-nav-active` (focus ring) vs `color-nav-background` | 3:1 | **14.67:1** |
+| `color-primary` (current tab's underline) vs `color-background` | 3:1 | **7.01:1** |
+| `color-nav-background` (selected segment) vs `color-background-alt` | 3:1 | **17.06:1** |
+| `chart-ramp-2` (low-return line) vs `color-background-alt` | 3:1 | **1.30:1** — fails |
+| `chart-ramp-2` (low-return label) on `color-background-alt` | 4.5:1 | **1.30:1** — fails |
 | `color-border` vs `color-background-alt` | 3:1 | **1.54:1** — fails |
 | `color-border` vs `color-background` | 3:1 | **1.41:1** — fails |
+| `color-border` vs `color-primary-subtle` | 3:1 | **1.32:1** — fails |
 | `color-border-strong` vs `color-background-alt` | 3:1 | **3.13:1** |
 
-The passing pair closest to its threshold is `color-warning-text` on `color-warning` at
-4.64:1. A later change to a surface or foreground MUST re-measure it first.
+The passing text pair closest to its threshold is `color-warning-text` on `color-warning` at
+4.64:1, followed by the same text on `color-background-hover` at 4.69:1. A later change to a
+surface or foreground MUST re-measure them first.
 
 ## Elevation by Color
 
@@ -393,7 +448,7 @@ shadow. A shadow marks the one thing floating above the page.
 |---|---|---|---|
 | Base (0) | `color-background` | none | Page |
 | Card (+1) | `color-background-alt` | `color-divider` edge, `shadow-none` | Cards, panels, tables |
-| Overlay (+2) | `color-background-raised` | `shadow-xl` | Dropdown, popover, dialog |
+| Overlay (+2) | `color-background-raised` | `color-border` edge, `shadow-xl` | Dropdown, popover, dialog |
 | Scrim | `color-background-overlay` | none | Behind modals and drawers |
 
 Rules:
@@ -502,8 +557,8 @@ their own because the boards draw them and no palette token holds them.
 related: [.devbook/design/README.md#provenance, .devbook/design/design-principles.md#one-light-theme]
 ```
 
-Since the design
-leads, each token's value is the board value itself. A value with two jobs has a row per job.
+Since the design leads, each token's value is the board value itself. A value with two jobs
+has a row per job. Where a board and the demo use a value differently, the demo's use is listed.
 
 | Board value | Its job on the boards | Token |
 |---|---|---|
@@ -515,7 +570,8 @@ leads, each token's value is the board value itself. A value with two jobs has a
 | `#0F1F1A` | Navigation sidebar, a selected segment or chip | `color-nav-background` |
 | `#1B3029` | Hovered navigation link | `color-nav-hover` |
 | `#E3F1EC` | Active navigation link | `color-nav-active` |
-| `#E3F1EC` | A highlighted step, a tinted panel | `color-primary-subtle` |
+| `#E3F1EC` | An editing row, the final step of a plan | `color-primary-subtle` |
+| `#E3F1EC` | The surface of a success alert | `color-success` |
 | `#E8EEEA`, `#C9D4CE` | Navigation text | `color-nav-text` |
 | `#15201C` | Body text, headings, values | `color-text-primary` |
 | `#15201C` | The current-month outline, a dashed reference line | `chart-ink` |
@@ -527,7 +583,7 @@ leads, each token's value is the board value itself. A value with two jobs has a
 | `#E2E5E0` | Card edge, table header rule | `color-divider` |
 | `#EEF0EC` | Table row rule | `color-divider-subtle` |
 | `#EEF0EC` | Progress-bar track | `chart-track` |
-| `#0E5E50` | Primary button, link, slider, a selected card's edge | `color-primary` |
+| `#0E5E50` | Primary button, link, underline of the current tab, progress fill | `color-primary` |
 | `#0E5E50` | A single chart series, the largest part of a part-to-whole bar | `chart-series`, `chart-ramp-7` |
 | `#0A463C` | Hovered link | `color-primary-light` |
 | `#3A8573`, `#4A7F70` | Second part, a secondary series' label | `chart-ramp-6` |
@@ -540,9 +596,9 @@ leads, each token's value is the board value itself. A value with two jobs has a
 | `#2457C5` | The financial room as a figure or a bar, net income beside expenses | `color-info-text`, `chart-highlight`, `chart-money-in` |
 | `#A9BFEA` | A forecast month of the financial room | `chart-forecast` |
 | `#1D4AA8` | A figure pointed out, such as a multiplier | `color-info-text` |
-| `#F1F5FC` | The financial-room row, a note panel | `color-info` |
+| `#F1F5FC` | The highlighted row of a table, an info alert | `color-info` |
 | `#D9661F` | Expenses beside net income | `chart-money-out` |
-| `#B4490F`, `#F2C4A6` | A month over budget, an expired contract, the edge of a caution card | `color-warning-text` |
+| `#B4490F`, `#F2C4A6` | A rise above the threshold, a gap, an expired contract, the stripe of a warning alert | `color-warning-text` |
 | `#B42318` | A loss, a figure the product flags | `color-change-worse`, `color-amount-flagged` |
 
 Where two board values sit in one row they differ by less than one shade, and the token takes
