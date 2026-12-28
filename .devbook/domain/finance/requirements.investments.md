@@ -193,7 +193,7 @@ The system SHALL show an investment account without an imported value as Not imp
 
 ```meta
 type: requirement
-related: [.devbook/domain/finance/features.investments.md#platforms, .devbook/domain/finance/domain.investment-account.invariants.md#invariant-an-investment-account-holds-the-value-of-its-latest-import, .devbook/arc42/05-building-block-view.md#integration-seam]
+related: [.devbook/domain/finance/features.investments.md#platforms, .devbook/domain/finance/domain.investment-account.invariants.md#invariant-an-investment-account-holds-the-value-of-its-latest-import, .devbook/architecture/05-building-block-view.md#integration-seam]
 ```
 
 The system SHALL set an investment account's value and the day of its last import from the CSV export the person picks for it.

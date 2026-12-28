@@ -130,7 +130,7 @@ The system SHALL name the month since which no meter readings are on record, and
 
 ```meta
 type: requirement
-related: [.devbook/domain/finance/features.energy.md#meter-reading-import, .devbook/domain/finance/domain.energy-usage.md#energy-usage, .devbook/arc42/05-building-block-view.md#integration-seam]
+related: [.devbook/domain/finance/features.energy.md#meter-reading-import, .devbook/domain/finance/domain.energy-usage.md#energy-usage, .devbook/architecture/05-building-block-view.md#integration-seam]
 ```
 
 The system SHALL let the person import a file of meter readings, which sets the energy usage of the contract years it covers.

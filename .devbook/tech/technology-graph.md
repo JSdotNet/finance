@@ -7,8 +7,8 @@ index: root
 
 This file is the map of everything this repository builds with, and the layer files hold one
 chapter per technology. The stack is .NET 11 with Aspire 17 orchestration, per
-[the platform and build record](../arc42/adr/0001-platform-and-build.md) and
-[the Aspire record](../arc42/adr/0003-aspire-configuration-and-infrastructure.md). The stack's chapters come from the
+[the platform and build record](../architecture/adr/0001-platform-and-build.md) and
+[the Aspire record](../architecture/adr/0003-aspire-configuration-and-infrastructure.md). The stack's chapters come from the
 decision records, because no project exists yet. Once one does,
 `.devbook/_tools/devbook-tech/dotnet-packages.mjs` reads the real packages and their versions.
 Everything the application itself will use is a `candidate` until then. Some tools in `tooling.md` are
@@ -32,9 +32,9 @@ The technologies below are common for this kind of stack, and Finance does not u
 
 | Technology | Why |
 | --- | --- |
-| Entity Framework Core, `JSdotNet.UnitOfWork`, Testcontainers | Files replace the database, per [Persistence](../arc42/adr/0005-persistence.md) |
+| Entity Framework Core, `JSdotNet.UnitOfWork`, Testcontainers | Files replace the database, per [Persistence](../architecture/adr/0005-persistence.md) |
 | Minimal APIs, Scalar, Kiota, OpenAPI, SignalR | Finance has no HTTP API |
-| OpenID Connect, the JWT handlers | Finance has no sign-in, per [Security](../arc42/adr/0011-security.md) |
+| OpenID Connect, the JWT handlers | Finance has no sign-in, per [Security](../architecture/adr/0011-security.md) |
 | Container Apps, Blob Storage, Azure.Identity, service discovery | Finance deploys no service |
 | Azure Monitor alert rules | Application Insights is an opt-in, and the one user sees a failure |
 | Microsoft.Extensions.AI, Microsoft Agent Framework | Finance runs no agent of its own |

@@ -15,8 +15,12 @@ wrapper's goal and the manifest shape in `.devbook/_tools/devbook-meta/evidence-
 <!-- This seed runs .NET tests. Replace the command for another runner, then delete this comment. -->
 
 ```bash
-dotnet test --logger "trx" --results-directory .evidence/tests
+dotnet build
+dotnet test --no-build --logger "trx" --results-directory .evidence/tests
 ```
+
+Use the configuration the `run` recipe starts the application in, in every command here, so
+nothing is compiled twice. Build after every edit: `--no-build` tests whatever was built last.
 
 One TRX file per test project lands under `.evidence/tests/`, which is never committed: keep
 `.evidence/` in `.gitignore`. A build error is no result:
@@ -24,7 +28,8 @@ say so and return no items. For a new test's failing run — red first, before t
 makes it pass — run only that test into its own folder:
 
 ```bash
-dotnet test --filter "FullyQualifiedName~<test>" --logger "trx;LogFilePrefix=<name>" --results-directory .evidence/red
+dotnet build <test project>
+dotnet test <test project> --no-build --filter "FullyQualifiedName~<test>" --logger "trx;LogFilePrefix=<name>" --results-directory .evidence/red
 ```
 
 `<name>` is the test's own name. A prefix, unlike `LogFileName`, adds the framework and time to

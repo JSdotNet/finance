@@ -2,7 +2,7 @@
 
 ```meta
 rating: candidate
-related: [.devbook/arc42/adr/0010-frontend.md, .devbook/arc42/07-deployment-view.md#production]
+related: [.devbook/architecture/adr/0010-frontend.md, .devbook/architecture/07-deployment-view.md#production]
 ```
 
 What the window, the screens, and the installation package are made of. No code exists yet, so every
@@ -13,7 +13,7 @@ rating is `candidate`.
 ```meta
 rating: candidate
 type: platform
-related: [.devbook/arc42/02-constraints.md#technical-constraints]
+related: [.devbook/architecture/02-constraints.md#technical-constraints]
 ```
 
 - **Used for** — the only platform Finance runs on.
@@ -26,13 +26,13 @@ rating: candidate
 type: framework
 version: "11.0"
 depends-on: [".devbook/tech/shared.md#net", ".devbook/tech/desktop.md#windows"]
-related: [.devbook/arc42/adr/0010-frontend.md]
+related: [.devbook/architecture/adr/0010-frontend.md]
 alternatives: ["WinUI 3", "WPF", "Electron"]
 ```
 
 - **Used for** — the native window and file access, in `Finance.App.Maui`.
 - **Why** — Playwright and Aspire can both work with it, per
-  [Frontend](../arc42/adr/0010-frontend.md).
+  [Frontend](../architecture/adr/0010-frontend.md).
 
 ## Blazor Hybrid
 
@@ -41,7 +41,7 @@ rating: candidate
 type: framework
 version: "11.0"
 depends-on: [".devbook/tech/desktop.md#net-maui", ".devbook/tech/desktop.md#webview2"]
-related: [.devbook/arc42/adr/0010-frontend.md, .devbook/design/component-libraries.md]
+related: [.devbook/architecture/adr/0010-frontend.md, .devbook/design/component-libraries.md]
 ```
 
 - **Used for** — every page and component, in `Finance.App.Components`.
@@ -53,7 +53,7 @@ related: [.devbook/arc42/adr/0010-frontend.md, .devbook/design/component-librari
 rating: candidate
 type: framework
 depends-on: [".devbook/tech/desktop.md#windows"]
-related: [.devbook/arc42/adr/0014-testing.md]
+related: [.devbook/architecture/adr/0014-testing.md]
 ```
 
 - **Used for** — rendering the UI inside the native window.
@@ -91,9 +91,9 @@ related: [.devbook/design/component-libraries.md]
 rating: candidate
 type: format
 depends-on: [".devbook/tech/desktop.md#windows"]
-related: [.devbook/arc42/adr/0021-packaging-and-release.md]
+related: [.devbook/architecture/adr/0021-packaging-and-release.md]
 ```
 
 - **Used for** — the signed installation package, updated through an App Installer file.
 - **Why** — Backlog ships this way already, per
-  [Packaging and Release](../arc42/adr/0021-packaging-and-release.md).
+  [Packaging and Release](../architecture/adr/0021-packaging-and-release.md).

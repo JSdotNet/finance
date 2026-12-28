@@ -9,7 +9,7 @@ type: domain
 ```meta
 type: aggregate
 aliases: [InvestmentAccount, Platform, Product]
-related: [.devbook/domain/finance/domain.investment-account.invariants.md#investment-account, .devbook/domain/finance/features.investments.md#investments, .devbook/domain/finance/domain.md#money, .devbook/arc42/05-building-block-view.md#integration-seam]
+related: [.devbook/domain/finance/domain.investment-account.invariants.md#investment-account, .devbook/domain/finance/features.investments.md#investments, .devbook/domain/finance/domain.md#money, .devbook/architecture/05-building-block-view.md#integration-seam]
 ```
 
 One product the person holds at one investment platform, such as an invest account or a set
@@ -26,7 +26,7 @@ value and the import that set that value belong together.
 | [Not updated](domain.md#not-updated) | Derived: whether the last import is older than the [staleness period](domain.md#staleness-period). |
 
 The value reaches Finance from the CSV export of the platform, through the adapter of the
-[Integration Seam](../../arc42/05-building-block-view.md#integration-seam). Finance does not
+[Integration Seam](../../architecture/05-building-block-view.md#integration-seam). Finance does not
 sign in at a platform.
 
 An investment account is not an [Account](domain.account.md#account). An account holds a

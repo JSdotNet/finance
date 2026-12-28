@@ -1,7 +1,7 @@
 # Design Principles
 
 ```meta
-related: [.devbook/arc42/04-solution-strategy.md#local-first-desktop-application, .devbook/design/interaction-guidelines.md, .devbook/design/accessibility.md]
+related: [.devbook/architecture/04-solution-strategy.md#local-first-desktop-application, .devbook/design/interaction-guidelines.md, .devbook/design/accessibility.md]
 ```
 
 > These are the high-level rules every screen honors. The other files in `.devbook/design/`
@@ -35,7 +35,7 @@ are an accessibility setting rather than a theme choice. See
 ## Local-First UX
 
 ```meta
-related: [.devbook/arc42/04-solution-strategy.md#local-first-desktop-application, .devbook/arc42/08-crosscutting-concepts.md#persistence]
+related: [.devbook/architecture/04-solution-strategy.md#local-first-desktop-application, .devbook/architecture/08-crosscutting-concepts.md#persistence]
 ```
 
 Finance is local-first. Its records are JSON files in the user's own data folder, and no

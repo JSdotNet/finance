@@ -2,10 +2,10 @@
 
 ```meta
 rating: candidate
-related: [.devbook/arc42/adr/0014-testing.md, .devbook/arc42/08-crosscutting-concepts.md#testability]
+related: [.devbook/architecture/adr/0014-testing.md, .devbook/architecture/08-crosscutting-concepts.md#testability]
 ```
 
-The one C# test set. [Testing](../arc42/adr/0014-testing.md) holds the reasons for every
+The one C# test set. [Testing](../architecture/adr/0014-testing.md) holds the reasons for every
 choice here. No test exists yet, so every rating is `candidate`.
 
 ## xUnit v3
@@ -15,13 +15,13 @@ rating: candidate
 type: framework
 version: "4.0.3"
 depends-on: [".devbook/tech/shared.md#net"]
-related: [.devbook/arc42/adr/0014-testing.md]
+related: [.devbook/architecture/adr/0014-testing.md]
 alternatives: ["NUnit", "MSTest"]
 ```
 
 - **Used for** — every test, on Microsoft Testing Platform.
 - **Why** — one framework and one runner cover every test, per
-  [Testing](../arc42/adr/0014-testing.md).
+  [Testing](../architecture/adr/0014-testing.md).
 
 ## NSubstitute
 
@@ -30,7 +30,7 @@ rating: candidate
 type: library
 version: "6.2.0"
 depends-on: [".devbook/tech/testing.md#xunit-v3"]
-related: [.devbook/arc42/adr/0014-testing.md]
+related: [.devbook/architecture/adr/0014-testing.md]
 alternatives: ["Moq"]
 ```
 
@@ -44,7 +44,7 @@ rating: candidate
 type: package
 version: "1.0.17"
 depends-on: [".devbook/tech/testing.md#nsubstitute"]
-related: [.devbook/arc42/adr/0014-testing.md]
+related: [.devbook/architecture/adr/0014-testing.md]
 ```
 
 - **Used for** — failing the build on a wrong NSubstitute call.
@@ -57,7 +57,7 @@ rating: candidate
 type: library
 version: "35.6.5"
 depends-on: [".devbook/tech/testing.md#xunit-v3"]
-related: [.devbook/arc42/adr/0014-testing.md]
+related: [.devbook/architecture/adr/0014-testing.md]
 ```
 
 - **Used for** — made-up amounts, dates, and names in builders and in the leak test.
@@ -69,7 +69,7 @@ related: [.devbook/arc42/adr/0014-testing.md]
 rating: candidate
 type: library
 depends-on: [".devbook/tech/testing.md#xunit-v3"]
-related: [.devbook/arc42/adr/0014-testing.md]
+related: [.devbook/architecture/adr/0014-testing.md]
 alternatives: ["FluentAssertions 8"]
 ```
 
@@ -83,7 +83,7 @@ rating: candidate
 type: package
 version: "11.0.0"
 depends-on: [".devbook/tech/shared.md#net"]
-related: [.devbook/arc42/adr/0014-testing.md, .devbook/arc42/adr/0007-application-layer.md]
+related: [.devbook/architecture/adr/0014-testing.md, .devbook/architecture/adr/0007-application-layer.md]
 ```
 
 It comes in the package `Microsoft.Extensions.TimeProvider.Testing`.
@@ -98,7 +98,7 @@ rating: candidate
 type: package
 version: "1.0.29"
 depends-on: [".devbook/tech/testing.md#xunit-v3", ".devbook/tech/backend.md#jsdotnetdomain"]
-related: [.devbook/arc42/adr/0006-domain-layer.md]
+related: [.devbook/architecture/adr/0006-domain-layer.md]
 ```
 
 - **Used for** — the knockout test of each named rule.
@@ -110,7 +110,7 @@ related: [.devbook/arc42/adr/0006-domain-layer.md]
 rating: candidate
 type: library
 depends-on: [".devbook/tech/testing.md#xunit-v3", ".devbook/tech/desktop.md#blazor-hybrid"]
-related: [.devbook/arc42/adr/0014-testing.md]
+related: [.devbook/architecture/adr/0014-testing.md]
 ```
 
 - **Used for** — the states of one component, without a window.
@@ -123,7 +123,7 @@ rating: candidate
 type: library
 version: "1.3.2"
 depends-on: [".devbook/tech/testing.md#xunit-v3"]
-related: [.devbook/arc42/adr/0004-solution-structure.md]
+related: [.devbook/architecture/adr/0004-solution-structure.md]
 alternatives: ["ArchUnitNET"]
 ```
 
@@ -136,7 +136,7 @@ alternatives: ["ArchUnitNET"]
 rating: candidate
 type: package
 depends-on: [".devbook/tech/testing.md#xunit-v3"]
-related: [.devbook/arc42/adr/0014-testing.md]
+related: [.devbook/architecture/adr/0014-testing.md]
 ```
 
 - **Used for** — line coverage, shown as a trend and never a gate.
@@ -149,7 +149,7 @@ rating: candidate
 type: package
 version: "17.0.0"
 depends-on: [".devbook/tech/tooling.md#aspire", ".devbook/tech/testing.md#xunit-v3"]
-related: [.devbook/arc42/adr/0014-testing.md, .devbook/arc42/adr/0003-aspire-configuration-and-infrastructure.md]
+related: [.devbook/architecture/adr/0014-testing.md, .devbook/architecture/adr/0003-aspire-configuration-and-infrastructure.md]
 ```
 
 It comes in the package `Aspire.Hosting.Testing`.
@@ -163,7 +163,7 @@ It comes in the package `Aspire.Hosting.Testing`.
 rating: candidate
 type: library
 depends-on: [".devbook/tech/testing.md#xunit-v3", ".devbook/tech/desktop.md#webview2", ".devbook/tech/testing.md#aspire-testing"]
-related: [.devbook/arc42/adr/0014-testing.md#end-to-end-spike]
+related: [.devbook/architecture/adr/0014-testing.md#end-to-end-spike]
 alternatives: ["Playwright Test in TypeScript", "WinAppDriver"]
 ```
 

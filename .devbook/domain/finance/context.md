@@ -4,7 +4,7 @@
 index: root
 type: context
 c4: [finance.app]
-related: [.devbook/domain/finance/domain.md, .devbook/domain/banking/context.md, .devbook/domain/budgeting/context.md, .devbook/arc42/05-building-block-view.md]
+related: [.devbook/domain/finance/domain.md, .devbook/domain/banking/context.md, .devbook/domain/budgeting/context.md, .devbook/architecture/05-building-block-view.md]
 demo: [.devbook/design/finance-app.demo.html]
 ```
 
@@ -65,7 +65,7 @@ its data.
   none. An update the person takes when a month closes is an adjustment in Budgeting.
 - Finance, Banking, and Budgeting share one value object, [Money](domain.md#money), as a
   shared kernel.
-- A further split of Finance is a decision worth an `arc42/adr/` record.
+- A further split of Finance is a decision worth an `architecture/adr/` record.
 - Every outside source enters Finance through an anti-corruption layer (ACL). The ACL
   translates the source's terms into Finance's own terms, so a change of source does not
   change the model.
@@ -174,9 +174,9 @@ Every row is an ACL, so the table leaves the pattern out. No contract is designe
 CSV is a text file of comma-separated values. CBS is Statistics Netherlands.
 
 Each source reaches the model through the adapter that the
-[Integration Seam](../../arc42/05-building-block-view.md#integration-seam) reserves. The two
+[Integration Seam](../../architecture/05-building-block-view.md#integration-seam) reserves. The two
 online calls follow
-[External Integration](../../arc42/08-crosscutting-concepts.md#external-integration), so an
+[External Integration](../../architecture/08-crosscutting-concepts.md#external-integration), so an
 outage leaves local work untouched.
 
 ### Inbound dependents (known)

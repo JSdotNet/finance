@@ -9,7 +9,7 @@ type: domain
 ```meta
 type: domain-service
 aliases: [PriceRefresh, Refresh prices]
-related: [.devbook/domain/finance/domain.price-refresh.invariants.md#price-refresh, .devbook/domain/finance/domain.crypto-holding.md#crypto-holding, .devbook/domain/finance/features.crypto.md#price-refresh, .devbook/arc42/05-building-block-view.md#integration-seam, .devbook/arc42/08-crosscutting-concepts.md#external-integration]
+related: [.devbook/domain/finance/domain.price-refresh.invariants.md#price-refresh, .devbook/domain/finance/domain.crypto-holding.md#crypto-holding, .devbook/domain/finance/features.crypto.md#price-refresh, .devbook/architecture/05-building-block-view.md#integration-seam, .devbook/architecture/08-crosscutting-concepts.md#external-integration]
 ```
 
 ```mermaid
@@ -26,9 +26,9 @@ each holding it got a price for. One refresh spans every holding and reaches out
 model, so it does not belong on a single holding.
 
 The price service is an outside source. Its answer reaches the model through the adapter of
-the [Integration Seam](../../arc42/05-building-block-view.md#integration-seam), under the
+the [Integration Seam](../../architecture/05-building-block-view.md#integration-seam), under the
 rules of
-[External Integration](../../arc42/08-crosscutting-concepts.md#external-integration).
+[External Integration](../../architecture/08-crosscutting-concepts.md#external-integration).
 
 Invocation semantics: command-invoked. The person starts it from Crypto, and nothing starts
 it on a schedule.

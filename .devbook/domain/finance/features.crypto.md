@@ -94,7 +94,7 @@ page shows what each comes to per year.
 
 ```meta
 type: sub-feature
-related: [.devbook/arc42/08-crosscutting-concepts.md#external-integration, .devbook/design/interaction-guidelines.md#error-states]
+related: [.devbook/architecture/08-crosscutting-concepts.md#external-integration, .devbook/design/interaction-guidelines.md#error-states]
 demo: [.devbook/design/finance-app.demo.html#crypto/refresh, .devbook/design/finance-app.demo.html#crypto/refresh-error?flags=refresh-failed, .devbook/design/finance-app.demo.html#walkthrough/a-price-refresh-fails]
 ```
 

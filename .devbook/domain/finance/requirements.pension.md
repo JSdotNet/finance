@@ -26,7 +26,7 @@ related: [.devbook/domain/finance/features.pension.md#pension]
 
 ```meta
 type: requirement
-related: [.devbook/domain/finance/features.pension.md#pension-overview-import, .devbook/domain/finance/domain.pension-entitlement.md#pension-entitlement, .devbook/domain/finance/domain.pension-entitlement.invariants.md#invariant-an-import-sets-the-figures-of-an-entitlement-together, .devbook/domain/finance/domain.annuity-room.invariants.md#invariant-the-scheme-inputs-come-from-the-imported-pension-overview, .devbook/arc42/05-building-block-view.md#integration-seam]
+related: [.devbook/domain/finance/features.pension.md#pension-overview-import, .devbook/domain/finance/domain.pension-entitlement.md#pension-entitlement, .devbook/domain/finance/domain.pension-entitlement.invariants.md#invariant-an-import-sets-the-figures-of-an-entitlement-together, .devbook/domain/finance/domain.annuity-room.invariants.md#invariant-the-scheme-inputs-come-from-the-imported-pension-overview, .devbook/architecture/05-building-block-view.md#integration-seam]
 ```
 
 The system SHALL let the person import the pension overview they downloaded at mijnpensioenoverzicht.nl, which sets the pension entitlements and the day their figures hold for.
