@@ -35,8 +35,8 @@ Outside it: two things belong to other contexts, and several are deliberately le
 - Finance plans no budget. [Budgeting](../budgeting/context.md) keeps the monthly amount per
   cost category for a year. Finance reads it and sets each month against it.
 - Finance serves one person, so it knows nothing of a second user or a shared household.
-- Finance does not synchronise data. The files sit in the person's OneDrive folder, and
-  OneDrive itself moves them between machines.
+- Finance does not synchronise data. The files sit in the person's OneDrive folder on one PC,
+  and OneDrive itself backs them up.
 - Finance is not bookkeeping for a business. It keeps no ledger for a company.
 - Finance does not move money. It records what happened and never pays, transfers, or
   trades on the person's behalf.
@@ -126,6 +126,10 @@ related: [.devbook/domain/finance/features.months.md#months, .devbook/domain/fin
 
 The one person whose finances the app records. That person installs the desktop app, owns
 the files in their own OneDrive folder, and is the only one who reads or changes them.
+
+Finance opens without a password, and its files are not encrypted. Whoever can use the
+person's Windows or OneDrive account can read them.
+[Security](../../architecture/adr/0011-security.md) holds the reasons.
 
 The person follows each month and closes it, as [Months](features.months.md#months)
 describes. The same person plans a year as a budget, as the
