@@ -15,6 +15,8 @@ handler. A call that is not safe to repeat is never retried automatically.
 
 - `Finance.ServiceDefaults` adds the handler once, so each adapter behaves the same without code of
   its own.
+- The standard handler retries every HTTP method by default. A `POST` whose answer was lost is then sent
+  again, and the write happens twice.
 - A retry above the adapter repeats more than the failed call, such as a whole import.
 - bunq's setup calls are not safe to repeat, and some allow as few as 10 requests a day.
 
@@ -28,6 +30,7 @@ handler. A call that is not safe to repeat is never retried automatically.
 | A retry loop in a handler or the model | It repeats work that already succeeded and hides the failure. |
 | A Polly pipeline written by hand per source | It repeats what the standard handler does, and drifts. |
 | No retries at all | A short network fault would then end an import. |
+| Retrying writes by default, and switching it off per client | A forgotten client repeats writes without anyone noticing. |
 
 ## Consequences
 
@@ -35,7 +38,9 @@ handler. A call that is not safe to repeat is never retried automatically.
 ```
 
 - A source that needs other limits overrides the standard handler's options.
-- A failed setup call at bunq needs the user to try again.
+- A write that fails on a passing fault reaches the caller as a failure, unless its client opted in. A
+  failed setup call at bunq therefore needs the user to try again.
+- A client opts in only when the call is safe to repeat, which someone has to check.
 
 ## Where Finance Differs
 
@@ -50,7 +55,8 @@ Parts of the pattern that Finance changes or leaves out:
 | Every operation behind a call is made idempotent, so it can be retried | bunq's setup calls stay as they are and are never retried | bunq decides how those calls behave. |
 | A call that must survive a crash goes through an outbox | None | The user starts every call and can start it again. |
 | Addresses from service discovery | A fixed address per source, and a stand-in's address from the AppHost | The sources are outside services. |
-| One trace across several services | One trace inside the application | Finance has no services of its own. |
+| One trace across several services, with no correlation header of its own | One trace inside the application | Finance has no services of its own. |
+| A message from outside is recognised as a repeat by its idempotency key | An import skips a line it already holds, [below](#safe-to-repeat) | A bank line carries no such key. |
 
 ## How to Apply
 
@@ -58,12 +64,34 @@ Parts of the pattern that Finance changes or leaves out:
 ```
 
 - HTTP clients use `AddStandardResilienceHandler()`: timeouts, retries with growing pauses, and a
-  circuit breaker that stops calling a failing source for a while.
-- The bunq adapter turns retries off for its three setup calls.
+  circuit breaker that stops calling a failing source for a while. They retry [reads only](#what-is-retried).
+- The three setup calls of the bunq adapter are writes, so they are never retried.
 - The call comes first and the save after it. No call runs while a save is open.
 - An outage leaves every record as it was, and a message says why.
 - Resilience stays in the adapter. A handler or the model has no retry loop, and nothing that retries
   runs inside a [save](0005-persistence.md#unit-of-work).
+
+### What Is Retried
+
+```csharp
+// Finance.ServiceDefaults: reads are retried, writes are not
+http.AddStandardResilienceHandler(options => options.Retry.DisableForUnsafeHttpMethods());
+```
+
+| Call | Retried |
+| --- | --- |
+| `GET`, `HEAD`, `OPTIONS` | Yes |
+| `POST`, `PUT`, `PATCH`, `DELETE` | No, unless the client opts in |
+| A call refused with 401 or 403 | Never sent again by itself. An expired bunq session ends the import with a message, per [Bank Connections](0020-bank-connections.md#consequences) |
+
+- **Opting in.** A client whose writes are safe to repeat replaces the default handler where it is
+  registered: `RemoveAllResilienceHandlers()`, then `AddStandardResilienceHandler()` with its own options.
+  The first is marked experimental (EXTEXP0001). The registration suppresses that diagnostic there and says
+  why the write is safe to repeat.
+- A write that times out may still have happened. The caller reads the current state before it tries again.
+- A `GET` that changes something is not safe to retry. It is a defect in the source.
+- A client whose calls run longer than the standard 10 seconds an attempt sets its own timeouts in the same
+  place, never none.
 
 ### Across the Network
 
@@ -72,7 +100,7 @@ are assumptions a call to another machine must not make. Each has its answer her
 
 | Fallacy | The answer in Finance |
 | --- | --- |
-| The network is reliable | Retries with growing pauses in the adapter, and a second run that imports nothing twice |
+| The network is reliable | Retries of [what is safe to repeat](#what-is-retried), and a second run that imports nothing twice |
 | Latency is zero | A timeout on every call, and no call while a save is open |
 | Bandwidth is infinite | An import asks for what is new and reads it page by page |
 | The network is secure | HTTPS to every source, and every `POST` to bunq signed |

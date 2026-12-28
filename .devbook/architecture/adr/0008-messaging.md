@@ -27,7 +27,7 @@ reads them again through its query. Finance has no outbox, no integration events
 
 | Alternative | Why it lost |
 | --- | --- |
-| Pushing the changed data to the screen | A second shape of the data beside the query's. |
+| Pushing the changed data to the screen | A second shape of the data beside the query's, and a lost or reordered message shows wrong data. |
 | Screens that poll | Constant work for one user, and a change still shows late. |
 | An outbox for every event | Finance has no reaction outside its own save. |
 | Reactions after the save, without an outbox | A crash in between loses them. |
@@ -52,10 +52,12 @@ Parts of the pattern that Finance changes or leaves out:
 
 | Part of the pattern | In Finance | Why |
 | --- | --- | --- |
-| An outbox for a reaction marked `[Durable]` | None | No reaction has to survive a crash. |
-| Integration events and a broker | None | Finance is one process, and no other application listens. |
+| An outbox for a reaction marked `[Durable]`: a table, a dispatcher that retries in order and gives up after ten attempts, and idempotent handlers | None | No reaction has to survive a crash. |
+| Integration events: minimal, versioned contracts for another module or application | None | Finance is one process, and no other application listens. |
+| A broker, chosen in a decision of its own and never called inside the transaction | None | There is nothing to publish. |
 | Event handlers and dispatching from `JSdotNet.UnitOfWork` | `Finance.Core` adds both with the first event; `IDomainEvent` comes from `JSdotNet.Domain` | The package builds on EF Core. |
-| Change notices over a SignalR hub | In process, through `IChangeNotices` | Screens and handlers share one process. |
+| Change notices over a SignalR hub, sent to the users who may see the record | In process, through `IChangeNotices` | Screens and handlers share one process. |
+| A screen also reloads when its connection returns | Only when it opens | There is no connection to lose. |
 | A notice carries the aggregate's version | It carries kind and id | Finance checks no versions. |
 
 ## How to Apply
@@ -101,7 +103,7 @@ public interface IChangeNotices
 ```
 
 - The unit of work raises one notice per aggregate the command changed. It does so after the save and
-  never inside it, because a screen could then read the old state.
+  never inside it, because a screen could then read the old state. A save that fails raises none.
 - Delivery is best effort. Nothing that must happen depends on a notice.
 - A component subscribes through one `ChangeFeed` service in `Finance.App.Components`. It filters on
   the kinds it shows.

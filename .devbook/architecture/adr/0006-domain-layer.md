@@ -43,6 +43,8 @@ a plain function.
 - The aggregates depend on `JSdotNet.Domain`, so a breaking change in that package reaches Finance.
 - Every rule that refuses needs an id and a declaration, also a simple one.
 - The invariants in `domain/` carry no rule ids yet. A refusing one gets its id when it is built.
+- An aggregate that changes in place has no state from before the change, and threads cannot share it.
+  The [proposal](#proposed) is the way out of that.
 
 ## Where Finance Differs
 
@@ -58,6 +60,8 @@ Parts of the pattern that Finance changes or leaves out:
 | A workflow across modules runs through integration events | None | [Messaging](0008-messaging.md) leaves them out. |
 | A version guards an aggregate against a stale write | Not checked | One PC writes, per [Persistence](0005-persistence.md). |
 | An aggregate changes in place | [On trial](#proposed): it returns its next state | The first module tries the immutable shape. |
+| An immutable aggregate maps to a table row and checks the version it was loaded with | It maps to JSON and checks none | Finance has no EF Core and one writer. |
+| A module may keep its events as its state, through a decider | None | The files hold records a person can read. |
 
 ## How to Apply
 
@@ -70,7 +74,8 @@ Parts of the pattern that Finance changes or leaves out:
 | Calculates a figure, such as net pay or a forecast | A function on a domain service or aggregate | A table of known inputs and outputs |
 
 - **Official examples.** Tests for tax and pension use published examples.
-- **The model is the source of truth.** Every change goes through a method on an aggregate root.
+- **The model is the source of truth.** Every change goes through a method on an aggregate root that checks
+  the rule and returns a `Result`. Nothing sets a property from outside.
 - **Handlers orchestrate.** A handler loads, calls one behaviour, saves, and builds its response.
   Tracing, validation, and unexpected errors belong to the [pipeline](../building-blocks/handler-pipeline.md).
 - **Two validation layers.** The pipeline checks what the command alone can tell: required fields,
@@ -173,17 +178,25 @@ first module is written this way.
 - A state can be read by a query while a command works on the next one, without a lock.
 - The states before and after are both at hand, so undo and "what changed" come free.
 - A test puts values in and reads a state out. It arranges nothing else.
+- A rule that refuses returns before anything new exists, so no change is half applied.
+- Time, ids, and randomness are arguments, so a behaviour gives the same outcome every time.
+- Events travel with each new state, so a module can move to a decider without changing its handlers'
+  shape.
 
 **Risks**
 
 - A caller that discards a behaviour's result loses the change without a sign.
   [A Discarded Result](#a-discarded-result) is part of the trial.
 - An aggregate with many behaviours becomes wordy. Splitting the aggregate is often the real answer.
-- `with` skips the factory, so a behaviour that forgets a check can build an invalid state.
+- `with` skips the factory, so a behaviour that forgets a check can build an invalid state. The compiler
+  holds only half of that rule: `private init` stops code outside the type, not a behaviour inside it.
+- Saving and rebuilding an aggregate need a mapping of their own.
+- Every behaviour allocates a new state. That is negligible in business code and visible in a hot loop.
 - The pattern is still a proposal. If the trial fails, Finance keeps the pattern alone or
   rewrites its aggregates.
 
-**Decided when** the first journey, "Close the month", works end to end.
+**Decided when** the first journey, "Close the month", works end to end. When accepted, it replaces the
+aggregate that changes in place, with its `private set` properties and the lists it changes.
 
 ### Rules
 
@@ -208,7 +221,7 @@ first module is written this way.
 8. **An event travels with the new state.** Once the domain models one, a behaviour adds it with `Raise`
    to the instance it returns.
 9. **Only the handler swaps the state.** It loads, calls one behaviour, and replaces the old state with
-   the new one. Nothing below it holds "the current month".
+   the new one. It never goes on from a result it did not check. Nothing below it holds "the current month".
 
 ### Example
 
@@ -249,6 +262,32 @@ public sealed record Month : ImmutableAggregateRoot<Month, YearMonth>
 }
 ```
 
+A behaviour that takes a [spec](0004-solution-structure.md#spec-interfaces) and could break a rule across
+fields checks the copy, because `with` skipped the constructor. In `Budget` that looks like this:
+
+```csharp
+public Result<Budget> Adjust(IAdjustBudgetSpec spec) =>
+    Checked(this with { Lines = WithAmountFrom(spec.FromMonth, spec.CostCategoryId, spec.MonthlyAmount) });
+
+// `with` skipped the constructor; run its checks on the copy.
+private static Budget Checked(Budget copy)
+{
+    copy.EnsureInvariants(); // the private constructor calls it too
+    return copy;
+}
+```
+
+The handler swaps the state through the repository, which stages the next state and saves nothing:
+
+```csharp
+public interface IBudgetRepository
+{
+    Budget? Find(int year);
+    void Add(Budget budget);
+    void Replace(Budget next); // stages next in place of the loaded state
+}
+```
+
 [Domain Rules](../building-blocks/domain-rules.md#named-rules) shows `MonthRules`, and
 [A Use Case](0004-solution-structure.md#a-use-case) shows a handler that swaps the state.
 
@@ -278,8 +317,17 @@ public sealed record Month : ImmutableAggregateRoot<Month, YearMonth>
 but not a result nobody read. Two checks cover it:
 
 - Inside an aggregate, `JSDOM002` reports a new state that is thrown away. Finance raises it to an error.
+  `JSDOM004` to `JSDOM008` hold the shape of the aggregate, and `JSDOM009` keeps storage attributes off it.
 - In a handler, `CA1806` is an error. The behaviours are listed in
   `dotnet_code_quality.CA1806.additional_use_results_methods`.
+
+`[MustUseReturnValue]` of JetBrains adds a hint in the editor.
+
+### Tests of an Immutable Aggregate
+
+A test calls the behaviour and asserts on the state it returns, with its pending events once there are any.
+It also asserts that the original is unchanged. It needs no double and no fake clock, because the time is an
+argument.
 
 ### Further Reading
 
@@ -289,3 +337,6 @@ but not a result nobody read. Two checks cover it:
 - [CA1806: Do not ignore method results](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1806)
 - [Functional Event Sourcing Decider](https://thinkbeforecoding.com/post/2021/12/17/functional-event-sourcing-decider),
   Jérémie Chassaing
+- [Domain Modeling Made Functional](https://pragprog.com/titles/swdddf/domain-modeling-made-functional/),
+  Scott Wlaschin
+- [TimeProvider](https://learn.microsoft.com/dotnet/standard/datetime/timeprovider-overview)

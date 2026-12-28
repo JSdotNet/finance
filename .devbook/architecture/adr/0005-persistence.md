@@ -53,6 +53,8 @@ reads through a port without loading an aggregate.
 - No outside call fits inside a save, so a use case that needs one is split around it.
 - Only one copy of Finance runs at a time, so it is the only writer.
 - A file edited by hand is read at the next start.
+- A stored name can differ from the code's name after a rename, until a migration of its own changes it.
+- Each module carries two ways to its records: a repository that changes them and a port that only reads.
 - A second PC on the same folder is unsupported and gets no warning.
   [Risk R1](../11-risks-and-technical-debt.md#risks) covers it.
 - The file split rests on estimates. The first implementation measures it against scenarios Q6 and
@@ -72,9 +74,16 @@ Parts of the pattern that Finance changes or leaves out:
 | The package `JSdotNet.UnitOfWork` | A file unit of work in `Finance.Core` | The package builds on EF Core. |
 | A concurrency token per aggregate, and a conflict on a stale write | None | One PC and one running copy write the folder. |
 | Migrations that a separate runner applies | A `schemaVersion` per file, migrated in memory on load | There is no database to migrate before the start. |
+| A migration that removes data is split over two releases, so the older code keeps working | None | One running copy reads the folder, and it migrates each file itself. |
 | A read-only database context behind `IReadOnly<T>` | The same port, over the records in memory | Everything is [loaded at start](../06-runtime-view.md#start-and-load). |
+| Code for the EF Core mapping, repository, row version, and read-only context | None | There are no tables to map. The first module writes the mapping to JSON. |
+| Raw SQL through EF Core for a hot path, and no Dapper beside it | None | There is no SQL. |
+| A projection that repeats what the aggregate computes, because the database cannot call it | The query calls the domain function | The records are in memory, so nothing is translated. |
+| Commands of one module that commit together, inside `InTransactionAsync` | Only as part of the [proposal](#proposed) | No use case needs it before the workbook import. |
+| The unit of work hands an aggregate's events to their handlers before it writes | None yet | The [domain models no event](0008-messaging.md#domain-events). |
+| A local-first application keeps its data in one SQLite file, with a table prefix per module, and migrates it at start | JSON files, migrated on load | A person cannot read a database file. |
 | A separate data project when two hosts store differently | None | Finance has one host. |
-| A write to another store after the commit | Only for what stays on the PC, such as a [bank secret](0020-bank-connections.md) | It cannot join the file save, and the user can set it up again. |
+| A write to another store after the commit, idempotent and carrying the aggregate's version | Only for what stays on the PC, such as a [bank secret](0020-bank-connections.md) | It cannot join the file save, and the user can set it up again. |
 | A use case that records its intent, calls out, and then saves the answer | None | It needs an outbox, which [Messaging](0008-messaging.md) leaves out. |
 
 ## How to Apply
@@ -91,6 +100,7 @@ A module's `Storage/` folder is the only place that touches its files. Folder ru
 src/Budgeting/Finance.Budgeting/
   Storage/
     BudgetRepository.cs      implements IBudgetRepository, for commands
+    BudgetRecords.cs         implements IReadOnly<Budget>: the records in memory, for queries
     BudgetingUnitOfWork.cs   implements IBudgetingUnitOfWork: the save a command handler ends with
 ```
 
@@ -101,6 +111,7 @@ src/Budgeting/Finance.Budgeting/
 - There is one repository per aggregate root and never one for a child entity.
 - The domain assigns every id. Storage never makes one up.
 - A module reads and writes only its own files.
+- A repository hands the unit of work each aggregate it adds or replaces.
 
 ### Files
 
@@ -119,6 +130,18 @@ replace. The conventions inside a file are in
 - A migration that drops data is named in that pull request, with the way to undo it.
 - Going back to an older build is safe only while the format is unchanged. After that, Finance is
   [fixed forward](../building-blocks/ci-cd-pipeline.md#rollback).
+
+### Stored Names
+
+A name that is stored outlives the code that wrote it. Renaming or moving a class, project, or module
+therefore changes no stored name by itself.
+
+- File names, JSON property names, settings keys, and stored enum values are written out as literals. None
+  is derived from a type, a namespace, or an assembly.
+- An enum is stored as a token such as `in_progress`, never as its number, because a member added in the
+  middle changes every number after it.
+- Renaming what is stored is a change of its own, with a migration and a higher `schemaVersion`. Finance
+  reads the old name for as long as a file can still hold it.
 
 ### Unit of Work
 
@@ -150,8 +173,42 @@ crash after it is finished at the next start.
 
 ### Read Side
 
+A query loads no aggregate through a repository. Its handler takes `IReadOnly<T>` and projects to its own
+`Response`:
+
+```csharp
+// Finance.Budgeting/Queries/GetBudget.cs
+public static class GetBudget
+{
+    [ValidatableType]
+    public sealed record Query(int Year);
+
+    public sealed record Line(Guid CostCategoryId, Money MonthlyAmount);
+
+    public sealed record Response(int Year, IReadOnlyList<Line> Lines);
+
+    internal sealed class Handler(IReadOnly<Budget> budgets) : IQueryHandler<Query, Response>
+    {
+        private static readonly Error NotFound =
+            Error.NotFound("budgeting.budget.not-found", "There is no budget for this year.");
+
+        public Task<Result<Response>> Handle(Query query, CancellationToken ct) =>
+            Task.FromResult(Find(query.Year));
+
+        private Result<Response> Find(int year) =>
+            budgets.Query
+                .Where(budget => budget.Id == year)
+                .Select(budget => new Response(
+                    budget.Id, budget.Lines.Select(line => new Line(line.CostCategoryId, line.MonthlyAmount)).ToList()))
+                .SingleOrDefault() is { } response ? response : NotFound;
+    }
+}
+```
+
 - A query handler takes `IReadOnly<T>`, declared in `Finance.Core`. It never takes a repository or a
-  unit of work, and an architecture test holds that.
+  unit of work.
+- Architecture tests hold two rules: no query handler takes a repository, and no type in `Storage/` but
+  the unit of work starts a save.
 - It projects straight to its own `Response` and changes nothing.
 - A projection that several use cases share becomes an extension method beside them, not a port.
 - A figure the domain calculates comes from its domain function or service, which the query calls. A
@@ -179,6 +236,7 @@ module only. The proposal lets a step across modules share one save.
 | Two saves, with a step that undoes the first | A crash between them leaves half an import. |
 | A stored reaction that finishes the second module later | It needs an outbox, which [Messaging](0008-messaging.md) leaves out. |
 | One unit of work for all modules | It would let every module write every file. |
+| A distributed transaction over several stores | It needs a coordinator, and it hides the cost of a split. |
 
 **Consequences**
 
@@ -213,13 +271,31 @@ internal sealed class Handler(
 }
 ```
 
+Every module's unit of work joins the open step. `SharedSave` stands for the part of `Finance.Core` that
+holds the one list of files:
+
+```csharp
+// Finance.Banking/Storage/BankingUnitOfWork.cs
+public Task<Result<T>> InTransactionAsync<T>(Func<CancellationToken, Task<Result<T>>> work, CancellationToken ct) =>
+    shared.RunAsync(work, ct); // opens a step, or joins an open one
+
+public Task<Result> SaveChangesAsync(CancellationToken ct) =>
+    shared.SaveAsync(staged, ct); // adds to an open step; without one, saves on its own
+```
+
+- When accepted, it replaces the rule that one save changes one module. The
+  [pipeline's rule](../building-blocks/handler-pipeline.md#rules) that a handler calls no other handler of
+  its module then gets this one exception.
 - Each inner command goes through its own pipeline and saves as it always does. Inside an open step,
   that save adds its files to one shared list.
 - An inner command runs within the turn of the outer one, so it does not wait for its own.
 - Only the outer step writes the commit marker. A `Failure` or an exception it returns drops every
   temporary file and every new state in memory.
+- Every unit of work joins an open step before it saves. Without an open step it saves on its own.
 - When an inner step fails, only its own files leave the list. The outer step decides what follows.
-- Change notices of every module wait for the outer save.
+- Change notices of every module wait for the outer save, and are dropped when it fails.
+- A module with a store of its own could not join the step. It would need a stored reaction, and no module
+  has one.
 - A module still changes another module only by sending its command from `.Contracts`. A caller outside
   every module, such as a screen, never opens a step.
 - An integration test per step makes the last module refuse and finds nothing of the earlier ones.

@@ -39,6 +39,8 @@ application.
 | Mutation testing | A knockout per rule answers the question that matters, without a second tool. |
 | Coverage as a gate | It counts lines that ran, not claims that are proved. |
 | WinAppDriver or UI Automation | They drive native controls, not the UI inside WebView2. |
+| A mocked file system in integration tests | It hides bugs in mapping, reading, and migration. |
+| Azure App Testing, with browsers in the cloud | Finance runs on the PC under Aspire, so a remote browser needs it exposed. |
 
 ## Consequences
 
@@ -50,6 +52,9 @@ application.
 - The nightly run needs the right to push to `evidence/main`.
 - A slower run is noticed the night after the merge that caused it.
 - Every online source needs a fake adapter and a stand-in project.
+- End-to-end tests are slower than every other level.
+- The testing builder cannot replace a service inside the application it starts.
+- Each evidence recipe Finance adopts is upkeep.
 - End-to-end tests need a Windows runner with a desktop session.
 - WebView2's debugging port is open in debug and test runs only. A released build never opens it.
 - Devbook's `scenario-derive` skill writes Playwright Test specs, so Finance writes its journey
@@ -70,6 +75,7 @@ Parts of the pattern that Finance changes or leaves out:
 | A knockout test per rule | Per rule that refuses; a calculation gets a table test | A knockout test says nothing about a figure. |
 | A count of database statements per request | None | Finance has no database. |
 | No assertion library is named | AwesomeAssertions | An assertion then reads as a sentence. |
+| A `perf-evidence` recipe, and an SLO in production for wall-clock time | None | Finance has no benchmark yet and no service in production. |
 | No accessibility check is named | axe, in the end-to-end suite | [Accessibility](../../design/accessibility.md) is a goal of the design. |
 
 ## How to Apply
@@ -77,30 +83,34 @@ Parts of the pattern that Finance changes or leaves out:
 ```meta
 ```
 
-| Level | Proves | Drives through |
-| --- | --- | --- |
-| Static | Structure and boundaries | The compiler, analyzers, and NetArchTest |
-| Unit | Refusals and calculations | A type's public methods |
-| Component | What one component shows per state | bUnit |
-| Handler | Requirements and their scenarios | The handler, its ports faked |
-| Integration | Files, adapters, the pipeline, and crash recovery | A temporary folder and recorded answers |
-| End to end | The [journeys](../../domain/finance/scenarios.md) | Playwright on the Windows application |
+The box says how much a level knows of the code: white all of it, grey a part, black nothing.
 
-A person or an agent also explores the running application. What they find becomes a written claim first
-and then a test.
+| Level | Box | Proves | Drives through |
+| --- | --- | --- | --- |
+| Static | White | Structure, boundaries, and impossible states | The compiler, analyzers, and NetArchTest |
+| Unit | White | Refusals and calculations | A type's public methods |
+| Component | Grey | What one component shows per state, the events it raises, and where a form shows an error | bUnit |
+| Handler | Grey | Requirements and their scenarios | The handler without the pipeline, its ports faked |
+| Integration | Grey | Files, adapters, the pipeline, and crash recovery | A temporary folder and recorded answers |
+| End to end | Black | The [journeys](../../domain/finance/scenarios.md) and the wiring | Playwright on the Windows application |
+| Exploratory | Black | What nobody wrote down yet | A person or an agent on the running application |
+
+A finding of the exploratory level becomes a written claim first and then a test.
 
 - **One claim per test.** A claim is a requirement, an invariant, a contract, a structure rule, or a
   quality scenario the devbook writes down. A test that no claim names is not added.
 - **The lowest level wins.** A requirement is proved at its handler, with one test per scenario, in the
   module's unit test project. An integration test proves it only when the claim is about a file, an
-  adapter, or a wiring rule. A journey is added only for a flow Finance would be broken without.
+  adapter, or a wiring rule. A journey is added only for a flow Finance would be broken without. When two
+  levels could prove a claim, the lower one does.
 - **Red first.** A new test is run and seen to fail before the change that makes it pass. That failing
   run is kept as evidence.
 - **Runner.** Every test runs on xUnit v3 with Microsoft Testing Platform.
-- **Component tests.** There is one test per state a component can show. Layout, styling, and real
+- **Component tests.** They are unit tests, in `Finance.App.Components.UnitTests`. There is one test per
+  state a component can show. Layout, styling, and real
   JavaScript stay in the end-to-end suite.
-- **Doubles.** NSubstitute stands in for a port where a test checks an interaction, with its
-  analyzers on. Bogus builds test data, and `FakeTimeProvider` stands in for time.
+- **Doubles.** NSubstitute stands in for a port where a test checks an interaction. Its analyzers,
+  `NSubstitute.Analyzers.CSharp`, come along, so a wrong substitute call fails the build. Bogus builds test data, and `FakeTimeProvider` stands in for time.
 - **Rule proofs.** Each named rule has a `[ProofFact]` knockout test from `JSdotNet.Domain.Testing`, per
   [Domain Rules](../building-blocks/domain-rules.md#a-proof). A rule with a limit also gets tests at its
   edge values, because a knockout cannot tell `<` from `<=`.
@@ -108,7 +118,7 @@ and then a test.
   rule there changes in the same pull request as the record behind it.
 - **Coverage is reported, never a gate.** `Microsoft.Testing.Extensions.CodeCoverage` collects it.
 - **Counts may gate, timings never.** A count that is the same on every run, such as files written per
-  save, may fail a pull request. Wall-clock time is measured at night, and a slower run opens an issue.
+  save or memory allocated, may fail a pull request. Wall-clock time is measured at night, and a slower run opens an issue.
 
 ### How a Test Is Written
 
@@ -146,7 +156,7 @@ These are the only tests that run through Aspire. One xUnit fixture starts the A
 3. **An error fails the run.** The fixture collects every error in the application's log and in the
    browser console. It fails the run on either, even when the screen looks right.
 
-Every call to Aspire has a timeout, and the fixture stops everything at the end. The core of it:
+Every call to Aspire has a timeout, the dashboard stays off, and the fixture stops everything at the end. The core of it:
 
 ```csharp
 public sealed class AppFixture : IAsyncLifetime
@@ -156,6 +166,7 @@ public sealed class AppFixture : IAsyncLifetime
     private IPlaywright _playwright = null!;
     private IBrowser _browser = null!;
 
+    public string RepoRoot { get; } = /* the worktree root */;
     public IPage Page { get; private set; } = null!;
 
     public async ValueTask InitializeAsync()
@@ -177,6 +188,12 @@ public sealed class AppFixture : IAsyncLifetime
         Page.PageError += (_, error) => _errors.Add(error);
     }
 
+    public Task<IPage> NewPageAsync(string journey)
+    {
+        // Apply the setup fields of the journey; throw on one the suite cannot set up.
+        return Task.FromResult(Page); // WebView2 has one page, so every journey gets that one
+    }
+
     public async ValueTask DisposeAsync()
     {
         await _browser.DisposeAsync();
@@ -188,7 +205,8 @@ public sealed class AppFixture : IAsyncLifetime
 ```
 
 It is registered with `[assembly: AssemblyFixture(typeof(AppFixture))]`. The journeys of the devbook use
-this suite, not a second one.
+this suite, not a second one: devbook's `journey-run` recipe for xUnit takes `RepoRoot` and `NewPageAsync`
+from the fixture.
 
 ### Evidence
 
@@ -207,10 +225,10 @@ level a finding only warns. Each level builds on the one before:
 
 | Level | Name | Adds |
 | --- | --- | --- |
-| 1 | Foundation | The test set above on every pull request; a crossed boundary fails the build |
-| 2 | Traceable | Every requirement and invariant links its proof, and the red run is recorded |
-| 3 | Reviewable | Test names match their scenarios, key flows have journeys, and the C4 model matches the code |
-| 4 | Guarded | Every proof is shown to fail without its claim, and journeys and budgets run at night |
+| 1 | Foundation | The test set above on every pull request; a crossed boundary or a banned API fails the build |
+| 2 | Traceable | Every requirement and invariant links its proof, linked tests ran and passed, and the red run is recorded |
+| 3 | Reviewable | Test names match their scenarios, key flows have journeys with screenshots, and the C4 model matches the code |
+| 4 | Guarded | Every proof is shown to fail without its claim, and journeys, budgets, and benchmarks run at night |
 
 Finance starts at level 1. It moves to level 2 once the first journey works.
 
@@ -220,6 +238,16 @@ Finance starts at level 1. It moves to level 2 once the first journey works.
 | --- | --- | --- |
 | A `Fake…` adapter per source | `Finance.IntegrationTests` | Integration tests, in process |
 | `Finance.Harness.Bunq`, `.CryptoPrices`, `.Cbs` | `src/Harness/` | The AppHost, for local runs and end-to-end tests |
+
+```text
+src/Harness/
+  Finance.Harness.Bunq/          answers like bunq, from scripted cases
+tests/Finance.IntegrationTests/
+  Fakes/                         one Fake… adapter per source, in memory
+```
+
+The AppHost adds each stand-in and passes its address to the application, as
+[AppHost](0003-aspire-configuration-and-infrastructure.md#apphost) shows.
 
 - A stand-in answers from scripted cases: a success, a refusal, a timeout. A test or a person picks the
   case, so a failure is easy to repeat. It never ships.

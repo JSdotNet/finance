@@ -18,7 +18,7 @@ contract project.
 - Code that changes together sits together. A change to a use case touches its one file, and at
   most its spec and its screen.
 - A response changes for one caller at a time, because no other use case shares it.
-- A module can grow without a new layout.
+- A module can grow, or be extracted, without a new layout.
 - Every application of the organization reads the same way, so code and people move between them.
 - Module boundaries make the owner of data and contracts explicit.
 - Finance reads Banking and Budgeting only through their `.Contracts`, and Budgeting reads Banking
@@ -39,7 +39,7 @@ contract project.
 
 | Alternative | Why it lost |
 | --- | --- |
-| A use case spread over domain, storage, and contract projects | One small change touches several projects. |
+| A use case spread over domain, storage, and contract projects | One small change touches several projects, and every use case shares one wide record. |
 | All contexts in one project | Nothing would stop a Finance rule from reading a bank line. |
 | Money copied into each context, or kept in Banking's contracts | Two definitions drift, or every amount depends on Banking. |
 | Month Figures moved into Budgeting | Budgeting would then depend on most of Finance's model. |
@@ -79,6 +79,10 @@ Parts of the pattern that Finance changes or leaves out:
 | Screens call a module through a typed HTTP client | They inject its handlers | Everything runs in one process. |
 | `{Company}.{Product}.{Module}` | `Finance.{Module}` | The product is the owner's own. `Finance.Personal` is the exception [below](#naming). |
 | A version on each command | None | One PC writes, per [Persistence](0005-persistence.md). |
+| A diagram of the project references | The [table of rules](#dependency-rules) | The [component view](../05-building-block-view.md#level-1) draws the references. |
+| Route constants for the typed client, a `Map{UseCase}` per endpoint, and a module's reference to ServiceDefaults for `ToProblem()` | None | They belong to the HTTP API. |
+| A record shared in `Contracts` because its data leaves the process, such as a sync payload | None | No data leaves the process in an agreed shape. |
+| Modules in different hosts talk through integration events or a typed client | None | Every module is registered in the one application. |
 
 ## How to Apply
 
@@ -109,7 +113,8 @@ Directory.Build.props, Directory.Packages.props, global.json, nuget.config, Fina
 ```
 
 - The solution folders of `Finance.slnx` mirror `src/` and `tests/`.
-- No test project sits inside `src/`.
+- No test project sits inside `src/`. A module has one unit test project of its own.
+- A small module has the same shape as a large one.
 - `Core/` holds `Finance.Core`, which passes the [handler pipeline](../building-blocks/handler-pipeline.md)
   and the [domain rules](../building-blocks/domain-rules.md) on to every module.
 
@@ -155,6 +160,9 @@ src/Finance/Finance.Personal.Contracts/
 
 `Commands/` and `Queries/` put the kind of a use case in its namespace. The architecture tests can then
 check the rules for a query by folder.
+
+The module emits its own traces and metrics through one `ActivitySource` and `Meter` named after it, per
+[Observability](0012-observability.md).
 
 `Finance.Budgeting` has one area of its own name, so it leaves the area folder out. An adapter for
 an outside source is a folder of the module that needs it, such as `Bunq/` in `Finance.Banking`.
@@ -208,7 +216,7 @@ public static class AdjustBudget
 
 - `Command`, `Query`, and `Response` are `sealed record` types. A command or query is a
   `[ValidatableType]` and carries the validation attributes.
-- A use-case class holds one handler, and its `Tool` calls that handler and no other.
+- A use-case class holds one handler, and its `Tool` calls that handler and no other. There is no mediator.
 - The handler builds its `Response` inline. There is no `DataTransferObjects/` folder and no mapper per
   aggregate.
 - A `Response` never carries a domain type of the module, and no use case returns another's.
@@ -241,7 +249,8 @@ public interface IAdjustBudgetSpec
   | `Loan.Create` | `ICreateLoanSpec` |
   | `Loan.ChangeInterestRate` | `IChangeLoanInterestRateSpec` |
 
-- One spec per member. A command implements the spec of the one member its handler calls.
+- Two members never share a spec.
+- A command implements the spec of the one member its handler calls.
 - The clock, a new id, and a service stay separate parameters and do not count as data. Once there is a
   spec, an id that belongs to its data, such as `CostCategoryId`, travels in it.
 - A spec is input only. A behaviour returns a `Result`, never a spec.
@@ -249,6 +258,19 @@ public interface IAdjustBudgetSpec
   the module.
 - Any other value object counts as one input. The handler creates it through its factory and passes it
   beside the spec.
+
+A command can carry two kinds of attribute. The rule in this example is made up:
+
+```csharp
+[ValidatableType]
+public sealed record Command(
+    int Year, [Range(1, 12)] int FromMonth, Guid CostCategoryId, [Rule<AmountIsNotNegative>] Money MonthlyAmount)
+    : IAdjustBudgetSpec;
+```
+
+- `[Range]` is a limit against absurd input.
+- `[Rule<T>]` asks the domain's own guard before the budget loads, per
+  [Validation](../building-blocks/validation.md).
 
 ### Sending a Command from Other Code
 
@@ -268,9 +290,27 @@ its handler. A command there stays a `[ValidatableType]`, with two differences:
 
 ### Registration
 
-One `Add{Module}Module` registers every handler inside `AddHandlers`, with the repositories, the unit of
-work, and an `IReadOnly<T>` per record type of the module. The
-[handler pipeline](../building-blocks/handler-pipeline.md#registration) shows the code.
+One `Add{Module}Module` registers every handler under its interface inside `AddHandlers`, with the
+repositories, the unit of work, and an `IReadOnly<T>` per record type of the module:
+
+```csharp
+namespace Finance.Budgeting;
+
+public static class BudgetingModule
+{
+    public static IServiceCollection AddBudgetingModule(this IServiceCollection services) => services
+        .AddValidation() // generated per assembly, so the module that holds the commands calls it
+        .AddScoped<IBudgetRepository, BudgetRepository>()
+        .AddScoped<IReadOnly<Budget>, BudgetRecords>() // the records in memory, for queries
+        .AddScoped<IBudgetingUnitOfWork, BudgetingUnitOfWork>()
+        .AddHandlers(handlers => handlers
+            .AddScoped<ICommandHandler<AdjustBudget.Command, AdjustBudget.Response>, AdjustBudget.Handler>()
+            .AddScoped<IQueryHandler<GetBudget.Query, GetBudget.Response>, GetBudget.Handler>());
+}
+```
+
+`AddHandlers` wraps every handler in the
+[pipeline](../building-blocks/handler-pipeline.md#registration).
 
 ### Naming
 
@@ -318,7 +358,9 @@ A module's main project carries a one-line `<Description>` and its subdomain cla
 - One `Contracts` project for the whole solution.
 - A business rule in a handler, a repository, a screen, or a tool.
 - A query handler that loads an aggregate, or a repository that saves by itself.
-- A handler registered outside the pipeline.
+- A `DataTransferObjects/` folder, a mapper per aggregate, or a façade in front of a handler.
+- An outbox in a module that has no reaction to store for later.
+- A handler registered outside the pipeline, or a caller that validates a command itself.
 
 ### Further Reading
 

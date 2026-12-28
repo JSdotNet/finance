@@ -33,7 +33,7 @@ kind's pipeline of tracing, validation, and errors. A command handler saves its 
 | MediatR or another mediator | A dependency and an indirection for what is a method call. |
 | A UI service per feature in front of the handlers | It only passes calls on, and a tool would need the same again. |
 | FluentValidation | `Microsoft.Extensions.Validation` does it without a package. |
-| A pipeline step that opens and saves the unit of work | It cannot see where a handler's work ends. |
+| A pipeline step that opens and saves the unit of work | It cannot see where a handler's work ends, and several commands could not join one save. |
 | A `Result` with a success flag, or another library's | A caller can read the value without checking for failure. |
 | Validation in the screen or the tool | The other caller would then run without it. |
 | `DateTime.Now` and `DateTime.UtcNow` | A test cannot set the time. |
@@ -49,8 +49,9 @@ kind's pipeline of tracing, validation, and errors. A command handler saves its 
 - A command handler that forgets to save changes nothing on disk. Its integration test finds that.
 - The pipeline is a package Finance pins. A change to it arrives through a version bump, not an edit here.
 - Each handler needs a line of registration.
-- A new `ErrorType` in the package lands in the `_` arm over that enum without a warning. The two
-  mappings, for screens and for tools, have to learn it.
+- A new `ErrorType` in the package stops a `switch` over that enum without a `_` arm from building. A
+  `switch` with that arm builds and sends the new kind there without a warning. The two mappings, for
+  screens and for tools, have to learn it.
 - Undo sends a command too, so it passes the same rules and the same save.
 
 ## Where Finance Differs
@@ -67,6 +68,7 @@ Parts of the pattern that Finance changes or leaves out:
 | A save is one database transaction | It is one [file save](0005-persistence.md#saving-several-files-as-one) | Finance stores files. |
 | Several commands of a module can share one transaction | Only as a [proposal](0005-persistence.md#proposed) | No use case needs it before the workbook import. |
 | Commands may run side by side | They run one at a time | Two quick edits under auto-save then never conflict. |
+| An older class-based `Result` is migrated to the union | None | Finance has no code yet. |
 
 ## How to Apply
 
@@ -77,8 +79,10 @@ Parts of the pattern that Finance changes or leaves out:
 
 - A use case is a command or query record with a hand-written handler, in
   [one file](0004-solution-structure.md#a-use-case) with its response.
-- A handler is registered under `ICommandHandler` or `IQueryHandler`, and every caller injects that
-  interface.
+- A handler is registered under `ICommandHandler<TCommand, TResult>` or `IQueryHandler<TQuery, TResult>`,
+  and every caller injects that interface.
+- The interfaces, the steps, and their registration come from the `JSdotNet.Handlers` package, which
+  `Finance.Core` references.
 - A handler only orchestrates. The rules are in the [domain layer](0006-domain-layer.md).
 - It carries no type of a screen or of MCP, and it returns its own `Response`, never a domain entity.
 
@@ -91,6 +95,7 @@ Today both hold the same three, from outer to inner:
 2. **Validation** checks the attributes on the command or query.
 3. **Errors** turns an unexpected exception into a `Failure`.
 
+Every caller gets the pipeline, because a screen, a tool, and another module inject the same interface.
 [Handler Pipeline](../building-blocks/handler-pipeline.md) describes each step.
 
 ### The Save
@@ -98,6 +103,9 @@ Today both hold the same three, from outer to inner:
 A command handler owns its save. It changes its aggregate and ends with
 `unitOfWork.SaveChangesAsync(ct)` on its module's [unit of work](0005-persistence.md#unit-of-work). A
 query handler saves nothing.
+
+That one call writes every change of the command as one save. Once the domain models events, it first hands
+them to their [handlers in the same save](0008-messaging.md#domain-events).
 
 ### Validation
 
@@ -109,9 +117,12 @@ before anything loads. The aggregate enforces that rule again.
 ### Outcomes
 
 An expected outcome is a [`Result<T>`](../building-blocks/results.md), matched with an exhaustive
-`switch`. CS8509 is an error, so an outcome nobody handles does not compile:
+`switch`. CS8509 is an error, so an outcome nobody handles does not compile. A failure carries its errors as
+data, and the `ErrorType` of an error says what kind it is:
 
 ```csharp
+public union Result<TValue>(Ok<TValue>, Failure); // in JSdotNet.Results
+
 return await handler.Handle(command, ct) switch
 {
     Ok<AdjustBudgetResponse> => ShowSaved(),
@@ -120,7 +131,7 @@ return await handler.Handle(command, ct) switch
 ```
 
 A read or write that fails, or a file OneDrive has locked, stays an exception inside the handler. The
-pipeline turns it into a `Failure`.
+pipeline turns it into a `Failure` with `ErrorType.Unexpected`.
 
 ### Time
 

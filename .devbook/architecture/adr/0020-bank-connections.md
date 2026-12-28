@@ -1,7 +1,7 @@
 # Bank Connections
 
 ```meta
-date: 2026-12-24
+date: 2026-12-21
 related: [.devbook/architecture/05-building-block-view.md#integration-seam, .devbook/architecture/08-crosscutting-concepts.md#external-integration, .devbook/architecture/08-crosscutting-concepts.md#privacy-and-security, .devbook/architecture/adr/0004-solution-structure.md, .devbook/architecture/11-risks-and-technical-debt.md#open-questions, .devbook/domain/banking/context.md, .devbook/domain/banking/domain.bank-connection.md#bank-connection, .devbook/domain/banking/domain.transaction-import.md#transaction-import]
 c4: [finance.app.bunqadapter, finance.app.csvadapter, bunqapi, regiobank]
 c4-touches: [finance.app.banking]

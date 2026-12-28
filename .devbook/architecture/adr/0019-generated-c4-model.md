@@ -34,8 +34,8 @@ are generated from the code.
 ```
 
 - The container map, each `<Description>`, and `<C4Tags>` are upkeep that a hand-drawn model skips.
-- Generating needs a restored solution, and the container level starts the AppHost and needs the Aspire
-  CLI too.
+- Generating needs the full SDK and a restored solution. The container level also starts an isolated run of
+  the AppHost and needs the Aspire CLI.
 - A record that an aggregate holds counts as a value object, even one that only carries data. A record
   that nothing holds appears in no diagram.
 
@@ -50,6 +50,7 @@ Parts of the pattern that Finance changes or leaves out:
 | --- | --- | --- |
 | The levels below the system context are generated from the start | They are drawn by hand until the first projects exist, and the pull request that adds those replaces them | There is no code to read yet. |
 | The generated levels cover the architecture | The runtime and deployment views stay hand-written | The generator does not cover them. |
+| An application may declare marker interfaces of its own for the domain types | None | The base types of [`JSdotNet.Domain`](../building-blocks/domain-rules.md#base-types) mark them. |
 | `aspire-map.json` covers every container | The data folder stays in the hand-written workspace | It is no AppHost resource. |
 
 ## How to Apply
@@ -62,7 +63,7 @@ Parts of the pattern that Finance changes or leaves out:
 | System context | A person, in `workspace.dsl` | People, outside systems, and Finance |
 | Containers | The `c4-containers` skill | The AppHost's resources, through the container map |
 | Components | The `c4-components` skill | The project references, and the `c4` and `code` of each context and building block |
-| Code | The `c4-code` skill | The domain types and the records they hold |
+| Code | The `c4-code` skill | The types on the base types of the domain, and the plain records they hold |
 
 - Each repository recipe at `.agents/skills/c4-<level>.md` names the skill of the same name. None of
   the three exists yet; they come with the first project.

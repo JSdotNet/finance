@@ -16,7 +16,10 @@ property.
 
 - The application runs as a full native process. It reads and writes the data folder directly and
   works offline.
-- The UI is C#, so it shares the commands and their validation with the handlers.
+- The UI is C#, so it shares the commands and their validation with the handlers. A changed command breaks
+  the build instead of the running application, and a form checks what the handler checks.
+- Writing the UI twice, in two languages, doubles the components, the tests, and the places where the design
+  can drift.
 - WebView2 is Chromium and has a debugging port, so Playwright can drive the real application.
 - The components sit in a library with no file access. A browser host can render them later without a
   rewrite.
@@ -60,8 +63,9 @@ Parts of the pattern that Finance changes or leaves out:
 | Part of the pattern | In Finance | Why |
 | --- | --- | --- |
 | Five ways to host the UI: on a server, in WebAssembly, in both, as a static site, or on desktop and phone | Desktop only, on Windows | It is the only platform the user needs. |
+| Components work in every render mode, prerendering included | They work in the `BlazorWebView`, without assuming Windows | There is no other host. |
 | A thin web host beside the desktop host | None, unless [the spike](0014-testing.md#end-to-end-spike) asks for one | Finance has no website. |
-| A typed HTTP client per module | Components call the handlers | Everything runs in one process. |
+| A typed HTTP client per module, with shared route constants and never generated from OpenAPI | Components call the handlers | Everything runs in one process. |
 | Dev tunnels, so a phone reaches the local API | None | There is no phone application and no API. |
 | `MauiServiceDefaults` beside `ServiceDefaults` | One `Finance.ServiceDefaults` | Only the MAUI application uses it. |
 | The end-to-end suite runs through the web host | It drives the Windows application | [Testing](0014-testing.md) holds the reason. |
@@ -110,6 +114,14 @@ moves into the library.
   [the token mapping](../../design/color-scheme.md#per-stack-token-mapping) and in
   [typography and layout](../../design/typography-and-layout.md).
 - A theme or dark mode swaps the values of the tokens, not the components.
+
+```css
+/* The tokens stylesheet in wwwroot, loaded by the host under _content/Finance.App.Components/ */
+:root {
+  --color-primary: #0E5E50;
+  --color-text-primary: #15201C;
+}
+```
 
 ```css
 /* CategoryRow.razor.css: an isolation file reads the tokens */

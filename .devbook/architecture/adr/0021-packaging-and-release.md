@@ -1,7 +1,7 @@
 # Packaging and Release
 
 ```meta
-date: 2026-12-24
+date: 2026-12-23
 related: [.devbook/architecture/07-deployment-view.md#production, .devbook/architecture/02-constraints.md#technical-constraints, .devbook/architecture/adr/0010-frontend.md]
 c4-touches: [finance.app]
 ```

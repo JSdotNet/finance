@@ -52,12 +52,14 @@ leaves it out:
 | Part of the pattern | In Finance | Why |
 | --- | --- | --- |
 | Users sign in at an OpenID Connect provider, with Keycloak for local runs | None | The Windows account decides who opens Finance. |
-| Named policies, a fallback policy, and a check per record | None | There is one user and there are no roles. |
+| Tokens validated in full, sign-in with PKCE, and the provider's claims mapped in one place | None | No provider issues Finance a token. |
+| Named policies instead of role strings, a fallback policy, and a check per record in the handler | None | There is one user and there are no roles. |
 | A web page never holds an access token; a backend keeps it | None | Finance has no web page and no access token of its own. |
 | Rate limits on public endpoints | None | Finance has no public endpoint. |
 | An audit record for every write and every refused attempt | A [call log for agents](0016-setting-up-mcp.md#rules-for-a-tool) only | The one user makes every other change. |
 | Kept tokens under ASP.NET Core Data Protection | Windows data protection (DPAPI) | It needs no key ring of Finance's own. |
 | A call between modules carries the user and is checked again | None | Every module runs for the same user, in one process. |
+| A background worker runs under a narrow identity of its own | None | Finance has no background job. |
 
 ## How to Apply
 

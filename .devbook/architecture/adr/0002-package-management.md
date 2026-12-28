@@ -45,6 +45,8 @@ organization's own `JSdotNet.*` packages excepted.
 - Transitive pinning puts every package's pin in every lock file. A Dependabot update for NuGet must
   therefore regenerate them all, which needs a workflow and a
   `LOCKFILE_TOKEN` secret.
+- A pin that lifts an indirect package past an advisory outlives its reason unless somebody removes it.
+  Each one therefore says when it goes.
 - A nested `Directory.Build.props` without the import drops the build policy without a warning.
 
 ## Where Finance Differs
@@ -94,11 +96,30 @@ The root `nuget.config` sets the minimum age on its one source. This needs NuGet
 else. The owner's packages have passed the owner's own pipeline, so waiting adds nothing. Only a prefix
 that is reserved on nuget.org may be listed, because a stranger can publish under any other.
 
+### Advisory Pins
+
+With transitive pinning on, a `PackageVersion` that no project references still lifts an indirect package
+to the version it names. Finance uses that for one reason only: to move a vulnerable indirect package past
+its advisory before the package that brings it does.
+
+```xml
+<!-- GHSA-xxxx-xxxx-xxxx: Some.Parent 4.2.0 still asks for the vulnerable 1.3.0.
+     Drop this pin once Some.Parent asks for 1.3.1 or later itself. -->
+<PackageVersion Include="Some.Transitive" Version="1.3.1" />
+```
+
+- The comment above the pin names the advisory, the package that brings the vulnerable version, and the
+  condition for dropping the pin.
+- The pull request shows the lift in the committed lock files.
+- A pin below what a dependency asks for fails the restore with NU1109. Raise the pin; transitive pinning
+  stays on.
+- An update of the package that brings it checks whether the pin can go.
+
 ### Build File Inheritance
 
 Versions and build policy live in two files at the root, and every project inherits both. MSBuild
-reads only the nearest `Directory.Build.props` above a project, so a nested one replaces the root
-unless it imports it:
+reads only the nearest file of each name above a project, so a nested one replaces the root unless it
+imports it:
 
 ```text
 Directory.Packages.props       every version, the only one in the repository
@@ -118,8 +139,8 @@ scripts/Directory.Build.props  imports the root, turns lock files off
 </Project>
 ```
 
-- The import is the first line of a nested file. What follows only adds, and never switches off a
-  warning or an analyzer.
+- The import is the first line of a nested file, so what follows it overrides the root on purpose.
+- A nested file only adds. It never switches off a warning or an analyzer of the root.
 - `Directory.Packages.props` is never nested, because two would mean two versions of one package.
 - A project file holds only what is its own.
 - `scripts/Directory.Build.props` imports the root and turns lock files off, per
