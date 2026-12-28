@@ -1,8 +1,9 @@
 # Finance
 
 A personal finance application for one person: a local-first Windows desktop app that keeps
-its records as plain JSON files in a folder under the user's OneDrive. OneDrive's own client
-copies those files between PCs, so Finance has no server, cloud API, or sync service.
+its records as plain JSON files in a folder under the user's OneDrive. That person uses Finance
+on one PC, and OneDrive's own client keeps the backup. Finance has no server, cloud API, or sync
+service.
 
 ## Current state
 
