@@ -823,6 +823,7 @@
   .vbars > span.current { outline: var(--border-width-2) solid var(--chart-ink); outline-offset: 2px; }
   .vbars > span.placeholder { border: var(--border-width-2) dashed var(--color-border); border-bottom: 0; }
   .vbars-3 { gap: var(--spacing-xl); }
+  .vbars-wide { display: grid; gap: var(--spacing-ms); min-width: 560px; padding-top: 2px; }
   .vbar-labels { display: flex; gap: var(--spacing-sm); text-align: center; }
   .vbar-labels > span { flex: 1; }
   .pairs { display: flex; gap: var(--spacing-lg); min-width: 620px; padding: 0 var(--spacing-sm); }
@@ -1321,9 +1322,9 @@
 <section class="card" data-anchor="snowball">
   <h2>How the snowball rolls</h2>
   <ol class="steps">
-    <li><span class="label">Now → Mar 2029</span><strong>Extra on Home energy loan</strong><span class="small muted">Smallest balance first (€ 10.279,03)</span></li>
-    <li><span class="label">2029 → 2034</span><strong>€ 88,63 rolls into mortgage part 2</strong><span class="small muted num">€ 166,96 + € 94,50 per month</span></li>
-    <li><span class="label">2034 → 2038</span><strong>€ 285,04 rolls into mortgage part 1</strong><span class="small muted num">€ 891,32 + € 285,04 per month</span></li>
+    <li><span class="label">Now → Mar 2029</span><strong>Extra on Home energy loan</strong><span class="small muted">Smallest balance first (<span class="num">€ 10.279,03</span>)</span></li>
+    <li><span class="label">2029 → 2034</span><strong>€ 88,63 rolls into mortgage part 2</strong><span class="small muted"><span class="num">€ 166,96</span> + <span class="num">€ 94,50</span> per month</span></li>
+    <li><span class="label">2034 → 2038</span><strong>€ 285,04 rolls into mortgage part 1</strong><span class="small muted"><span class="num">€ 891,32</span> + <span class="num">€ 285,04</span> per month</span></li>
     <li class="done"><span class="label">2038</span><strong>Debt-free, 11 years early</strong><span class="small muted num">€ 882,14/mo freed up</span></li>
   </ol>
 </section>
@@ -2103,10 +2104,12 @@
   </section>
   <section class="card" data-anchor="payment">
     <h2>Monthly energy payment</h2><p class="small muted">Energy contract + water company water</p>
+    <div class="table-wrap" role="region" aria-label="Monthly energy payment per year" tabindex="0"><div class="vbars-wide">
     <div class="vbars" role="img" aria-label="Monthly payment 2020 to 2026: € 123,27, € 113,59, € 177,20, € 163,59, € 79,21, € 62,82, € 62,82">
       <span style="height:58.7%;background:var(--chart-neutral)"></span><span style="height:44.4%;background:var(--chart-neutral)"></span><span style="height:100.0%;background:var(--chart-money-out)"></span><span style="height:68.2%;background:var(--chart-neutral)"></span><span style="height:49.0%;background:var(--chart-neutral)"></span><span style="height:46.0%;background:var(--chart-neutral)"></span><span style="height:50.4%;background:var(--chart-neutral)"></span>
     </div>
     <div class="vbar-labels small muted"><span>2020<br><span class="num">€ 123,27</span></span><span>2021<br><span class="num">€ 113,59</span></span><span>2022<br><span class="num">€ 177,20</span></span><span>2023<br><span class="num">€ 163,59</span></span><span>2024<br><span class="num">€ 79,21</span></span><span>2025<br><span class="num">€ 62,82</span></span><span>2026<br><span class="num">€ 62,82</span></span></div>
+    </div></div>
   </section>
 </div>
 <section class="card" data-anchor="ev-compare">
@@ -2153,10 +2156,12 @@
   </section>
   <section class="card" data-anchor="payment">
     <h2>Monthly energy payment</h2><p class="small muted">Energy contract + water company water</p>
+    <div class="table-wrap" role="region" aria-label="Monthly energy payment per year" tabindex="0"><div class="vbars-wide">
     <div class="vbars" role="img" aria-label="Monthly payment 2020 to 2026: € 123,27, € 113,59, € 177,20, € 163,59, € 79,21, € 62,82, € 62,82">
       <span style="height:48.5%;background:var(--chart-neutral)"></span><span style="height:64.5%;background:var(--chart-neutral)"></span><span style="height:100.0%;background:var(--chart-money-out)"></span><span style="height:91.9%;background:var(--chart-neutral)"></span><span style="height:47.7%;background:var(--chart-neutral)"></span><span style="height:50.8%;background:var(--chart-neutral)"></span><span style="height:46.1%;background:var(--chart-neutral)"></span>
     </div>
     <div class="vbar-labels small muted"><span>2020<br><span class="num">€ 123,27</span></span><span>2021<br><span class="num">€ 113,59</span></span><span>2022<br><span class="num">€ 177,20</span></span><span>2023<br><span class="num">€ 163,59</span></span><span>2024<br><span class="num">€ 79,21</span></span><span>2025<br><span class="num">€ 62,82</span></span><span>2026<br><span class="num">€ 62,82</span></span></div>
+    </div></div>
   </section>
 </div>
 <section class="card" data-anchor="ev-compare">
@@ -2203,10 +2208,12 @@
   </section>
   <section class="card" data-anchor="payment">
     <h2>Monthly energy payment</h2><p class="small muted">Energy contract + water company water</p>
+    <div class="table-wrap" role="region" aria-label="Monthly energy payment per year" tabindex="0"><div class="vbars-wide">
     <div class="vbars" role="img" aria-label="Monthly payment 2020 to 2026: € 123,27, € 113,59, € 177,20, € 163,59, € 79,21, € 62,82, € 62,82">
       <span style="height:59.1%;background:var(--chart-neutral)"></span><span style="height:63.6%;background:var(--chart-neutral)"></span><span style="height:100.0%;background:var(--chart-money-out)"></span><span style="height:85.4%;background:var(--chart-neutral)"></span><span style="height:51.3%;background:var(--chart-neutral)"></span><span style="height:45.1%;background:var(--chart-neutral)"></span><span style="height:39.2%;background:var(--chart-neutral)"></span>
     </div>
     <div class="vbar-labels small muted"><span>2020<br><span class="num">€ 123,27</span></span><span>2021<br><span class="num">€ 113,59</span></span><span>2022<br><span class="num">€ 177,20</span></span><span>2023<br><span class="num">€ 163,59</span></span><span>2024<br><span class="num">€ 79,21</span></span><span>2025<br><span class="num">€ 62,82</span></span><span>2026<br><span class="num">€ 62,82</span></span></div>
+    </div></div>
   </section>
 </div>
 <section class="card" data-anchor="ev-compare">
