@@ -9,9 +9,7 @@ desktop application and keeps its data as JSON files in a folder under that pers
 OneDrive. OneDrive's own client backs those files up, so Finance itself has no server and no
 sync service.
 
-The overriding architectural driver is local-first, as
-[12. Glossary](12-glossary.md#terms) defines it: the desktop application works fully offline
-and owns its data.
+The overriding architectural driver is [local-first](12-glossary.md#terms).
 
 ## Requirements Overview
 
@@ -62,5 +60,5 @@ The top quality goals, in priority order:
 
 | Name | Concern |
 | --- | --- |
-| ME | The single user and owner. Wants a reliable, private overview of their finances on their own PC. |
+| [User](../domain/finance/context.md#user) | The single user and owner. Wants a reliable, private overview of their finances on their own PC. |
 | Developer | The same person, working on Finance. Wants one command to start it and an end-to-end test path. |

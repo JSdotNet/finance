@@ -28,8 +28,9 @@ c4: [finance.app]
 | `Finance.Core` | The file unit of work every module saves through, and the reference to the [handler pipeline](building-blocks/handler-pipeline.md). |
 | `Finance.SharedKernel` | [Money](../domain/finance/domain.md#money), and nothing else. |
 
-`Finance.ServiceDefaults` is left out of the view. It adds telemetry and HTTP resilience to the
-application, as [Observability](adr/0012-observability.md) describes.
+[`Finance.ServiceDefaults`](12-glossary.md#terms) is left out of the view. It ships inside the
+application, and sends nothing off the PC unless the user
+[switches that on](adr/0012-observability.md#how-to-apply).
 
 Inside a module the model depends on nothing around it. Storage depends on the model, never the
 reverse, so the file format can change without touching a rule.
@@ -97,9 +98,9 @@ c4: [finance.app.bunqadapter, finance.app.csvadapter, finance.app.priceadapter, 
 
 ![Adapters for the outside sources](c4:adapters)
 
-Every outside source reaches a model through an adapter that translates its data into that
-model's own terms. The adapter acts as an anti-corruption layer, so no external type reaches a
-model. It is a folder in the module that needs the data, not a project.
+Every outside source reaches a model through an [adapter](12-glossary.md#terms). It acts as an
+anti-corruption layer, so no external type reaches a model. It is a folder in the module
+that needs the data, not a project.
 
 - **bunq and RegioBank:** each adapter yields [bank lines](../domain/banking/domain.md#bank-line)
   to Banking, per [Bank Connections](adr/0020-bank-connections.md).

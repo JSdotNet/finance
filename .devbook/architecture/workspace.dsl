@@ -3,8 +3,8 @@ workspace "finance" {
     !identifiers hierarchical
 
     model {
-        me = person "ME" "Single user and owner of the finance records"
-        dev = person "Developer" "The same person as ME, working on Finance"
+        user = person "User" "Single user and owner of the finance records"
+        dev = person "Developer" "The same person as the user, working on Finance"
 
         finance = softwareSystem "Finance" "Windows desktop application for personal finance, local-first" {
             app = container "Finance desktop application" "The one executable the user runs" ".NET MAUI Blazor Hybrid" {
@@ -83,16 +83,16 @@ workspace "finance" {
         agent = softwareSystem "AI agent" "An agent the user runs on the same PC, such as Claude Code" "External"
         insights = softwareSystem "Application Insights" "Microsoft's telemetry service, used only after the user switches it on" "External"
 
-        me -> finance "Keeps and reviews their finance records"
-        me -> agent "Asks to import or to change the budget"
-        me -> regiobank "Exports a CSV file of transactions"
+        user -> finance "Keeps and reviews their finance records"
+        user -> agent "Asks to import or to change the budget"
+        user -> regiobank "Exports a CSV file of transactions"
         onedrive -> finance.data "Backs up" "OneDrive client"
 
-        me -> finance.app.maui "Starts Finance"
-        me -> finance.app.ui "Edits records"
-        me -> finance.app.csvadapter "Picks a RegioBank CSV file"
+        user -> finance.app.maui "Starts Finance"
+        user -> finance.app.ui "Edits records"
+        user -> finance.app.csvadapter "Picks a RegioBank CSV file"
         agent -> finance.app.mcp "Calls tools of" "MCP over HTTP on 127.0.0.1"
-        finance.app.mcp -> me "Asks to confirm a change"
+        finance.app.mcp -> user "Asks to confirm a change"
         finance.app.core -> finance.data "Reads and writes atomically" "Windows file APIs"
         finance.app.bunqadapter -> bunqapi "Fetches accounts and payments on the person's command" "HTTPS"
         finance.app.priceadapter -> pricesapi "Fetches prices of named assets" "HTTPS"
@@ -145,13 +145,13 @@ workspace "finance" {
     views {
         systemContext finance business-context {
             title "System Context: Finance"
-            include me agent onedrive bunqapi regiobank pricesapi cbsapi insights
+            include user agent onedrive bunqapi regiobank pricesapi cbsapi insights
             autolayout lr
         }
 
         component finance.app level-1 {
             title "Building Blocks: Finance desktop application"
-            include me finance.app.maui finance.app.ui finance.app.mcp finance.app.personal finance.app.banking finance.app.budgeting finance.app.core finance.app.kernel finance.data
+            include user finance.app.maui finance.app.ui finance.app.mcp finance.app.personal finance.app.banking finance.app.budgeting finance.app.core finance.app.kernel finance.data
             autolayout tb
         }
 
@@ -163,7 +163,7 @@ workspace "finance" {
 
         component finance.app adapters {
             title "Adapters for the outside sources"
-            include me finance.app.personal finance.app.banking finance.app.bunqadapter finance.app.csvadapter finance.app.priceadapter finance.app.indexadapter bunqapi pricesapi cbsapi
+            include user finance.app.personal finance.app.banking finance.app.bunqadapter finance.app.csvadapter finance.app.priceadapter finance.app.indexadapter bunqapi pricesapi cbsapi
             autolayout lr
         }
 
@@ -175,8 +175,8 @@ workspace "finance" {
 
         dynamic finance.app start-and-load "Start and Load" {
             title "Start and Load"
-            me -> finance.app.maui "Starts Finance"
-            finance.app.maui -> finance.app.ui "Asks ME to choose a folder, when none is configured"
+            user -> finance.app.maui "Starts Finance"
+            finance.app.maui -> finance.app.ui "Asks the user to choose a folder, when none is configured"
             finance.app.maui -> finance.app.core "Finishes or discards an interrupted save, then loads all records"
             finance.app.core -> finance.data "Reads every JSON file"
             finance.app.maui -> finance.app.ui "Renders the records from memory"
@@ -185,7 +185,7 @@ workspace "finance" {
 
         dynamic finance.app save-a-change "Save a Change" {
             title "Save a Change"
-            me -> finance.app.ui "Edits a record"
+            user -> finance.app.ui "Edits a record"
             finance.app.ui -> finance.app.personal "Sends one command once the edit settles"
             finance.app.personal -> finance.app.core "Saves the new state, unless a rule refused the change"
             finance.app.core -> finance.data "Writes temporary files and a commit marker, then replaces the originals"
@@ -195,12 +195,23 @@ workspace "finance" {
 
         dynamic finance.app change-budget-through-agent "Change the Budget Through an Agent" {
             title "Change the Budget Through an Agent"
-            me -> agent "Asks to change one monthly amount"
+            user -> agent "Asks to change one monthly amount"
             agent -> finance.app.mcp "Calls the tool that adjusts an amount"
-            finance.app.mcp -> me "Asks to confirm the change"
+            finance.app.mcp -> user "Asks to confirm the change"
             finance.app.mcp -> finance.app.budgeting "Sends the command the screen would send"
             finance.app.budgeting -> finance.app.core "Saves the new budget"
             finance.app.core -> finance.data "Writes the budget file of that year"
+            autolayout lr
+        }
+
+        dynamic finance.app fetch-online-source "Fetch from an Online Source" {
+            title "Fetch from an Online Source"
+            user -> finance.app.ui "Asks for current crypto prices"
+            finance.app.ui -> finance.app.personal "Sends the refresh command"
+            finance.app.priceadapter -> pricesapi "Fetches the prices, before any save is open"
+            finance.app.priceadapter -> finance.app.personal "Yields the price of each asset"
+            finance.app.personal -> finance.app.core "Saves the revalued holdings as one unit"
+            finance.app.core -> finance.data "Writes the holdings file"
             autolayout lr
         }
 

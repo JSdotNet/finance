@@ -6,7 +6,8 @@ related: [.devbook/domain/finance/domain.md, .devbook/architecture/05-building-b
 
 The ubiquitous language of the `finance` bounded context lives in
 [`.devbook/domain/finance/domain.md`](../domain/finance/domain.md), and this glossary does not
-repeat it. Below are only the architecture terms the arc42 chapters use.
+repeat it. The user in these chapters is that context's [User](../domain/finance/context.md#user).
+Below are only the architecture terms the arc42 chapters use.
 
 ## Terms
 
@@ -24,8 +25,9 @@ repeat it. Below are only the architecture terms the arc42 chapters use.
 | Handler | The code that runs one use case, for a screen or an MCP tool. |
 | Schema version | The `schemaVersion` number in every data file, which tells Finance how to read and migrate it. |
 | Conflict copy | A second copy of a file that OneDrive creates when two PCs changed it before syncing. |
+| Files On-Demand | A OneDrive feature that can leave a file online only, until something opens it. |
 | AppHost | The Aspire project that starts Finance and its dashboard in development. |
-| ServiceDefaults | The project that adds telemetry and HTTP resilience to Finance. |
+| ServiceDefaults | The project that adds telemetry and HTTP resilience to Finance, and ships inside it. |
 | Development harness | What exists only to run and test Finance: the AppHost, Aspire dashboard, source stand-ins, and end-to-end tests. |
 | Stand-in | A small program that answers like an online source, from scripted cases. |
 | Adapter | The code that translates one outside source's data into a module's own terms. |
@@ -34,3 +36,4 @@ repeat it. Below are only the architecture terms the arc42 chapters use.
 | MSIX | Windows' package format for installing an application. |
 | WebView2 | Microsoft's embedded Chromium control, in which the Razor UI renders. |
 | CDP | Chrome DevTools Protocol. Playwright uses it to drive WebView2. |
+| OTLP | OpenTelemetry Protocol, which carries Finance's logs, traces, and metrics to the dashboard. |

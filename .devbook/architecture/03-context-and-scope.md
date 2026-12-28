@@ -27,7 +27,7 @@ related: [.devbook/architecture/07-deployment-view.md, .devbook/architecture/adr
 
 | Neighbour | Channel | What crosses it |
 | --- | --- | --- |
-| ME | Desktop window on Windows | All user interaction. |
+| User | Desktop window on Windows | All user interaction. |
 | Local file system | Windows file APIs | The JSON files in the data folder. |
 | OneDrive client | The same folder on disk | Nothing direct: the client backs the folder up independently of Finance. |
 | bunq API | HTTPS | Accounts and payments, read with the user's own API key. See [Bank Connections](adr/0020-bank-connections.md). |

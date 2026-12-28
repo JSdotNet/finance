@@ -3,8 +3,6 @@
 ```meta
 ```
 
-Every building block handles these concepts the same way.
-
 ## Persistence
 
 ```meta
@@ -21,13 +19,13 @@ the conventions every file in the data folder follows.
 - Every write goes through the unit of work in `Finance.Core`, which saves the files of one command
   as one, per [Saving Several Files as One](adr/0005-persistence.md#saving-several-files-as-one).
 - The data folder holds records only. Settings, secrets, caches, and logs stay on the local
-  machine.
+  machine. No cache or log holds the content of a record.
 - Only one copy of Finance runs at a time.
 
 ## Configuration
 
 ```meta
-related: [.devbook/architecture/06-runtime-view.md#start-and-load]
+related: [.devbook/architecture/06-runtime-view.md#start-and-load, .devbook/architecture/adr/0003-aspire-configuration-and-infrastructure.md]
 ```
 
 The path of the data folder is a per-machine setting in the user's local application data,
@@ -36,8 +34,11 @@ first start Finance asks for the folder and suggests one under the user's OneDri
 overrides the path for development and test runs. Finance reads the path through a typed options
 object that it validates at start, as
 [Configuration and Secrets](adr/0003-aspire-configuration-and-infrastructure.md#configuration-and-secrets)
-sets out. A missing path opens the first-start prompt rather than failing the start; an invalid
-one fails it.
+sets out.
+
+Without a path, Finance opens the first-start prompt. A path is invalid when its folder does not
+exist or Finance cannot write there. Finance then loads and creates nothing, and
+[tells the user](06-runtime-view.md#start-and-load).
 
 ## User Interface
 
@@ -116,8 +117,9 @@ signals go, and which fields may leave the PC. These conventions apply to every 
 related: [.devbook/architecture/11-risks-and-technical-debt.md#risks, .devbook/architecture/adr/0011-security.md, .devbook/architecture/adr/0012-observability.md, .devbook/architecture/adr/0020-bank-connections.md, .devbook/architecture/adr/0016-setting-up-mcp.md]
 ```
 
-Finance has no login, per [Security](adr/0011-security.md). It does not encrypt the files, and
-OneDrive's own encryption at rest and in transit is the protection.
+Finance has no login and does not encrypt the files. [Security](adr/0011-security.md) holds that
+choice and what it rejects, and [risk R4](11-risks-and-technical-debt.md#risks) names what it leaves
+open. In OneDrive, Microsoft's own encryption at rest and in transit protects them.
 
 This is everything that can leave the PC, apart from OneDrive's backup:
 
