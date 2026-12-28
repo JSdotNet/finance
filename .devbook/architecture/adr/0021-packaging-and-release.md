@@ -22,7 +22,7 @@ Installer file, the same way Backlog does. A debug build stays unpackaged.
 ```meta
 ```
 
-- Backlog's [deployment view](https://github.com/JSdotNet/Backlog/blob/main/.devbook/arc42/07-deployment-view.md)
+- Backlog's [deployment view](https://github.com/JSdotNet/Backlog/blob/main/.devbook/architecture/07-deployment-view.md#installation-and-updates)
   describes this setup in use. Its scripts and release workflow are the starting point here.
 - MSIX installs and removes the application cleanly, and App Installer updates it with no update
   code in Finance.
