@@ -23,7 +23,7 @@ flowchart LR
 The person brings the lines of their bank accounts into Banking, from bunq through its API
 and from RegioBank through a CSV file. Banking records each line as a transaction, and
 files it under one of the person's own cost categories by rules the person owns. A line no
-rule fits waits for the person to pick its category.
+rule fits waits for the person to pick its category. The person types no transaction by hand.
 
 With every transaction on record and filed, Finance sets what a month really spent against
 the budget. Banking reads the bank and moves no money.
