@@ -17,7 +17,8 @@ file-based app when it holds logic.
   lines than C#.
 - Logic needs types, packages, and a debugger. A C# file-based app has them, with the package
   versions of the application.
-- PowerShell 7 runs the same on a PC and in CI.
+- PowerShell 7 runs the same on the developer's PC and on the
+  [Windows runners](../building-blocks/ci-cd-pipeline.md#where-finance-differs) of CI, so one script serves both.
 
 ## Rejected
 
@@ -27,7 +28,7 @@ file-based app when it holds logic.
 | Alternative | Why it lost |
 | --- | --- |
 | C# for every script | A three-command script becomes a program around `Process.Start`. |
-| PowerShell for every script | A larger script loses type checking and packages. |
+| PowerShell for every script | A larger script loses type checking and packages, and logic then sits in a second place. |
 | Bash | It needs a separate shell on Windows. |
 | Python | A second runtime to install and keep current. |
 | A console project per script | A project file and a solution entry for one file. |
@@ -59,8 +60,8 @@ Parts of the pattern that Finance changes or leaves out:
 
 | The script | Written in | Run with |
 | --- | --- | --- |
-| Runs commands in order and passes their output on | PowerShell 7 | `pwsh scripts/<verb-noun>.ps1` |
-| Parses data, calls an API, needs a package, or branches | C# file-based app | `dotnet run scripts/<verb-noun>.cs` |
+| Runs commands in order, passes their output on, and sets a few variables | PowerShell 7 | `pwsh scripts/<verb-noun>.ps1` |
+| Parses or transforms data, calls an API, needs a NuGet package, or has branches worth a test | C# file-based app | `dotnet run scripts/<verb-noun>.cs` |
 
 ### Every Script
 

@@ -15,9 +15,10 @@ choice and the status of each.
 | Remaining | [0015 Scripts](adr/0015-scripts.md)<br>[0016 Setting Up MCP](adr/0016-setting-up-mcp.md)<br>[0019 Generated C4 Model](adr/0019-generated-c4-model.md) |
 | Finance's own | [0020 Bank Connections](adr/0020-bank-connections.md)<br>[0021 Packaging and Release](adr/0021-packaging-and-release.md) |
 
-Two records hold a proposal that is still open: a
-[shared save across modules](adr/0005-persistence.md#proposed) and an
-[immutable domain layer](adr/0006-domain-layer.md#proposed).
+Three records hold a proposal that is still open: a
+[shared save across modules](adr/0005-persistence.md#proposed), an
+[immutable domain layer](adr/0006-domain-layer.md#proposed), and
+[grants per agent](adr/0016-setting-up-mcp.md#proposed).
 
 ## Concerns Without a Record
 

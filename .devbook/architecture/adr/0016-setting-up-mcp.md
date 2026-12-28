@@ -48,6 +48,7 @@ speaks stateless Streamable HTTP on `127.0.0.1` only, and every change asks the 
 ```meta
 ```
 
+- A confirmation makes a tool more complex than one request and one answer.
 - The tools work only while Finance is open. When it is closed the agent cannot connect, and nothing
   is queued.
 - [The privacy goal](../01-introduction-and-goals.md#quality-goals) names the exception: planned
@@ -67,9 +68,10 @@ Parts of the pattern that Finance changes or leaves out:
 | Part of the pattern | In Finance | Why |
 | --- | --- | --- |
 | The server runs in a web host, reachable over the network | It runs in the desktop application, on this PC only | Finance has no web host. |
-| OAuth 2.1 with an identity provider | A short-lived token that Finance issues | Finance has no identity provider. |
-| The agent and the user each prove who they are, with token exchange | None | Both work on one PC, for one person. |
-| Policies per user and agent, and rate limits | None | There is one user. |
+| OAuth 2.1 with an identity provider, PKCE, and Client ID Metadata Documents instead of Dynamic Client Registration | A short-lived token that Finance issues | Finance has no identity provider. |
+| The agent and the user each prove who they are, with token exchange (RFC 8693), and no token is passed on | None | Both work on one PC, for one person, and no tool calls another service. |
+| Policies per user and agent, and rate limits | None; [the proposal](#proposed) adds a grant per agent | There is one user. |
+| An optional gateway in front, which never replaces the server's own checks | None | Finance is not in the cloud. |
 | An audit record per call, with a hash of its arguments | A local call log with time, tool, and outcome | The log is for the user, and a hash tells them nothing. |
 | A skill that ships with the server, also served as a prompt and a resource | None until the four tools need one | Their descriptions are enough for now. |
 | Tasks for long work, and tools with a UI of their own | None in the first release | An import runs within one call, and the screen is already open. |
@@ -83,7 +85,8 @@ Parts of the pattern that Finance changes or leaves out:
 
 ### Shape
 
-- The server uses the official C# SDK (`ModelContextProtocol`) and stateless Streamable HTTP.
+- The server uses the official C# SDK 2.x (`ModelContextProtocol`) and stateless Streamable HTTP. It runs and
+  is tested through Aspire with the rest of the application.
 - An action is a tool. Read-only data may become a resource and a fixed workflow a prompt. The first
   release needs only tools.
 - A tool's description stays short and says what it changes.
@@ -122,3 +125,85 @@ Another program or a web page on the same PC could try the port. Two checks stop
 
 - [MCP specification 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28)
 - [MCP C# SDK](https://github.com/modelcontextprotocol/csharp-sdk)
+
+## Proposed
+
+```meta
+```
+
+**Grants per Agent.** The standing choice guards the port with an `Origin` check and one token per
+registered agent. The proposal adds a grant with scopes per agent and lets the user confirm a change in
+Finance's own window. It also listens on the IPv6 address `::1`, and the call log names the agent. The rest of
+the standing choice stays.
+
+**For it**
+
+- Any program on the PC can reach a local port, and so can a web page through DNS rebinding. The port is no
+  boundary by itself.
+- A user runs several agents. Each needs its own limits, and stopping one must not stop the others.
+
+**Rejected**
+
+| Alternative | Why it lost |
+| --- | --- |
+| A server over standard input and output | One process per agent session is a second writer, or a proxy to the application. |
+| No token, because only this PC can call | Every local program could then use every tool. |
+| One token for every agent, in the agent's configuration file | It does not show who acts, and it leaks with the file. |
+| An OAuth server inside Finance | It rebuilds an identity provider for one user Windows already knows. |
+
+**Consequences**
+
+- Finance needs a screen where the user sees, changes, and withdraws grants.
+- Finance writes its own way of handing out tokens, which needs a security review.
+- Another program that runs as the same user can still pose as an agent. The grant limits what it reaches,
+  and the call log shows it.
+- An agent started before Finance may have to reconnect.
+
+**Decided when** the first tool is built.
+
+### Host
+
+- Only `Finance.App.Maui` hosts the endpoint and references `Microsoft.AspNetCore.App`.
+- A tool calls the handlers the application already runs. The server composes none of its own.
+- It binds to `127.0.0.1` and `::1` only, on one fixed port the user can change. When the port is taken,
+  Finance reports it and tries no other, because every agent's registration names the port.
+- A development run starts the same endpoint through Aspire. There is no separate web host for it.
+
+### Every Request
+
+```mermaid
+flowchart LR
+    Call["Request"] --> Origin{"Origin absent or this PC?"}
+    Origin -->|"no"| Forbidden["403"]
+    Origin -->|"yes"| Token{"Valid token?"}
+    Token -->|"no"| Unauthorized["401"]
+    Token -->|"yes"| Scope{"Grant has the tool's scope?"}
+    Scope -->|"no"| Refused["Refused and logged"]
+    Scope -->|"yes"| Handler["Handler, logged"]
+```
+
+- The `Origin` check comes first and is never switched off. The MCP specification requires it against DNS
+  rebinding.
+- Each tool names one scope. A tool that names none is refused to everyone, and `tools/list` leaves out what
+  the caller cannot use.
+
+### Grants
+
+- A **grant** belongs to one agent registration and holds its scopes. An agent asks for one, and the user
+  allows it in Finance's window. No tool changes the grant of its own caller.
+- The agent's configuration file holds no usable secret. The agent gets a short-lived token over a channel
+  that Windows limits to the signed-in user, such as a named pipe.
+- Withdrawing a grant or changing its scopes takes effect on the next call, not when a token expires.
+- What Finance keeps about a grant is protected by Windows data protection, per [Security](0011-security.md).
+
+### Hard to Undo
+
+- The user confirms a destructive tool in Finance's window, not through the agent. This replaces the
+  `input_required` round trip for that confirmation.
+- The version an agent read is not checked, because Finance [checks no versions](0005-persistence.md).
+- The call log is kept on the PC for a fixed time, and the user can read it in Finance. Repeated failed
+  tokens are slowed down or locked out.
+
+### Further Reading on the Proposal
+
+- [MCP specification: Streamable HTTP](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http)

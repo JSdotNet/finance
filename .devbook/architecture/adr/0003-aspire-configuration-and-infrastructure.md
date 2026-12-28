@@ -54,11 +54,13 @@ Parts of the pattern that Finance changes or leaves out:
 | Part of the pattern | In Finance | Why |
 | --- | --- | --- |
 | The AppHost models every environment, up to the cloud | Development and tests only | Finance deploys no service. |
-| `aspire deploy`, generated Bicep, and alert rules | None | There is no infrastructure to create. |
+| `aspire publish` and `aspire deploy` with generated Bicep and alert rules, and no Terraform, hand-written Bicep, or portal change beside them | None | There is no infrastructure to create. |
 | Managed identity and `Azure.Identity` | None | Finance signs in to no Azure resource. |
-| `JSdotNet.Aspire.Hosting`, with defaults for databases, monitoring, and health checks | Not referenced | Finance has none of these resources. |
+| `JSdotNet.Aspire.Hosting`, with defaults for databases, monitoring, and health checks, set per machine in an `AppDefaults` section | Not referenced | Finance has none of these resources. |
+| Templates, hosting integrations, and agent skills shared through a team's Aspire config source | None | One repository has one AppHost to set up. |
+| An older AppHost migrates its `AddProject` calls by hand | None | Finance starts without an AppHost. |
 | A migration runner that other resources wait for | None | Files are [migrated on load](0005-persistence.md#files). |
-| An MCP server beside a resource, and one declared with `WithMcpServer` | None | Finance has no database to inspect, and [its own server](0016-setting-up-mcp.md) runs in the application. |
+| An MCP server beside a resource, which may write its local data, and one declared with `WithMcpServer` | None | Finance has no database to inspect, and [its own server](0016-setting-up-mcp.md) runs in the application. |
 | `.WithBrowserLogs()` on a web frontend | None | The UI runs in the Windows application. |
 | Kept tokens under ASP.NET Core Data Protection | Windows data protection | [Security](0011-security.md) holds the reason. |
 | Every project added with `AddDotnetProject` | The application uses `AddMauiProject` | That is Aspire's own way to start a MAUI application. |
@@ -123,7 +125,8 @@ builder.Build().Run();
 - What a development run must set, such as the test data folder, is an Aspire parameter or an
   environment value the AppHost passes on.
 - Nothing secret is committed. The stand-ins need no secret, so a development run needs none. If one
-  ever does, it is an Aspire parameter set with `aspire secret set`.
+  ever does, it is an Aspire parameter set with `aspire secret set`. Development is the only environment, so
+  no secret is set per environment.
 - The secrets of the installed application follow [Security](0011-security.md).
 
 ### Further Reading

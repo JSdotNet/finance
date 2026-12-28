@@ -6,8 +6,9 @@ related: [.devbook/architecture/09-architecture-decisions.md]
 ```
 
 One record per concern, complete in itself. Finance's own concerns follow from 0020. Each record says
-where Finance differs from the usual pattern. A new decision on a concern changes its record and adds a
-row to the record's history.
+where Finance differs from the usual pattern. A record's history starts with the day it was taken over from
+the app defaults or written for this repository. A new decision on a concern changes its record and adds a
+row there.
 
 | ADR | Concern | Standing choice | Status |
 | --- | --- | --- | --- |
@@ -25,7 +26,7 @@ row to the record's history.
 | **Cross-cutting concerns** | | | |
 | [0011](0011-security.md) | Security | No sign-in; secrets stay on the PC under Windows data protection | accepted |
 | [0012](0012-observability.md) | Observability | OpenTelemetry without financial data, a local log, and Application Insights as an opt-in | accepted |
-| [0013](0013-resilience.md) | Resilience | The standard HTTP resilience handler in each online adapter | accepted |
+| [0013](0013-resilience.md) | Resilience | The standard HTTP resilience handler in each online adapter, which retries reads only | accepted |
 | [0014](0014-testing.md) | Testing | One C# test set on xUnit v3, with Playwright on the real Windows application | accepted |
 | **Remaining** | | | |
 | [0015](0015-scripts.md) | Scripts | PowerShell 7 to run commands, a C# file-based app for logic | accepted |
@@ -41,6 +42,7 @@ A proposal beside a standing choice sits in the `Proposed` section of that recor
 | --- | --- | --- |
 | [Shared Save Across Modules](0005-persistence.md#proposed) | 0005 | A step across modules shares one file save |
 | [Immutable Domain Layer](0006-domain-layer.md#proposed) | 0006 | A behaviour returns the next state of an immutable aggregate; on trial |
+| [Grants per Agent](0016-setting-up-mcp.md#proposed) | 0016 | Each agent gets a grant with scopes, and the user confirms a change in Finance's window |
 
 The numbers 0009, 0017, and 0018 have no record.
 [Chapter 09](../09-architecture-decisions.md#concerns-without-a-record) says why.
