@@ -24,8 +24,8 @@ speaks stateless Streamable HTTP on `127.0.0.1` only, and every change asks the 
 - The MCP specification deprecates Roots, Sampling, and Logging, so the server is built without them.
 - What a tool returns goes to the agent's model provider. The owner accepts that for category names
   and planned amounts. A bank line says far more, so no tool returns one.
-- Backlog's [ADR 0012](https://github.com/JSdotNet/Backlog/blob/main/.devbook/arc42/adr/0012-backlog-is-an-mcp-server-inside-the-desktop-app.md)
-  serves its agents the same way, so its code can be the example.
+- Backlog's running desktop application serves its agents the same way, so its code can be the
+  example.
 
 ## Rejected
 
