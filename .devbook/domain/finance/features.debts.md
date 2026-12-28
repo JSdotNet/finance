@@ -49,8 +49,9 @@ demo: [.devbook/design/finance-app.demo.html#debts, .devbook/design/finance-app.
 ```
 
 Above the table, Finance shows the outstanding debt and how it changed since the start of
-the year, the amount paid each month with the interest in it, the interest left, and the
-year the person is debt-free. The overview shows the outstanding debt as well.
+the year. It also shows the amount paid each month with the interest in it, the interest
+left, and the year the person is debt-free. The overview shows the outstanding debt as
+well.
 
 ### Repayment strategy
 

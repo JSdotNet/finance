@@ -21,8 +21,8 @@ date: 2026-12-01
 ```
 
 Every change to a devbook folder runs `flow-spec`: scope, drafting, the repository's check,
-review, and Personal Validation before a pull request. Both flows run `devbook:validate` before
-`phase-update-base` and `devbook:update` after `phase-summary`.
+review, and Personal Validation before a pull request. Both flows run `devbook:validate`
+before `phase-update-base` and `devbook:init` after `phase-summary`.
 
 - **Used for** — arc42 decision records, the design tokens, and this adoption record.
 - **Adopted by** — the maintainer, by hand and through plan entries. #11, #17, #18, #22, #27,
@@ -98,8 +98,9 @@ start it on opus at medium. Implement, review, and spec check each get a context
   implement ran inline instead of on its delegate. No change has needed a plan or a spec check
   against code yet.
 - **Moves up when** — a run summary records every phase on its configured model.
-- **Limits** — profile B in lets-bbq uses the same models with specialist agents, and implements at
-  medium effort, so a difference between the two can come from the agents or from that effort.
+- **Limits** — profile B in lets-bbq uses the same models with specialist agents, and
+  implements at medium effort. A difference between the two can come from the agents or
+  from that effort.
 
 ## Spec Check against Code
 

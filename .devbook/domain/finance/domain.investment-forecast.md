@@ -38,7 +38,7 @@ It records nothing. Its forecast is an estimate from the person's own return sce
 | Gain | The value and the paid-in amount. |
 | Share of the net income | The plan's monthly deposit against the net income per month. |
 | Growth scenarios | The paid-in amount and the value per year, under each of the plan's [Return Scenarios](domain.invest-plan.md#return-scenarios). |
-| End value and range | The value in the last month of the forecast under the expected return, and under the low and the high return. |
+| End value and range | The value in the last month of the forecast, under the expected, low, and high return. |
 
 Invocation semantics: query/composition-oriented. Investments asks it for every figure, and
 asks again on each change of the plan.

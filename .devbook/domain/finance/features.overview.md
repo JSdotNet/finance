@@ -35,9 +35,9 @@ related: [.devbook/domain/finance/features.investments.md#paid-in-and-value, .de
 demo: [.devbook/design/finance-app.demo.html#overview/wealth]
 ```
 
-Four tiles show the value of the investments with the monthly deposit, the value of the
-crypto holdings with its change on the year before, the expected net pension per month with
-the pension pots, and how many savings goals are on track.
+Two tiles show the value of the investments with the monthly deposit, and the value of the
+crypto holdings with its change on the year before. Two more show the expected net pension
+per month with the pension pots, and how many savings goals are on track.
 
 ### Coming up
 
@@ -48,8 +48,8 @@ demo: [.devbook/design/finance-app.demo.html#overview/coming-up, .devbook/design
 ```
 
 A list shows what needs the person's attention: a contract that ran out, a contract end
-ahead, the last day for a pension deposit, the last day to switch health insurance, and the
-next loan payoff. Each entry names its area and an amount.
+ahead, and the next loan payoff. It also shows the last day for a pension deposit and the
+last day to switch health insurance. Each entry names its area and an amount.
 
 ### Summary tiles
 

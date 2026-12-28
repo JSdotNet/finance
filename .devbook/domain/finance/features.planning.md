@@ -18,9 +18,10 @@ flowchart LR
     A --> S[Go to the screen that handles it]
 ```
 
-The person sees which dates lie ahead for the long term. Planning lists the deadlines of the
-other subjects in one table: the last day for a pension deposit, the last day to switch
-health insurance, the next salary review, and the months in which savings goals are reached.
+The person sees which dates lie ahead for the long term. Planning lists the deadlines of
+the other subjects in one table: the last day for a pension deposit and the last day to
+switch health insurance. It also lists the next salary review and the months in which
+savings goals are reached.
 
 Finance sets no deadline itself. Each date and amount comes from its own subject, and each
 row opens the screen that handles it. The person decides what to do.
@@ -33,8 +34,8 @@ related: [.devbook/domain/finance/domain.deadlines.md#deadline, .devbook/domain/
 demo: [.devbook/design/finance-app.demo.html#plan/deadlines]
 ```
 
-Each deadline shows when it falls, what it is, and an amount: what to deposit, what a
-contract costs, what a raise comes to, or what a goal still needs.
+Each deadline shows when it falls, what it is, and an amount. The amount is what to
+deposit, what a contract costs, what a raise comes to, or what a goal still needs.
 
 ### Salary review
 

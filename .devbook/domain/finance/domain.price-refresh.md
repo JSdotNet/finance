@@ -20,7 +20,7 @@ flowchart LR
 ```
 
 Price Refresh revalues the [crypto holdings](domain.crypto-holding.md#crypto-holding) from
-current prices. It asks the price service for the assets the person holds, and adds a
+current prices. It asks the price service for the assets the person holds. It adds a
 [Holding Valuation](domain.crypto-holding.md#holding-valuation) of the source Refreshed to
 each holding it got a price for. One refresh spans every holding and reaches outside the
 model, so it does not belong on a single holding.

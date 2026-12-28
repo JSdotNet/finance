@@ -111,9 +111,10 @@ aliases: [StatePensionFigures]
 related: [.devbook/domain/finance/domain.md#state-pension, .devbook/domain/finance/tax-years.md]
 ```
 
-What a tax year publishes on the [state pension](domain.md#state-pension): the gross amount
-per month for a single person and for a person with a partner, the holiday allowance, and
-the state pension age. Two are equal when every figure is equal.
+What a tax year publishes on the [state pension](domain.md#state-pension): the gross
+amount per month, the holiday allowance, and the state pension age. The gross amount is
+given for a single person and for a person with a partner. Two are equal when every figure
+is equal.
 
 ### Energy Rule
 
@@ -141,4 +142,4 @@ aliases: [FigureStatus]
 | Value | Meaning |
 |---|---|
 | Final | The figure is fixed for the year. |
-| Provisional | The official source still calls the figure provisional, the figure is not yet checked against the published text of the law, or it is derived from other figures. A final figure can replace it. |
+| Provisional | The source calls the figure provisional, it is unchecked against the published law, or it is derived. |

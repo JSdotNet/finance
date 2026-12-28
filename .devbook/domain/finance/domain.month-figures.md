@@ -90,6 +90,6 @@ aliases: [BudgetDifference, Difference]
 related: [.devbook/domain/budgeting/domain.budget.md#budget-line]
 ```
 
-How far the [fixed cost](#fixed-cost) of a cost category in a month lies above or below the
-monthly amount the budget holds for that category in that month. It holds the category, the
-budget amount, the fixed cost, and the amount between them.
+How far the [fixed cost](#fixed-cost) of a cost category in a month lies above or below
+its budget amount for that month. It holds the category, the budget amount, the fixed
+cost, and the amount between them.

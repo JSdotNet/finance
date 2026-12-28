@@ -4,9 +4,9 @@
 rating: trial
 ```
 
-The development tools this repository is built with: the AI tooling, the GitHub automation that
-checks and merges its pull requests, and the build tools the first project brings.
-How each AI tool is used is recorded in `.devbook/ai/`.
+The development tools this repository is built with. They are the AI tooling, the GitHub
+automation that checks and merges its pull requests, and the build tools the first project
+brings. How each AI tool is used is recorded in `.devbook/ai/`.
 
 ## Claude Code
 

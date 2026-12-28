@@ -51,9 +51,10 @@ related: [.devbook/domain/finance/domain.month-figures.md#month-figures, .devboo
 demo: [.devbook/design/finance-app.demo.html#overview/kpis, .devbook/design/finance-app.demo.html#overview/split, .devbook/design/finance-app.demo.html#cashflow-months/months]
 ```
 
-The overview shows the year's key figures per month, and how the net income divides over the
-cost categories, the living budget, the invest transfer, and the free room. Income & expenses
-lists the months on record of the year with their figures and their state.
+The overview shows the year's key figures per month. It also shows how the net income
+divides over the cost categories, the living budget, the invest transfer, and the free
+room. Income & expenses lists the months on record of the year with their figures and
+their state.
 
 ### Fixed costs per category
 
@@ -149,7 +150,7 @@ setting: [.devbook/domain/finance/context.md#rise-threshold]
 demo: [.devbook/design/finance-app.demo.html#cashflow/in-vs-out, .devbook/design/finance-app.demo.html#cashflow/categories, .devbook/design/finance-app.demo.html#cashflow/room-row]
 ```
 
-Income & expenses sets the years side by side: net income, each cost category, living budget,
-invest transfer, and financial room per month, with the extra income and the room per year.
-A per-month amount is the mean of the months on record. A cost category that rose on
-the year before by more than the rise threshold carries a mark.
+Income & expenses sets the years side by side: net income, each cost category, living
+budget, invest transfer, and financial room per month. It also shows extra income and room
+per year. A per-month amount is the mean of the months on record. A cost category that
+rose on the year before by more than the rise threshold carries a mark.

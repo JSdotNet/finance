@@ -36,8 +36,8 @@ A question keeps its number, and an answered one leaves the table.
 | O7 | Does every bunq plan offer a personal API key, and does a wildcard key carry conditions? bunq's docs do not say. | ME, in the bunq app |
 | O9 | How long does a bunq session last before the app's auto-logout ends it? The docs give no absolute figure. | First implementation |
 | O10 | Which RSA key size does bunq's installation accept? The docs do not state one. | First implementation |
-| O11 | Does a bunq payment carry a booking date and a value date, or only `created`? Domain question 144 depends on it. | First implementation |
-| O12 | Which columns does RegioBank's CSV export carry, and does it give a balance? Domain question 143 depends on it. | ME, with a sample export |
+| O11 | Does a bunq payment carry a booking date and a value date, or only `created`? | First implementation |
+| O12 | Which columns does RegioBank's CSV export carry, and does it give a balance? | ME, with a sample export |
 
 ## Technical Debt
 

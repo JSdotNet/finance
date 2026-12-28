@@ -74,7 +74,7 @@ alternatives: ["FluentAssertions 8"]
 ```
 
 - **Used for** — assertions that read as a sentence.
-- **Why** — it stays under the Apache licence, and an assertion then reads as a sentence.
+- **Why** — it stays under the Apache licence.
 
 ## FakeTimeProvider
 

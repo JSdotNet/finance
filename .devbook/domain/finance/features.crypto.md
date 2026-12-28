@@ -22,8 +22,8 @@ flowchart LR
 ```
 
 The person holds crypto assets at several platforms. Finance lists each holding with its
-amount and its value, adds the values up per platform and per year, and sets each holding
-against a target price the person chose.
+amount and its value, and adds the values up per platform and per year. It sets each
+holding against a target price the person chose.
 
 The person refreshes the prices when they want current values. A refresh that fails leaves
 every value as it was. The targets are the person's own estimates: Finance predicts no price
@@ -46,9 +46,10 @@ type: sub-feature
 demo: [.devbook/design/finance-app.demo.html#crypto/holdings]
 ```
 
-A table lists the holdings per platform: the asset, the amount, the value, the person's
-target price, the value at that target, and the multiple between the two. A note says when
-the values were last entered, and that the targets are the person's own.
+A table lists the holdings per platform: the asset, the amount, and the value. Beside them
+stand the person's target price, the value at that target, and the multiple between the
+two values. A note says when the values were last entered, and that the targets are the
+person's own.
 
 ### If targets are hit
 

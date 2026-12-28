@@ -48,9 +48,9 @@ related: [.devbook/domain/finance/domain.md#first-year-on-record, .devbook/domai
 demo: [.devbook/design/finance-app.demo.html#inflation]
 ```
 
-Four key figures compare today with the first year on record: the change of the net income,
-the change of prices, the real income gain, and the change of the fixed costs against that
-of prices.
+Four key figures compare today with the first year on record. They are the change of the
+net income, the change of prices, the real income gain, and the change of the fixed costs
+against that of prices.
 
 ### Index chart
 

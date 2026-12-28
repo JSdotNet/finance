@@ -39,10 +39,10 @@ type: sub-feature
 demo: [.devbook/design/finance-app.demo.html#subscriptions/list]
 ```
 
-The list shows each subscription with its type, the account it is paid from, its per-month
-amount, and how that amount changed since the first year on record. It also shows the
-contract end, the status, and a link to the provider's own site, where the person manages
-the contract.
+The list shows each subscription with its type, the account it is paid from, and its
+per-month amount. Beside the amount stands how it changed since the first year on record.
+It also shows the contract end, the status, and a link to the provider's own site, where
+the person manages the contract.
 
 ### Filter by type
 
@@ -109,6 +109,6 @@ related: [.devbook/design/interaction-guidelines.md#auto-save]
 demo: [.devbook/design/finance-app.demo.html#subscriptions/add, .devbook/design/finance-app.demo.html#subscriptions-new/new-row, .devbook/design/finance-app.demo.html#subscriptions-new/new-row?flags=save-failed]
 ```
 
-The person adds a subscription in a new row at the top of the list, and fills in its name,
-type, paid-from account, per-month amount, and contract end. The row is a draft while the
-person works on it. Each edit saves by itself.
+The person adds a subscription in a new row at the top of the list. There they fill in its
+name, type, paid-from account, per-month amount, and contract end. The row is a draft
+while the person works on it. Each edit saves by itself.

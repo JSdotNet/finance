@@ -23,7 +23,7 @@ repeat it. Below are only the architecture terms the arc42 chapters use.
 | Building block | A part Finance takes whole instead of writing it, such as a package. |
 | Handler | The code that runs one use case, for a screen or an MCP tool. |
 | Schema version | The `schemaVersion` number in every data file, which tells Finance how to read and migrate it. |
-| Conflict copy | A second copy of a file that OneDrive creates when two PCs changed it before syncing. Finance supports one PC, so none should appear. |
+| Conflict copy | A second copy of a file that OneDrive creates when two PCs changed it before syncing. |
 | AppHost | The Aspire project that starts Finance and its dashboard in development. |
 | ServiceDefaults | The project that adds telemetry and HTTP resilience to Finance. |
 | Development harness | What exists only to run and test Finance: the AppHost, Aspire dashboard, source stand-ins, and end-to-end tests. |

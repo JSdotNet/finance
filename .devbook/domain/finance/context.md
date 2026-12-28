@@ -177,8 +177,7 @@ Each source reaches the model through the adapter that the
 [Integration Seam](../../architecture/05-building-block-view.md#integration-seam) reserves. The two
 online calls follow
 [External Integration](../../architecture/08-crosscutting-concepts.md#external-integration), so an
-outage leaves local work untouched. Which online source comes first is question O4 of the
-[Open Questions](../../architecture/11-risks-and-technical-debt.md#open-questions).
+outage leaves local work untouched.
 
 ### Inbound dependents (known)
 

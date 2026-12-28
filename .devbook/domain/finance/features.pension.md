@@ -49,9 +49,10 @@ type: sub-feature
 demo: [.devbook/design/finance-app.demo.html#pension/funds, .devbook/design/finance-app.demo.html#pension/sources]
 ```
 
-A table lists each pension with its fund, its employer, its pot balance, its transfer value,
-and what it is expected to pay per year and per month. The state pension has its own row.
-A bar shows how the expected gross per year divides over the sources.
+A table lists each pension with its fund, its employer, its pot balance, and its transfer
+value. It also gives what the pension is expected to pay per year and per month. The state
+pension has its own row. A bar shows how the expected gross per year divides over the
+sources.
 
 ### Expected net and target
 

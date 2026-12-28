@@ -79,7 +79,7 @@ aliases: [CategoryState]
 | Value | Meaning |
 |---|---|
 | Active | The person files bank lines under the category. |
-| Retired | The person stopped using the category. It stays on the transactions that hold it, and the person can restore it. |
+| Retired | The person stopped using the category, and can restore it. |
 
 ### Category Role
 

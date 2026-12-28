@@ -63,4 +63,4 @@ aliases: [RepaymentStrategy]
 | Value | Meaning |
 |---|---|
 | Regular schedule | Each loan keeps its own monthly payment and runs to its own end date. |
-| Snowball | The payment of a paid-off loan goes to the running loan with the smallest balance, with any extra the person set, so that loan ends sooner. |
+| Snowball | The [snowball](domain.md#snowball), with any extra the person set. |
