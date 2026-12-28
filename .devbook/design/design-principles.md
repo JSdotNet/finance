@@ -60,6 +60,11 @@ related: [.devbook/design/interaction-guidelines.md#auto-save]
 | No save affordance | There MUST NOT be a Save button, menu item, or save-only keyboard gesture anywhere in the product. |
 | Continuous persistence | Every edit MUST save automatically. Timing, the indicator, and failure handling are in `interaction-guidelines.md#auto-save`. |
 | Visible save state | Wherever something can be edited, its save state MUST be visible without the user doing anything. |
+| Calculation input | A control that only feeds a calculation, and whose value Finance does not keep, needs no save state. |
+
+- **Calculation input:** An example is the lease car on Net pay. Finance does keep the gross
+  salary on that page, as the person's [gross pay](../domain/finance/domain.md#gross-pay), so
+  its card shows a save state.
 
 ## Keyboard-First
 
@@ -73,7 +78,6 @@ The pointer is an accelerator, not a requirement.
 |---|---|
 | Everything reachable | Every interactive element and every command MUST be operable from the keyboard alone. |
 | Drag has a keyboard path | Every drag-and-drop action MUST have a documented keyboard equivalent. See `interaction-guidelines.md#keyboard-accessible-reordering`. |
-| Command surface | Primary actions SHOULD be reachable through a command palette rather than only through buttons in the chrome. |
 | Visible focus | Keyboard focus MUST always be visible, using `color-border-focus` at `border-width-2`. See `accessibility.md#focus-visibility`. |
 | Logical order | Tab order MUST follow reading order. Only modals and drawers trap focus. |
 
@@ -90,7 +94,7 @@ The pointer is an accelerator, not a requirement.
 | Row actions stay visible | An action on a table row MUST be visible without hover. |
 | No redundant controls | Because there are no save buttons, toolbars MUST NOT bring back a save or commit affordance. |
 | Content contrast first | The highest-contrast text token, `color-text-primary`, is for content. Chrome uses `color-text-secondary`. |
-| Progressive disclosure | Advanced actions SHOULD be reached through the command surface rather than take a permanent place. |
+| Progressive disclosure | Advanced actions SHOULD stand on the screen they belong to, not take a permanent place in the chrome. |
 | Density | Default to a comfortable but compact density. See `typography-and-layout.md#density`. |
 
 ## Exact Amounts

@@ -84,7 +84,7 @@ them.
 built on, styled by the tokens above. It is not a chapter and has no reading position.
 
 [`finance-app.demo.html`](finance-app.demo.html) is the Finance App Design as a click demo on
-that template: Kasboek's eleven screens in the tokens above, with a flat and a grouped
+that template: Finance's eleven screens in the tokens above, with a flat and a grouped
 navigation variant. The grouped one is the rule, per `components.md#navigation-sidebar`. Its
 names, dates, quantities, and figures are made up at a real ledger's density, so its totals do
 not add up. It is not a chapter either; the Provenance chapter names it.
