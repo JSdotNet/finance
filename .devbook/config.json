@@ -83,7 +83,6 @@
     }
   },
   "policy": {
-    "commit.at": "gate",
     "autonomy.ceiling": "manual"
   },
   "gates": [],
