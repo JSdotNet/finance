@@ -1,7 +1,7 @@
 # Component Libraries
 
 ```meta
-related: [.devbook/architecture/04-solution-strategy.md#local-first-desktop-application, .devbook/design/color-scheme.md#per-stack-token-mapping, .devbook/design/accessibility.md#keyboard-navigation]
+related: [.devbook/architecture/04-solution-strategy.md#local-first-desktop-application, .devbook/design/components.md, .devbook/design/color-scheme.md#per-stack-token-mapping, .devbook/design/accessibility.md#keyboard-navigation]
 ```
 
 > The component-library recommendation for Finance's one channel: a .NET MAUI Blazor Hybrid
@@ -24,7 +24,7 @@ related: [.devbook/architecture/04-solution-strategy.md#local-first-desktop-appl
 | C4 | Accessible reorder | Reordering needs a keyboard path. See `interaction-guidelines.md#keyboard-accessible-reordering`. |
 | C5 | Accessibility (WCAG 2.2 AA) | Semantics, focus, and announcements must be right. See `accessibility.md`. |
 | C6 | Maintenance, license, offline | Prefer maintained, permissively licensed packages whose assets ship inside the app, because Finance works offline. |
-| C7 | Charts | Overviews of money over time are likely, and a chart must follow `color-scheme.md#chart-roles`. |
+| C7 | Charts | The product draws the charts in `components.md#charts`, in the roles of `color-scheme.md#chart-roles`. |
 
 ## Key Finding
 
@@ -49,9 +49,9 @@ related: [.devbook/design/color-scheme.md#chart-roles, .devbook/design/interacti
 
 | Layer | Recommendation | Rationale |
 |---|---|---|
-| Base controls | **A first-party Razor class library**, the UI project `Finance.App.Components`, styled only by the tokens | Same choice and same reasons as Backlog. Nothing to override, and every component reviewable in one place. |
+| Base controls | **A first-party Razor class library**, the UI project `Finance.App.Components`, styled only by the tokens | It holds the components of `components.md`. Same choice as Backlog: nothing to override, every component reviewable in one place. |
 | Data tables | **QuickGrid** (`Microsoft.AspNetCore.Components.QuickGrid`), styled by the tokens | First-party from the ASP.NET Core team, MIT, unstyled, with sorting and virtualization. |
-| Charts | **Apache ECharts**, vendored into `Finance.App.Components`'s `wwwroot` | Backlog's recommendation. Broad chart coverage, Apache-2.0, and a theme object that can take the chart-role tokens. |
+| Charts | **Apache ECharts**, vendored into `Finance.App.Components`'s `wwwroot` | Backlog's recommendation. Covers the charts of `components.md#charts`, is Apache-2.0, and has a theme object for the chart-role tokens. |
 | Reorder | **Hand-rolled on pointer events** in the UI library, with the keyboard path built in | WebView2 in the MAUI desktop head aborts a native HTML5 drag, per Backlog's measurement. |
 | Icons | **Lucide** SVGs, vendored into the UI library | See `typography-and-layout.md#iconography`. |
 | Fonts | Hanken Grotesk and IBM Plex Mono as `woff2` files in the UI library | See `typography-and-layout.md#font-families`. |

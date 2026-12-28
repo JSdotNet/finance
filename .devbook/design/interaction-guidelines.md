@@ -13,6 +13,7 @@ related: [.devbook/design/design-principles.md#no-save-buttons, .devbook/design/
 > - Entering amounts.
 > - Feedback and motion.
 > - Focus and selection.
+> - Segmented controls and chips.
 > - The empty, loading, and error states.
 >
 > Token names are declared in `color-scheme.md` and `typography-and-layout.md`.
@@ -75,19 +76,21 @@ shows each state in the vocabulary below.
 ```meta
 ```
 
-One indicator, always visible, says what has been written. The vocabulary is fixed.
+One indicator beside what is being edited says what has been written. It stands in the head of
+the card, or above the table, per `components.md#save-state`. A screen without fields shows none.
+The vocabulary is fixed.
 
 | State | Label | Icon | Colour | Meaning |
 |---|---|---|---|---|
 | Idle | (nothing shown) | none | none | No edit in flight. |
 | Saving | `Saving…` | `loader-2`, static under reduced motion | `color-text-secondary` | A write is in progress. |
 | Saved | `Saved` | `check-circle` | `color-text-secondary` | Every change is in the data folder. |
-| Failed | `Couldn't save` and a Retry control | `x-circle` | `color-error` surface | A write failed. The change is still on screen. |
+| Failed | `Couldn't save` and a Retry control | `x-circle` | `color-pill-red-ink` on `color-pill-red` | A write failed. The change is still on screen. |
 
 Rules:
 
 - The indicator MUST be visible without user action, and MUST NOT be a button that saves.
-- `Saved` is quiet. It MUST NOT nag with a green banner, and it settles back to Idle.
+- `Saved` is quiet. It MUST NOT nag with a success alert, and it settles back to Idle.
 - Backlog's `Offline` and `Conflict` states are not carried over. Finance has no sync of its
   own, so it has nothing to be offline from and no conflict to report.
 - Announcements for each state are in `accessibility.md#save-state-announcements`.
@@ -104,6 +107,8 @@ Rules:
 | Destructive actions | Deleting a record MUST be undoable, at least for the session. |
 | Delete toast | The toast that confirms a delete MUST offer Undo. |
 | Delete without undo | A delete with no undo MUST ask for confirmation first. |
+| Consequential action | An action that changes many figures at once, such as closing a month, MUST ask for confirmation even though the person can undo it. |
+| Confirmation form | A confirmation is a `components.md#dialog`. |
 | Longer history | Browsing older versions is a product feature. `[TODO: clarify]` Whether Finance offers it. Session-level undo is the minimum. |
 
 ### Changes from Another PC
@@ -142,7 +147,7 @@ drag has a keyboard equivalent.
 | Visible handle | Each reorderable row MUST expose a drag handle, the `grip-vertical` icon at `icon-md`. |
 | Dense rows | On dense rows the handle MAY appear on hover or focus, but MUST be reachable by keyboard. |
 | Cursor | A pointer over a handle shows a grab cursor, and grabbing while dragging. |
-| Lift | On drag start, the item lifts with `shadow-lg` and a `color-background-alt` tint. |
+| Lift | On drag start, the item lifts with `shadow-md` and a `color-background-alt` tint. |
 | Handle target | The handle MUST meet the 44 × 44 px target. |
 
 ### Drop Indicators
@@ -204,7 +209,8 @@ amount format.
 | Plain text input | An amount field MUST be a text input with `inputmode="decimal"`, not a number input with spinner buttons. |
 | Both separators | The field MUST accept both a comma and a full stop as the decimal separator. |
 | Ignored characters | The field MUST ignore thousands separators and spaces. |
-| Format on blur | On blur, the field MUST reformat its value to the format in `typography-and-layout.md#amounts`. |
+| Format on blur | On blur, the field MUST reformat its value per `typography-and-layout.md#amounts`, without the `€`. |
+| Percentages | A percentage field follows the same rules, without the `%`. |
 | No reformat under the caret | While focused, the field MUST NOT reformat under the caret. |
 | Right-aligned | The value in an amount field MUST be right-aligned and use `font-variant-amount`. |
 | Direction is explicit | Where an amount has a direction, the field MUST make it a separate, labelled choice. |
@@ -253,11 +259,12 @@ Use the fixed tokens.
 
 | Interaction | Duration | Easing |
 |---|---|---|
-| Hover, focus ring | `transition-fast` | `ease-in-out` |
-| Drag lift, card hover | `transition-base` | `ease-in-out` |
+| Hover, press, focus ring, selection | `transition-instant` | none |
+| Change of screen | `transition-instant` | none |
+| Dialog or drawer | `transition-instant` | none |
+| Drag lift | `transition-base` | `ease-in-out` |
 | Drop settle | `transition-base` | `ease-out` |
 | Dropdown open | `transition-base` | `ease-out` |
-| Modal or drawer enter | `transition-slow` | `ease-out` |
 | Toast or save-state enter | `transition-slow` | `ease-out` |
 | Saved confirmation | `transition-base` | `ease-out` |
 
@@ -270,6 +277,7 @@ Rules:
   deviation from the style guide, kept here.
 - An amount MUST NOT animate its digits, such as counting up to its value. A figure that is
   moving cannot be read, and it is the one thing on screen that must be exact.
+- A forecast redraws while the person types, without animation.
 - Animate `transform` and `opacity`, never layout properties.
 - Under reduced motion, follow `accessibility.md#reduced-motion`.
 
@@ -282,6 +290,7 @@ related: [.devbook/design/accessibility.md#focus-visibility, .devbook/design/des
 | Rule | Requirement |
 |---|---|
 | Visible focus | Keyboard focus MUST use a `color-border-focus` outline at `border-width-2` with a 2 px offset. |
+| Focus on dark or clipped controls | The sidebar and the segmented control draw it per `accessibility.md#focus-visibility`. |
 | Outline property | Use `outline`, which survives Windows contrast themes. |
 | Logical order | Focus order MUST follow reading order. |
 | Modal focus | Modals and drawers trap focus and return it to their trigger on close. |
@@ -295,27 +304,29 @@ related: [.devbook/design/accessibility.md#focus-visibility, .devbook/design/des
 | Leaving multi-select | Escape leaves selection mode from the toggle, the bulk bar, or any row. |
 | Escape exception | A focused control that owns Escape for something of its own keeps it. |
 
-## Group Shape Says Cardinality
+## Segmented Controls and Chips
 
 ```meta
-related: [.devbook/design/interaction-guidelines.md#focus-and-selection]
+related: [.devbook/design/interaction-guidelines.md#focus-and-selection, .devbook/design/components.md#segmented-control, .devbook/design/components.md#filter-chips, .devbook/design/components.md#tabs]
 ```
 
-A group of pressable options in the chrome is drawn in one of two shapes. The shape says how
-many options can be on at once, before the user presses anything.
+Three components let the person pick exactly one option. What the choice changes decides
+which one a screen uses.
+
+| The choice | Component |
+|---|---|
+| Two or three options of one view, or of one input of a calculation | Segmented control |
+| A filter over a list | Filter chips, "All" first |
+| Another screen of the same group | Tabs |
 
 | Rule | Requirement |
 |---|---|
-| Fused means several | A group whose options can be on together MUST draw its members flush inside one border. |
-| Fused hairlines | A fused group MUST draw hairlines between its members. |
-| Loose means one | A group whose options are exclusive MUST draw its members as separate bordered controls. |
-| Loose gap | A loose group MUST leave a gap between its members. |
-| Alone means on or off | A control that is simply on or off and belongs to no set MUST stand alone. |
-| Outside fused groups | A stand-alone control MUST sit outside any fused group. |
-| Still one group | A loose group is still one `role="group"` with one label and one tab sequence. Only the drawing changes. |
-| Fused selected state | A fused option shows its selected state as an underline on the shared bottom edge. |
-| Loose selected state | A loose option shows its selected state on its own border. |
-| Not colour alone | Neither shape relies on colour alone. |
+| One is always on | A segmented control or a row of chips MUST have exactly one option selected. |
+| Selected state | The selected segment or chip takes the dark `color-nav-background` fill. A tab takes an underline. |
+| Takes effect at once | Picking an option changes the view or the calculation with no further step. |
+| Several at once | A choice of several options MUST use checkboxes, never a segmented control or chips. |
+| One group | A segmented control or a row of chips is one `role="group"` with one label. |
+| Not colour alone | Each option MUST expose its selected state to assistive technology. |
 
 ## Empty, Loading, and Error States
 
@@ -329,7 +340,9 @@ many options can be on at once, before the user presses anything.
 
 | Rule | Requirement |
 |---|---|
-| Structure | An `icon-xl` illustration, a one-line explanation, and a primary action when the user can act. |
+| Two forms | A page without data uses the full form. A part of a card uses the inline form. See `components.md#empty-state`. |
+| Structure | An icon, a title, a one-line explanation, and an action when the user can act. |
+| Action | The action names what fills the place, such as "Import meter readings". |
 | Variants | First use (an action to create), no results (Clear filters), error (Try again), and complete (no action needed). |
 | Title | The title is a short fragment with no full stop, such as "No records yet". |
 | Description | A full sentence goes in the description. |
@@ -361,7 +374,7 @@ many options can be on at once, before the user presses anything.
 | Level | Scope | Pattern |
 |---|---|---|
 | Page | The whole view is unusable | A full-page error with Retry and a way back. |
-| Section | One part fails | An inline error card in that section. |
+| Section | One part fails | A danger alert in that section: what failed, what did not change, and Try again. See `components.md#alert`. |
 | Action | An action fails | An error toast, and the control returns to a state where the user can retry. |
 | Field | Validation | An inline error below the field, linked through `aria-describedby`, with colour, text, and an icon. |
 | Unreadable file | A data file cannot be read | A page or section error that names the file and says the data is untouched. |
