@@ -17,8 +17,8 @@ related: [.devbook/architecture/02-constraints.md#technical-constraints, .devboo
 ```
 
 Finance is one Windows desktop application. It is .NET MAUI Blazor Hybrid: a native MAUI
-window that renders its whole UI as Razor components inside WebView2, Microsoft's embedded
-Chromium browser control. The stack itself is recorded in
+window that renders its whole UI as Razor components inside
+[WebView2](../architecture/12-glossary.md#terms). The stack itself is recorded in
 [the frontend record](../architecture/adr/0010-frontend.md). These files set the binding,
 testable rules that keep every screen of it consistent:
 
@@ -74,7 +74,7 @@ them.
 |---|---|
 | [`design-principles.md`](design-principles.md) | Product-level UX principles: one light theme, local-first UX, no save buttons, keyboard-first, low chrome, exact amounts. |
 | [`color-scheme.md`](color-scheme.md) | Every colour token and its value, measured contrast and its known gaps, elevation, the token mappings, and the app icon. |
-| [`typography-and-layout.md`](typography-and-layout.md) | Fonts, type scale, spacing, density, layout, radius, shadows, z-index, iconography, metadata lines, and how amounts are set. |
+| [`typography-and-layout.md`](typography-and-layout.md) | Fonts, type scale, spacing, density, layout, radius, shadows, z-index, motion tokens, iconography, metadata lines, and how amounts are set. |
 | [`components.md`](components.md) | Every component the screens use: its size, tokens, states, and accessible form, each with its place in the demo. |
 | [`interaction-guidelines.md`](interaction-guidelines.md) | Auto-save, undo, reordering with keyboard equivalents, entering amounts, feedback, motion, focus and selection, segmented controls and chips, and empty, loading, and error states. |
 | [`accessibility.md`](accessibility.md) | The WCAG 2.2 AA target, keyboard navigation, announcements, focus visibility, Windows contrast themes, reduced motion, and target sizes. |

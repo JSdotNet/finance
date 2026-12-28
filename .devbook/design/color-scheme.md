@@ -56,7 +56,8 @@ component MUST NOT reference a ramp token.
 related: [.devbook/design/design-principles.md#one-light-theme]
 ```
 
-These are the only colour values the product uses.
+These and the chart values in `#chart-roles` are the only colour values the product uses. The
+app icon has its own, in `#brand-ramp`.
 
 ### Brand
 
@@ -324,7 +325,7 @@ WCAG 2.2 Level AA is the minimum. Primary body text targets AAA.
 | `color-text-primary` on `color-background` | **7:1** (AAA target) | Content must be as legible as possible. |
 | `color-text-secondary` on any surface | **4.5:1** | Supporting text and chrome. |
 | Text on a semantic surface | **4.5:1** | Semantic surfaces are backgrounds. |
-| The four `-text` foregrounds and `color-primary` as text, on any light surface | **4.5:1** | They appear as text on the ground, on cards, and on their own surface. |
+| The four `-text` foregrounds and `color-primary` as text | **4.5:1** | On the ground, a card, a step box, a hovered, editing, or highlighted row, and their own surface. |
 | `color-text-inverse` on every primary state | **4.5:1** | Covers rest, hover, and pressed. |
 | Navigation text on `color-nav-background` | **4.5:1** | The sidebar's own pairs. |
 | Large text (24 px and up, or 18.66 px bold and up) | **3:1** | Headings only. |
@@ -337,6 +338,7 @@ Rules:
 
 - `color-text-disabled` is exempt. It signals that a control is unavailable.
 - `color-divider` and `color-divider-subtle` are exempt, because they never identify a control.
+- `chart-track`, `chart-grid`, and `chart-axis` are exempt, because they carry no figure.
 - State MUST NOT be shown by colour alone. Pair colour with text, an icon, a sign, or shape.
 - On a `color-primary` fill, label text uses `color-text-inverse`.
 
@@ -366,11 +368,15 @@ which therefore takes `color-nav-active`.
 | `color-text-secondary` on `color-background-step` | 4.5:1 | **5.76:1** |
 | `color-text-secondary` on `color-primary-subtle` | 4.5:1 | **5.14:1** |
 | `color-text-secondary` on `color-info` | 4.5:1 | **5.47:1** |
+| `color-text-secondary` on `color-success` | 4.5:1 | **5.14:1** |
+| `color-text-secondary` on `color-warning` | 4.5:1 | **5.15:1** |
+| `color-text-secondary` on `color-error` | 4.5:1 | **4.92:1** |
 | `color-secondary` on `color-background-alt` | 4.5:1 | **7.86:1** |
 | `color-primary` on `color-background` | 4.5:1 | **7.01:1** |
 | `color-primary` on `color-background-alt` | 4.5:1 | **7.68:1** |
 | `color-primary` on `color-primary-subtle` | 4.5:1 | **6.60:1** |
 | `color-primary` on `color-background-hover` | 4.5:1 | **6.69:1** |
+| `color-primary` on `color-background-step` | 4.5:1 | **7.40:1** |
 | `color-primary` on `color-info` | 4.5:1 | **7.02:1** |
 | `color-primary` on `color-pill-red` | 4.5:1 | **6.32:1** |
 | `color-primary-light` on `color-background-hover` | 4.5:1 | **9.37:1** |
@@ -380,20 +386,29 @@ which therefore takes `color-nav-active`.
 | `color-success-text` on `color-background` | 4.5:1 | **5.04:1** |
 | `color-success-text` on `color-background-alt` | 4.5:1 | **5.51:1** |
 | `color-success-text` on `color-background-hover` | 4.5:1 | **4.80:1** |
+| `color-success-text` on `color-background-step` | 4.5:1 | **5.31:1** |
+| `color-success-text` on `color-primary-subtle` | 4.5:1 | **4.74:1** |
 | `color-success-text` on `color-success` | 4.5:1 | **4.74:1** |
 | `color-success-text` on `color-info` | 4.5:1 | **5.04:1** |
 | `color-warning-text` on `color-background` | 4.5:1 | **4.92:1** |
 | `color-warning-text` on `color-background-alt` | 4.5:1 | **5.38:1** |
 | `color-warning-text` on `color-background-hover` | 4.5:1 | **4.69:1** |
+| `color-warning-text` on `color-background-step` | 4.5:1 | **5.19:1** |
+| `color-warning-text` on `color-primary-subtle` | 4.5:1 | **4.63:1** |
+| `color-warning-text` on `color-info` | 4.5:1 | **4.92:1** |
 | `color-warning-text` on `color-warning` | 4.5:1 | **4.64:1** |
 | `color-error-text` on `color-background` | 4.5:1 | **6.01:1** |
 | `color-error-text` on `color-background-alt` | 4.5:1 | **6.57:1** |
 | `color-error-text` on `color-background-hover` | 4.5:1 | **5.73:1** |
+| `color-error-text` on `color-background-step` | 4.5:1 | **6.33:1** |
+| `color-error-text` on `color-primary-subtle` | 4.5:1 | **5.65:1** |
+| `color-error-text` on `color-info` | 4.5:1 | **6.01:1** |
 | `color-error-text` on `color-error` | 4.5:1 | **5.42:1** |
 | `color-pill-red-ink` on `color-pill-red` | 4.5:1 | **6.79:1** |
 | `color-info-text` on `color-background` | 4.5:1 | **5.91:1** |
 | `color-info-text` on `color-background-alt` | 4.5:1 | **6.47:1** |
 | `color-info-text` on `color-background-hover` | 4.5:1 | **5.64:1** |
+| `color-info-text` on `color-background-step` | 4.5:1 | **6.24:1** |
 | `color-info-text` on `color-info` | 4.5:1 | **5.92:1** |
 | `color-info-text` on `color-primary-subtle` | 4.5:1 | **5.57:1** |
 | `color-text-primary` on `color-success` | 4.5:1 | **14.39:1** |
@@ -424,8 +439,8 @@ which therefore takes `color-nav-active`.
 | `color-border-control` vs `color-error` | 3:1 | **3.15:1** |
 | `color-border-strong` vs `color-background-alt` | 3:1 | **3.13:1** |
 
-The passing text pair closest to its threshold is `color-warning-text` on `color-warning` at
-4.64:1, followed by the same text on `color-background-hover` at 4.69:1. A later change to a
+The passing text pair closest to its threshold is `color-warning-text` on
+`color-primary-subtle` at 4.63:1, followed by the same text on `color-warning` at 4.64:1. A later change to a
 surface or foreground MUST re-measure them first.
 
 ## Elevation by Color
@@ -457,7 +472,8 @@ related: [.devbook/design/component-libraries.md, .devbook/architecture/04-solut
 ```
 
 Finance renders its UI in WebView2, so the tokens are CSS custom properties. The MAUI shell
-around it uses only the icon colour.
+around it uses only the icon colour. The table shows four examples. Every other token maps by
+the rule **Names keep their stem** below.
 
 | Logical token | CSS custom property |
 |---|---|

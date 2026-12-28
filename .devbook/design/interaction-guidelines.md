@@ -4,18 +4,8 @@
 related: [.devbook/design/design-principles.md#no-save-buttons, .devbook/design/accessibility.md, .devbook/architecture/08-crosscutting-concepts.md#persistence]
 ```
 
-> Binding interaction rules for Finance, adapted from Backlog's `interaction-guidelines.md`,
-> which drew on the JSdotNet design style guide. They cover:
->
-> - Auto-save.
-> - Undo.
-> - Reordering with keyboard equivalents.
-> - Entering amounts.
-> - Feedback and motion.
-> - Focus and selection.
-> - Segmented controls and chips.
-> - The empty, loading, and error states.
->
+> These rules bind how every Finance screen responds to the person who uses it. They are adapted
+> from Backlog's `interaction-guidelines.md`, which drew on the JSdotNet design style guide.
 > Token names are declared in `color-scheme.md` and `typography-and-layout.md`.
 
 ## Auto-Save
@@ -23,9 +13,6 @@ related: [.devbook/design/design-principles.md#no-save-buttons, .devbook/design/
 ```meta
 related: [.devbook/design/design-principles.md#no-save-buttons, .devbook/architecture/08-crosscutting-concepts.md#persistence]
 ```
-
-There is no manual save anywhere in Finance. Every edit is written to the user's data folder
-automatically.
 
 ```mermaid
 stateDiagram-v2
@@ -147,7 +134,7 @@ drag has a keyboard equivalent.
 | Visible handle | Each reorderable row MUST expose a drag handle, the `grip-vertical` icon at `icon-md`. |
 | Dense rows | On dense rows the handle MAY appear on hover or focus, but MUST be reachable by keyboard. |
 | Cursor | A pointer over a handle shows a grab cursor, and grabbing while dragging. |
-| Lift | On drag start, the item lifts with `shadow-md` and a `color-background-alt` tint. |
+| Lift | On drag start, the item lifts onto `color-background-raised` with `shadow-md`. |
 | Handle target | The handle MUST meet the 44 × 44 px target. |
 
 ### Drop Indicators
@@ -243,19 +230,11 @@ amount format.
 ## Motion and Reduced Motion
 
 ```meta
-related: [.devbook/design/typography-and-layout.md#shadows-and-elevation, .devbook/design/accessibility.md#reduced-motion]
+related: [.devbook/design/typography-and-layout.md#motion-tokens, .devbook/design/accessibility.md#reduced-motion]
 ```
 
 Motion is for a purpose only: to show a change of state, direct attention, or give feedback.
-Use the fixed tokens.
-
-| Duration token | Value | Easing token | Value |
-|---|---|---|---|
-| `transition-instant` | 0ms | `ease-linear` | linear |
-| `transition-fast` | 150ms | `ease-in` | cubic-bezier(0.4,0,1,1) |
-| `transition-base` | 250ms | `ease-out` | cubic-bezier(0,0,0.2,1) |
-| `transition-slow` | 350ms | `ease-in-out` | cubic-bezier(0.4,0,0.2,1) |
-| `transition-page` | 500ms | `ease-bounce` | cubic-bezier(0.34,1.56,0.64,1) |
+The tokens are declared in `typography-and-layout.md#motion-tokens`.
 
 | Interaction | Duration | Easing |
 |---|---|---|
