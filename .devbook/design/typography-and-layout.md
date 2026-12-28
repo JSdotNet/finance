@@ -141,7 +141,7 @@ Every amount of money in Finance is set the same way, by one formatter in the UI
 | Zero | Zero has no sign. |
 | Currency symbol | The amount MUST show `€` in text, in a figure, and in a table cell. |
 | Form field | A form field shows no `€`. Its label names the amount. |
-| Whole euros | A published limit or an offered round choice MAY leave out the decimals: `€ 45.000`. |
+| Whole euros | A published limit or a round amount in a sentence MAY leave out the decimals: `€ 45.000`. |
 | Other currency | An amount in another currency shows its own symbol: a crypto target price is `$ 150.000`. |
 | Currency column | In a column where every value is in euros, the symbol MAY move to the header. |
 | Never truncated | An amount MUST NOT be truncated or wrapped. The label beside it gives up room first. |
@@ -274,7 +274,7 @@ A main card with a side card takes two thirds and one third, and the side is at 
 | Widths to check | A screen is reviewed at full width, at 834 px, and at 390 px. |
 
 **The sideways-scroll gap.** The demo itself still scrolls sideways on a few screens, such as
-Investments at 1440 px. That is a limit of the prototype, not the design.
+Income & expenses at 834 px. That is a limit of the prototype, not the design.
 
 `[TODO: clarify]` The minimum window size Finance enforces.
 

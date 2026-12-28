@@ -143,7 +143,8 @@ as a background. A failed save state is a small mark, so it takes `color-pill-re
 
 | Token | Value | Usage |
 |---|---|---|
-| `color-border` | `#CBD2CC` | Button, input, chip, and segmented-control edge, a dashed placeholder |
+| `color-border` | `#CBD2CC` | Dialog edge, a dashed placeholder. It MUST NOT be the edge of a control |
+| `color-border-control` | `#7A857F` | Button, input, chip, and segmented-control edge |
 | `color-border-strong` | `#8A948E` | Emphasized borders, a neutral chart mark |
 | `color-border-focus` | `#0E5E50` | Keyboard focus ring. The same value as `color-primary` |
 | `color-divider` | `#E2E5E0` | Card edge, table header rule, chart gridlines |
@@ -299,8 +300,8 @@ Rules:
   dash. A reference line is dashed `chart-ink`, a schedule or "paid in" line dashed
   `chart-neutral`.
 - **Growth scenarios have fixed colours.** Expected is `chart-series`, high is
-  `chart-highlight`, paid in is dashed `chart-neutral`, and low is `chart-ramp-2`. The low line
-  misses its contrast, per `#contrast-rules`.
+  `chart-highlight`, paid in is dashed `chart-neutral`, and low is `chart-ramp-6`. The low
+  line's amount is `chart-ink-muted`.
 - **Text in a chart MUST reach 4.5:1.** Which colours it takes is in `components.md#charts`.
 - **A neutral column**, such as a year that is not the subject or a "not updated" bar, takes
   `chart-neutral`. The one column the chart is about takes a hue.
@@ -328,9 +329,9 @@ WCAG 2.2 Level AA is the minimum. Primary body text targets AAA.
 | Navigation text on `color-nav-background` | **4.5:1** | The sidebar's own pairs. |
 | Large text (24 px and up, or 18.66 px bold and up) | **3:1** | Headings only. |
 | Text in a chart | **4.5:1** | It is small text on a card. |
-| A chart line or mark vs the card | **3:1** | Light ramp steps are legend-backed, per `#chart-roles`. **Not met** by the low-return line; see below. |
+| A chart line or mark vs the card | **3:1** | Light ramp steps are legend-backed, per `#chart-roles`. |
 | A focus ring vs its adjacent surface | **3:1** | `color-border-focus` on light surfaces, `color-nav-active` in the sidebar and on a selected segment. |
-| `color-border` vs adjacent surface | **3:1** | Non-text contrast for control boundaries. **Not met**; see below. |
+| `color-border-control` vs adjacent surface | **3:1** | Non-text contrast for control boundaries. |
 
 Rules:
 
@@ -339,28 +340,18 @@ Rules:
 - State MUST NOT be shown by colour alone. Pair colour with text, an icon, a sign, or shape.
 - On a `color-primary` fill, label text uses `color-text-inverse`.
 
-**The control-edge gap.** The boards draw control edges in `#CBD2CC`, which measures 1.54:1 on
-a card, 1.41:1 on the ground, and 1.32:1 in an editing row. That is under the 3:1 WCAG 1.4.11
-asks of a boundary that identifies a control. `[TODO: clarify]` Keep the boards' edge and
-accept the gap, or move `color-border` to `color-border-strong` (`#8A948E`, 3.13:1 on a card)
-and give up a little of the boards' lightness. Until then a text field MUST also carry a
-visible label above it, or in its column header.
-
-**The low-return line.** The growth chart draws its low scenario in `chart-ramp-2`, which
-measures 1.30:1 on a card where a line needs 3:1. `[TODO: clarify]` Keep the light line, or
-move it to `chart-ramp-6`, at 4.39:1.
-
-**The low-return label.** The same chart prints that line's amount in `chart-ramp-2`, at 1.30:1
-where text needs 4.5:1. `[TODO: clarify]` Keep the light label, or move it to
-`chart-ink-muted`, at 5.98:1.
+**The control edge is darker than the boards draw it.** Their `#CBD2CC` measures 1.54:1 on a
+card, under the 3:1 WCAG 1.4.11 asks of a boundary that identifies a control. On 2026-12-28 the
+user let the contrast rule win. `color-border-strong` is no substitute, because it measures
+2.69:1 in an editing row.
 
 ## Measured Pairs
 
 ```meta
 ```
 
-Every binding pair is measured below. These fail: the control edge, the low-return line and its
-label, and `color-border-focus` on a selected segment, which therefore takes `color-nav-active`.
+Every binding pair is measured below. One fails: `color-border-focus` on a selected segment,
+which therefore takes `color-nav-active`.
 
 | Pairing | Required | Measured |
 |---|---|---|
@@ -424,11 +415,13 @@ label, and `color-border-focus` on a selected segment, which therefore takes `co
 | `color-nav-active` (focus ring) vs `color-nav-background` | 3:1 | **14.67:1** |
 | `color-primary` (current tab's underline) vs `color-background` | 3:1 | **7.01:1** |
 | `color-nav-background` (selected segment) vs `color-background-alt` | 3:1 | **17.06:1** |
-| `chart-ramp-2` (low-return line) vs `color-background-alt` | 3:1 | **1.30:1** — fails |
-| `chart-ramp-2` (low-return label) on `color-background-alt` | 4.5:1 | **1.30:1** — fails |
-| `color-border` vs `color-background-alt` | 3:1 | **1.54:1** — fails |
-| `color-border` vs `color-background` | 3:1 | **1.41:1** — fails |
-| `color-border` vs `color-primary-subtle` | 3:1 | **1.32:1** — fails |
+| `chart-ramp-6` (low-return line) vs `color-background-alt` | 3:1 | **4.39:1** |
+| `color-border-control` vs `color-background-alt` | 3:1 | **3.83:1** |
+| `color-border-control` vs `color-background` | 3:1 | **3.50:1** |
+| `color-border-control` vs `color-primary-subtle` | 3:1 | **3.29:1** |
+| `color-border-control` vs `color-background-hover` | 3:1 | **3.34:1** |
+| `color-border-control` vs `color-warning` | 3:1 | **3.30:1** |
+| `color-border-control` vs `color-error` | 3:1 | **3.15:1** |
 | `color-border-strong` vs `color-background-alt` | 3:1 | **3.13:1** |
 
 The passing text pair closest to its threshold is `color-warning-text` on `color-warning` at
@@ -530,6 +523,7 @@ MUST be replaced by a token.
 | `color-background-step` | `#FAFBF9` |
 | `color-background-overlay` | `rgba(21,32,28,0.45)` |
 | `color-border` | `#CBD2CC` |
+| `color-border-control` | `#7A857F` |
 | `color-border-strong` | `#8A948E` |
 | `color-border-focus` | `#0E5E50` |
 | `color-divider` | `#E2E5E0` |
@@ -577,7 +571,8 @@ has a row per job. Where a board and the demo use a value differently, the demo'
 | `#15201C` | The current-month outline, a dashed reference line | `chart-ink` |
 | `#5B6660` | Muted text, labels, table headers | `color-text-secondary` |
 | `#4A544F` | Ink of a grey pill | `color-secondary` |
-| `#CBD2CC` | Button, input, chip, and segmented-control edge, a dashed placeholder | `color-border` |
+| `#CBD2CC` | Button, input, chip, and segmented-control edge | `color-border-control`, darker per `#contrast-rules` |
+| `#CBD2CC` | A dashed placeholder | `color-border` |
 | `#CBD2CC` | Chart baseline, a legend swatch's edge | `chart-axis` |
 | `#8A948E` | Dashed schedule line, a "not updated" bar, a neutral column | `chart-neutral` |
 | `#E2E5E0` | Card edge, table header rule | `color-divider` |

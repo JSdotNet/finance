@@ -7,7 +7,7 @@
 <script type="application/json" id="demo-meta">{"question": "Does a sidebar app with these 11 screens cover the monthly finance workflow from Monthly.xlsx?"}</script>
 </head>
 <body>
-<!-- template:begin hash=sha256:a293a0ff25c482c7a38568679666f2d1e98583290444623b46ff7249ac16de38 -->
+<!-- template:begin hash=sha256:5233024d023f212b5a6ee8e790028ada682b3e2458ee9271c63a531b6fd0d383 -->
 <!--
   The managed region of the demo template. A demo copies it byte for byte and never edits it:
   a change to it is a change to .devbook/design/demo-template.html, and every demo is refreshed
@@ -84,6 +84,7 @@
     --color-background-step: #FAFBF9;
     --color-background-overlay: rgba(21,32,28,0.45);
     --color-border: #CBD2CC;
+    --color-border-control: #7A857F;
     --color-border-strong: #8A948E;
     --color-border-focus: #0E5E50;
     --color-divider: #E2E5E0;
@@ -220,20 +221,20 @@
   .room { color: var(--color-info-text); }
   .caution { color: var(--color-warning-text); }
 
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--spacing-sm); min-height: 44px; padding: 0 var(--spacing-md); border: var(--border-width) solid var(--color-border); border-radius: var(--border-radius-md); background: var(--color-background-alt); color: var(--color-text-primary); font: var(--font-weight-semibold) var(--font-size-sm) var(--font-family-base); text-decoration: none; cursor: pointer; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--spacing-sm); min-height: 44px; padding: 0 var(--spacing-md); border: var(--border-width) solid var(--color-border-control); border-radius: var(--border-radius-md); background: var(--color-background-alt); color: var(--color-text-primary); font: var(--font-weight-semibold) var(--font-size-sm) var(--font-family-base); text-decoration: none; cursor: pointer; }
   .btn:hover { background: var(--color-background-hover); }
   .btn-primary { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-text-inverse); }
   .btn-primary:hover { background: var(--color-primary-light); border-color: var(--color-primary-light); }
   .btn-primary:active { background: var(--color-primary-dark); border-color: var(--color-primary-dark); }
   .btn-danger { color: var(--color-error-text); border-color: var(--color-error-text); }
   .btn-ghost { border-color: transparent; background: transparent; color: var(--color-text-link); }
-  .seg { display: inline-flex; border: var(--border-width) solid var(--color-border); border-radius: var(--border-radius-md); overflow: hidden; background: var(--color-background-alt); }
+  .seg { display: inline-flex; border: var(--border-width) solid var(--color-border-control); border-radius: var(--border-radius-md); overflow: hidden; background: var(--color-background-alt); }
   .seg button { min-height: 44px; padding: 0 var(--spacing-md); border: 0; background: none; color: var(--color-text-primary); font: var(--font-weight-semibold) var(--font-size-sm) var(--font-family-base); cursor: pointer; }
   .seg button[aria-pressed="true"] { background: var(--color-nav-background); color: var(--color-nav-text-strong); }
 
   .field { display: grid; gap: var(--spacing-xs); }
   .field > span, .field > label, .demo-stage legend { font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold); }
-  .demo-stage input:not([type="checkbox"], [type="radio"], [type="range"]), .demo-stage select, .demo-stage textarea { min-height: 44px; padding: 0 var(--spacing-ms); border: var(--border-width) solid var(--color-border); border-radius: var(--border-radius-md); background: var(--color-background-alt); color: var(--color-text-primary); font: var(--font-weight-medium) var(--font-size-base) var(--font-family-base); }
+  .demo-stage input:not([type="checkbox"], [type="radio"], [type="range"]), .demo-stage select, .demo-stage textarea { min-height: 44px; padding: 0 var(--spacing-ms); border: var(--border-width) solid var(--color-border-control); border-radius: var(--border-radius-md); background: var(--color-background-alt); color: var(--color-text-primary); font: var(--font-weight-medium) var(--font-size-base) var(--font-family-base); }
   .demo-stage input[inputmode="decimal"], .demo-stage input[type="number"] { font-family: var(--font-family-mono); font-variant-numeric: var(--font-variant-amount); }
   .demo-stage input[type="range"] { accent-color: var(--color-primary); min-height: 44px; }
   .demo-stage input:user-invalid { border-color: var(--color-error-text); }
@@ -780,11 +781,11 @@
   .tab[aria-current="page"] { color: var(--color-text-primary); font-weight: var(--font-weight-semibold); border-bottom-color: var(--color-primary); }
 
   .seg-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--spacing-md); color: var(--color-text-primary); font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold); text-decoration: none; }
-  .seg-link + .seg-link { border-left: var(--border-width) solid var(--color-border); }
+  .seg-link + .seg-link { border-left: var(--border-width) solid var(--color-border-control); }
   .seg-link:hover { background: var(--color-background-hover); }
   .seg-link[aria-current="true"] { background: var(--color-nav-background); color: var(--color-nav-text-strong); }
   .chips { display: flex; flex-wrap: wrap; gap: var(--spacing-sm); }
-  .chip { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--spacing-md); border: var(--border-width) solid var(--color-border); border-radius: var(--border-radius-full); color: var(--color-text-primary); font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold); text-decoration: none; }
+  .chip { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--spacing-md); border: var(--border-width) solid var(--color-border-control); border-radius: var(--border-radius-full); color: var(--color-text-primary); font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold); text-decoration: none; }
   .chip:hover { background: var(--color-background-hover); }
   .chip[aria-current="page"] { background: var(--color-nav-background); border-color: var(--color-nav-background); color: var(--color-nav-text-strong); }
 
@@ -844,6 +845,8 @@
   .demo-stage input.amount { text-align: right; font-family: var(--font-family-mono); font-variant-numeric: var(--font-variant-amount); }
   .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: var(--spacing-md); }
   .form-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .form-grid > .field { min-width: 0; }
+  .form-grid > .field > input { width: 100%; min-width: 0; }
   .facts-num dd { text-align: right; }
 
   .htimeline { display: flex; margin: 0; padding: var(--spacing-md) 0 0; list-style: none; overflow-x: auto; border-top: var(--border-width-2) solid var(--chart-axis); }
@@ -981,11 +984,11 @@
   <div class="card"><div class="label">Year total room</div><div class="figure room">€ 8.346,95</div><div class="small muted"><span class="amount-in">+26,4% vs 2025</span></div></div>
 </section>
 <section class="card card-flush" data-anchor="months">
-  <div class="card-head card-pad"><h2>2026, month by month</h2><span class="small muted">November and December are forecast</span></div>
+  <div class="card-head card-pad"><h2>2026, month by month</h2><span class="small muted">A closed month keeps its figures</span></div>
   <div class="table-wrap"><table class="data">
     <thead><tr><th>Month</th><th class="num">Net income</th><th class="num">Extra</th><th class="num">Fixed costs</th><th class="num">Living</th><th class="num">Invest</th><th class="num">Room</th><th>State</th></tr></thead>
     <tbody>
-      <tr><td>Jan 2026</td><td class="num amount-in">+€ 4.049,76</td><td class="num ">–</td><td class="num ">−€ 2.105,90</td><td class="num ">−€ 527,56</td><td class="num ">−€ 599,62</td><td class="num room">€ 489,09</td><td><span class="badge badge-settled">Closed</span></td></tr><tr><td>Feb 2026</td><td class="num amount-in">+€ 4.049,76</td><td class="num ">–</td><td class="num ">−€ 2.105,90</td><td class="num ">−€ 527,56</td><td class="num ">−€ 599,62</td><td class="num room">€ 489,09</td><td><span class="badge badge-settled">Closed</span></td></tr><tr><td>Mar 2026</td><td class="num amount-in">+€ 4.049,76</td><td class="num ">–</td><td class="num ">−€ 2.105,90</td><td class="num ">−€ 527,56</td><td class="num ">−€ 599,62</td><td class="num room">€ 489,09</td><td><span class="badge badge-settled">Closed</span></td></tr><tr><td>Apr 2026</td><td class="num amount-in">+€ 4.049,76</td><td class="num amount-in">+€ 564,77</td><td class="num ">−€ 2.105,90</td><td class="num ">−€ 527,56</td><td class="num ">−€ 599,62</td><td class="num room">€ 1.234,00</td><td><span class="badge badge-settled">Closed</span></td></tr><tr data-anchor="may"><td>May 2026</td><td class="num amount-in">+€ 4.049,76</td><td class="num amount-in">+€ 4.049,76</td><td class="num ">−€ 2.105,90</td><td class="num ">−€ 527,56</td><td class="num ">−€ 599,62</td><td class="num room">€ 3.523,29</td><td><span class="badge badge-settled">Closed</span></td></tr><tr><td>Jun 2026</td><td class="num amount-in">+€ 4.049,76</td><td class="num ">–</td><td class="num ">−€ 2.105,90</td><td class="num ">−€ 527,56</td><td class="num ">−€ 599,62</td><td class="num room">€ 489,09</td><td><span class="badge badge-settled">Closed</span></td></tr><tr><td>Jul 2026</td><td class="num amount-in">+€ 4.049,76</td><td class="num ">–</td><td class="num ">−€ 2.105,90</td><td class="num ">−€ 527,56</td><td class="num ">−€ 599,62</td><td class="num room">€ 489,09</td><td><span class="badge badge-settled">Closed</span></td></tr><tr><td>Aug 2026</td><td class="num amount-in">+€ 4.049,76</td><td class="num ">–</td><td class="num ">−€ 2.105,90</td><td class="num ">−€ 527,56</td><td class="num ">−€ 599,62</td><td class="num room">€ 489,09</td><td><span class="badge badge-settled">Closed</span></td></tr><tr><td>Sep 2026</td><td class="num amount-in">+€ 4.049,76</td><td class="num ">–</td><td class="num ">−€ 2.105,90</td><td class="num ">−€ 527,56</td><td class="num ">−€ 599,62</td><td class="num room">€ 489,09</td><td><span class="badge badge-settled">Closed</span></td></tr><tr class="highlight"><td>Oct 2026</td><td class="num amount-in">+€ 4.049,76</td><td class="num ">–</td><td class="num ">−€ 2.105,90</td><td class="num ">−€ 527,56</td><td class="num ">−€ 599,62</td><td class="num room">€ 489,09</td><td><span class="badge badge-live">Open</span></td></tr><tr><td>Nov 2026</td><td class="num amount-in">+€ 4.049,76</td><td class="num ">–</td><td class="num ">−€ 2.105,90</td><td class="num ">−€ 527,56</td><td class="num ">−€ 599,62</td><td class="num room">€ 489,09</td><td><span class="badge badge-archived">Forecast</span></td></tr><tr><td>Dec 2026</td><td class="num amount-in">+€ 4.049,76</td><td class="num ">–</td><td class="num ">−€ 2.105,90</td><td class="num ">−€ 527,56</td><td class="num ">−€ 599,62</td><td class="num room">€ 489,09</td><td><span class="badge badge-archived">Forecast</span></td></tr>
+      <tr><td>Jan 2026</td><td class="num amount-in">+€ 4.049,76</td><td class="num ">–</td><td class="num ">−€ 2.105,90</td><td class="num ">−€ 527,56</td><td class="num ">−€ 599,62</td><td class="num room">€ 489,09</td><td><span class="badge badge-settled">Closed</span></td></tr><tr><td>Feb 2026</td><td class="num amount-in">+€ 4.049,76</td><td class="num ">–</td><td class="num ">−€ 2.105,90</td><td class="num ">−€ 527,56</td><td class="num ">−€ 599,62</td><td class="num room">€ 489,09</td><td><span class="badge badge-settled">Closed</span></td></tr><tr><td>Mar 2026</td><td class="num amount-in">+€ 4.049,76</td><td class="num ">–</td><td class="num ">−€ 2.105,90</td><td class="num ">−€ 527,56</td><td class="num ">−€ 599,62</td><td class="num room">€ 489,09</td><td><span class="badge badge-settled">Closed</span></td></tr><tr><td>Apr 2026</td><td class="num amount-in">+€ 4.049,76</td><td class="num amount-in">+€ 564,77</td><td class="num ">−€ 2.105,90</td><td class="num ">−€ 527,56</td><td class="num ">−€ 599,62</td><td class="num room">€ 1.234,00</td><td><span class="badge badge-settled">Closed</span></td></tr><tr data-anchor="may"><td>May 2026</td><td class="num amount-in">+€ 4.049,76</td><td class="num amount-in">+€ 4.049,76</td><td class="num ">−€ 2.105,90</td><td class="num ">−€ 527,56</td><td class="num ">−€ 599,62</td><td class="num room">€ 3.523,29</td><td><span class="badge badge-settled">Closed</span></td></tr><tr><td>Jun 2026</td><td class="num amount-in">+€ 4.049,76</td><td class="num ">–</td><td class="num ">−€ 2.105,90</td><td class="num ">−€ 527,56</td><td class="num ">−€ 599,62</td><td class="num room">€ 489,09</td><td><span class="badge badge-settled">Closed</span></td></tr><tr><td>Jul 2026</td><td class="num amount-in">+€ 4.049,76</td><td class="num ">–</td><td class="num ">−€ 2.105,90</td><td class="num ">−€ 527,56</td><td class="num ">−€ 599,62</td><td class="num room">€ 489,09</td><td><span class="badge badge-settled">Closed</span></td></tr><tr><td>Aug 2026</td><td class="num amount-in">+€ 4.049,76</td><td class="num ">–</td><td class="num ">−€ 2.105,90</td><td class="num ">−€ 527,56</td><td class="num ">−€ 599,62</td><td class="num room">€ 489,09</td><td><span class="badge badge-settled">Closed</span></td></tr><tr><td>Sep 2026</td><td class="num amount-in">+€ 4.049,76</td><td class="num ">–</td><td class="num ">−€ 2.105,90</td><td class="num ">−€ 527,56</td><td class="num ">−€ 599,62</td><td class="num room">€ 489,09</td><td><span class="badge badge-settled">Closed</span></td></tr><tr class="highlight"><td>Oct 2026</td><td class="num amount-in">+€ 4.049,76</td><td class="num ">–</td><td class="num ">−€ 2.105,90</td><td class="num ">−€ 527,56</td><td class="num ">−€ 599,62</td><td class="num room">€ 489,09</td><td><span class="badge badge-live">Open</span></td></tr>
     </tbody>
     <tfoot><tr><td>Year</td><td class="num ">+€ 43.291,16</td><td class="num ">+€ 4.207,62</td><td class="num ">−€ 19.137,62</td><td class="num ">−€ 5.841,16</td><td class="num ">−€ 5.025,71</td><td class="num room">€ 8.865,98</td><td></td></tr></tfoot>
   </table></div>
@@ -1068,7 +1071,7 @@
     <thead><tr><th>Name</th><th>Type</th><th>Paid from</th><th class="num">Per month</th><th class="num">Since 2020</th><th>Contract end</th><th>Status</th><th>Account</th></tr></thead>
     <tbody>
       
-      <tr><td>Zorgverzekering</td><td>Insurance</td><td>Monthly</td><td class="num ">€ 183,10</td><td class="num">+39%</td><td class="num">31 Dec 2026</td><td><span class="badge badge-live">Switch window open</span></td><td class="muted">Insurer A <span aria-hidden="true">↗</span></td></tr><tr><td>Energy supplier</td><td>Utilities</td><td>Monthly</td><td class="num ">€ 62,12</td><td class="num">−22%</td><td class="num">1 Feb 2025</td><td><span class="badge badge-fault">Out of contract</span></td><td class="muted">Supplier portal <span aria-hidden="true">↗</span></td></tr><tr><td>Insurer B</td><td>Insurance</td><td>Bank A</td><td class="num ">€ 32,68</td><td class="num">−4%</td><td class="muted">Moving to Fund B?</td><td><span class="badge badge-alert">Check</span></td><td class="muted">Insurer B portal <span aria-hidden="true">↗</span></td></tr><tr><td>Motor insurance</td><td>Insurance</td><td>Monthly</td><td class="num ">€ 42,07</td><td class="num">−34%</td><td class="num">1 Jun 2027</td><td><span class="badge badge-settled">Renews yearly</span></td><td class="muted">Via dealer <span aria-hidden="true">↗</span></td></tr><tr><td>Insurer C</td><td>Insurance</td><td>Monthly</td><td class="num ">€ 20,09</td><td class="num">+168%</td><td class="muted">Monthly</td><td><span class="badge badge-settled">Active</span></td><td class="muted">Insurer C portal <span aria-hidden="true">↗</span></td></tr><tr><td>Internet</td><td>Utilities</td><td>Monthly</td><td class="num ">€ 18,10</td><td class="num">−46%</td><td class="num">30 Nov 2025</td><td><span class="badge badge-alert">Monthly cancellable</span></td><td class="muted">Telecom provider <span aria-hidden="true">↗</span></td></tr><tr><td>Bank B</td><td>Digital</td><td>Monthly</td><td class="num ">€ 12,37</td><td class="num">+169%</td><td class="muted">Monthly</td><td><span class="badge badge-alert">Price doubled 2025</span></td><td class="muted">Bank B <span aria-hidden="true">↗</span></td></tr><tr><td>Pet insurance</td><td>Insurance</td><td>Monthly</td><td class="num ">€ 14,88</td><td class="num">new 2025</td><td class="muted">Yearly</td><td><span class="badge badge-settled">Active</span></td><td class="muted">Pet insurance <span aria-hidden="true">↗</span></td></tr><tr><td>Mobile</td><td>Utilities</td><td>Monthly</td><td class="num ">€ 14,86</td><td class="num">new 2023</td><td class="num">15 Mar 2027</td><td><span class="badge badge-settled">In contract</span></td><td class="muted">Telecom provider <span aria-hidden="true">↗</span></td></tr><tr><td>Music streaming</td><td>Digital</td><td>Exchange A card</td><td class="num ">€ 10,15</td><td class="num">+5%</td><td class="muted">Monthly</td><td><span class="badge badge-settled">Active</span></td><td class="muted">Music streaming <span aria-hidden="true">↗</span></td></tr><tr><td>Motor club</td><td>Memberships</td><td>Monthly</td><td class="num ">€ 6,00</td><td class="num">+34%</td><td class="muted">Yearly</td><td><span class="badge badge-settled">Active</span></td><td class="muted">Motor club <span aria-hidden="true">↗</span></td></tr><tr><td>Insurer D</td><td>Insurance</td><td>Monthly</td><td class="num ">€ 6,60</td><td class="num">0%</td><td class="muted">Monthly</td><td><span class="badge badge-settled">Active</span></td><td class="muted">Insurer D portal <span aria-hidden="true">↗</span></td></tr><tr><td>Shopping membership</td><td>Digital</td><td>Exchange A card</td><td class="num ">€ 5,61</td><td class="num">+100%</td><td class="muted">Monthly</td><td><span class="badge badge-settled">Active</span></td><td class="muted">Retailer <span aria-hidden="true">↗</span></td></tr><tr><td>Office suite</td><td>Digital</td><td>Exchange A card</td><td class="num ">€ 3,57</td><td class="num">new 2023</td><td class="muted">Yearly</td><td><span class="badge badge-settled">Active</span></td><td class="muted">Software vendor <span aria-hidden="true">↗</span></td></tr><tr><td>Bank A fees</td><td>Banking</td><td>Bank A</td><td class="num ">€ 3,06</td><td class="num">new 2021</td><td class="muted">—</td><td><span class="badge badge-settled">Active</span></td><td class="muted">Bank A <span aria-hidden="true">↗</span></td></tr><tr><td>Homeowners association</td><td>Memberships</td><td>Monthly</td><td class="num ">€ 2,11</td><td class="num">+19%</td><td class="muted">Yearly</td><td><span class="badge badge-settled">Active</span></td><td class="muted">Association <span aria-hidden="true">↗</span></td></tr><tr><td>Password manager</td><td>Digital</td><td>Exchange A card</td><td class="num ">€ 0,86</td><td class="num">0%</td><td class="muted">Yearly</td><td><span class="badge badge-settled">Active</span></td><td class="muted">Password manager <span aria-hidden="true">↗</span></td></tr><tr><td>Video streaming</td><td>Digital</td><td>—</td><td class="num ">€ 0,00</td><td class="num">—</td><td class="num">Stopped 2025</td><td><span class="badge badge-archived">Cancelled</span></td><td class="muted"></td></tr><tr><td>Travel insurance</td><td>Insurance</td><td>—</td><td class="num ">€ 0,00</td><td class="num">—</td><td class="num">15 Sep 2025</td><td><span class="badge badge-archived">Cancelled</span></td><td class="muted"></td></tr>
+      <tr><td>Zorgverzekering</td><td>Insurance</td><td>Monthly</td><td class="num ">€ 183,10</td><td class="num">+39%</td><td class="num">31 Dec 2026</td><td><span class="badge badge-live">Switch window open</span></td><td class="muted">Insurer A <span aria-hidden="true">↗</span></td></tr><tr><td>Energy supplier</td><td>Utilities</td><td>Monthly</td><td class="num ">€ 62,12</td><td class="num">−22%</td><td class="num">1 Feb 2025</td><td><span class="badge badge-fault">Out of contract</span></td><td class="muted">Supplier portal <span aria-hidden="true">↗</span></td></tr><tr><td>Insurer B</td><td>Insurance</td><td>Bank A</td><td class="num ">€ 32,68</td><td class="num">−4%</td><td class="muted">Moving to Fund B?</td><td><span class="badge badge-settled">Active</span></td><td class="muted">Insurer B portal <span aria-hidden="true">↗</span></td></tr><tr><td>Motor insurance</td><td>Insurance</td><td>Monthly</td><td class="num ">€ 42,07</td><td class="num">−34%</td><td class="num">1 Jun 2027</td><td><span class="badge badge-settled">Renews yearly</span></td><td class="muted">Via dealer <span aria-hidden="true">↗</span></td></tr><tr><td>Insurer C</td><td>Insurance</td><td>Monthly</td><td class="num ">€ 20,09</td><td class="num">+168%</td><td class="muted">Monthly</td><td><span class="badge badge-alert">Price jump 2026</span></td><td class="muted">Insurer C portal <span aria-hidden="true">↗</span></td></tr><tr><td>Internet</td><td>Utilities</td><td>Monthly</td><td class="num ">€ 18,10</td><td class="num">−46%</td><td class="num">30 Nov 2025</td><td><span class="badge badge-alert">Monthly cancellable</span></td><td class="muted">Telecom provider <span aria-hidden="true">↗</span></td></tr><tr><td>Bank B</td><td>Digital</td><td>Monthly</td><td class="num ">€ 12,37</td><td class="num">+169%</td><td class="muted">Monthly</td><td><span class="badge badge-alert">Price jump 2025</span></td><td class="muted">Bank B <span aria-hidden="true">↗</span></td></tr><tr><td>Pet insurance</td><td>Insurance</td><td>Monthly</td><td class="num ">€ 14,88</td><td class="num">new 2025</td><td class="muted">Yearly</td><td><span class="badge badge-settled">Active</span></td><td class="muted">Pet insurance <span aria-hidden="true">↗</span></td></tr><tr><td>Mobile</td><td>Utilities</td><td>Monthly</td><td class="num ">€ 14,86</td><td class="num">new 2023</td><td class="num">15 Mar 2027</td><td><span class="badge badge-settled">In contract</span></td><td class="muted">Telecom provider <span aria-hidden="true">↗</span></td></tr><tr><td>Music streaming</td><td>Digital</td><td>Exchange A card</td><td class="num ">€ 10,15</td><td class="num">+5%</td><td class="muted">Monthly</td><td><span class="badge badge-settled">Active</span></td><td class="muted">Music streaming <span aria-hidden="true">↗</span></td></tr><tr><td>Motor club</td><td>Memberships</td><td>Monthly</td><td class="num ">€ 6,00</td><td class="num">+34%</td><td class="muted">Yearly</td><td><span class="badge badge-settled">Active</span></td><td class="muted">Motor club <span aria-hidden="true">↗</span></td></tr><tr><td>Insurer D</td><td>Insurance</td><td>Monthly</td><td class="num ">€ 6,60</td><td class="num">0%</td><td class="muted">Monthly</td><td><span class="badge badge-settled">Active</span></td><td class="muted">Insurer D portal <span aria-hidden="true">↗</span></td></tr><tr><td>Shopping membership</td><td>Digital</td><td>Exchange A card</td><td class="num ">€ 5,61</td><td class="num">+100%</td><td class="muted">Monthly</td><td><span class="badge badge-settled">Active</span></td><td class="muted">Retailer <span aria-hidden="true">↗</span></td></tr><tr><td>Office suite</td><td>Digital</td><td>Exchange A card</td><td class="num ">€ 3,57</td><td class="num">new 2023</td><td class="muted">Yearly</td><td><span class="badge badge-settled">Active</span></td><td class="muted">Software vendor <span aria-hidden="true">↗</span></td></tr><tr><td>Bank A fees</td><td>Banking</td><td>Bank A</td><td class="num ">€ 3,06</td><td class="num">new 2021</td><td class="muted">—</td><td><span class="badge badge-settled">Active</span></td><td class="muted">Bank A <span aria-hidden="true">↗</span></td></tr><tr><td>Homeowners association</td><td>Memberships</td><td>Monthly</td><td class="num ">€ 2,11</td><td class="num">+19%</td><td class="muted">Yearly</td><td><span class="badge badge-settled">Active</span></td><td class="muted">Association <span aria-hidden="true">↗</span></td></tr><tr><td>Password manager</td><td>Digital</td><td>Exchange A card</td><td class="num ">€ 0,86</td><td class="num">0%</td><td class="muted">Yearly</td><td><span class="badge badge-settled">Active</span></td><td class="muted">Password manager <span aria-hidden="true">↗</span></td></tr><tr><td>Video streaming</td><td>Digital</td><td>—</td><td class="num ">€ 0,00</td><td class="num">—</td><td class="num">Stopped 2025</td><td><span class="badge badge-archived">Cancelled</span></td><td class="muted"></td></tr><tr><td>Travel insurance</td><td>Insurance</td><td>—</td><td class="num ">€ 0,00</td><td class="num">—</td><td class="num">15 Sep 2025</td><td><span class="badge badge-archived">Cancelled</span></td><td class="muted"></td></tr>
     </tbody>
   </table></div>
 </section>
@@ -1103,7 +1106,7 @@
     <thead><tr><th>Name</th><th>Type</th><th>Paid from</th><th class="num">Per month</th><th class="num">Since 2020</th><th>Contract end</th><th>Status</th><th>Account</th></tr></thead>
     <tbody>
       
-      <tr><td>Zorgverzekering</td><td>Insurance</td><td>Monthly</td><td class="num ">€ 183,10</td><td class="num">+39%</td><td class="num">31 Dec 2026</td><td><span class="badge badge-live">Switch window open</span></td><td class="muted">Insurer A <span aria-hidden="true">↗</span></td></tr><tr><td>Insurer B</td><td>Insurance</td><td>Bank A</td><td class="num ">€ 32,68</td><td class="num">−4%</td><td class="muted">Moving to Fund B?</td><td><span class="badge badge-alert">Check</span></td><td class="muted">Insurer B portal <span aria-hidden="true">↗</span></td></tr><tr><td>Motor insurance</td><td>Insurance</td><td>Monthly</td><td class="num ">€ 42,07</td><td class="num">−34%</td><td class="num">1 Jun 2027</td><td><span class="badge badge-settled">Renews yearly</span></td><td class="muted">Via dealer <span aria-hidden="true">↗</span></td></tr><tr><td>Insurer C</td><td>Insurance</td><td>Monthly</td><td class="num ">€ 20,09</td><td class="num">+168%</td><td class="muted">Monthly</td><td><span class="badge badge-settled">Active</span></td><td class="muted">Insurer C portal <span aria-hidden="true">↗</span></td></tr><tr><td>Pet insurance</td><td>Insurance</td><td>Monthly</td><td class="num ">€ 14,88</td><td class="num">new 2025</td><td class="muted">Yearly</td><td><span class="badge badge-settled">Active</span></td><td class="muted">Pet insurance <span aria-hidden="true">↗</span></td></tr><tr><td>Insurer D</td><td>Insurance</td><td>Monthly</td><td class="num ">€ 6,60</td><td class="num">0%</td><td class="muted">Monthly</td><td><span class="badge badge-settled">Active</span></td><td class="muted">Insurer D portal <span aria-hidden="true">↗</span></td></tr>
+      <tr><td>Zorgverzekering</td><td>Insurance</td><td>Monthly</td><td class="num ">€ 183,10</td><td class="num">+39%</td><td class="num">31 Dec 2026</td><td><span class="badge badge-live">Switch window open</span></td><td class="muted">Insurer A <span aria-hidden="true">↗</span></td></tr><tr><td>Insurer B</td><td>Insurance</td><td>Bank A</td><td class="num ">€ 32,68</td><td class="num">−4%</td><td class="muted">Moving to Fund B?</td><td><span class="badge badge-settled">Active</span></td><td class="muted">Insurer B portal <span aria-hidden="true">↗</span></td></tr><tr><td>Motor insurance</td><td>Insurance</td><td>Monthly</td><td class="num ">€ 42,07</td><td class="num">−34%</td><td class="num">1 Jun 2027</td><td><span class="badge badge-settled">Renews yearly</span></td><td class="muted">Via dealer <span aria-hidden="true">↗</span></td></tr><tr><td>Insurer C</td><td>Insurance</td><td>Monthly</td><td class="num ">€ 20,09</td><td class="num">+168%</td><td class="muted">Monthly</td><td><span class="badge badge-alert">Price jump 2026</span></td><td class="muted">Insurer C portal <span aria-hidden="true">↗</span></td></tr><tr><td>Pet insurance</td><td>Insurance</td><td>Monthly</td><td class="num ">€ 14,88</td><td class="num">new 2025</td><td class="muted">Yearly</td><td><span class="badge badge-settled">Active</span></td><td class="muted">Pet insurance <span aria-hidden="true">↗</span></td></tr><tr><td>Insurer D</td><td>Insurance</td><td>Monthly</td><td class="num ">€ 6,60</td><td class="num">0%</td><td class="muted">Monthly</td><td><span class="badge badge-settled">Active</span></td><td class="muted">Insurer D portal <span aria-hidden="true">↗</span></td></tr>
     </tbody>
   </table></div>
 </section>
@@ -1173,7 +1176,7 @@
     <thead><tr><th>Name</th><th>Type</th><th>Paid from</th><th class="num">Per month</th><th class="num">Since 2020</th><th>Contract end</th><th>Status</th><th>Account</th></tr></thead>
     <tbody>
       
-      <tr><td>Bank B</td><td>Digital</td><td>Monthly</td><td class="num ">€ 12,37</td><td class="num">+169%</td><td class="muted">Monthly</td><td><span class="badge badge-alert">Price doubled 2025</span></td><td class="muted">Bank B <span aria-hidden="true">↗</span></td></tr><tr><td>Music streaming</td><td>Digital</td><td>Exchange A card</td><td class="num ">€ 10,15</td><td class="num">+5%</td><td class="muted">Monthly</td><td><span class="badge badge-settled">Active</span></td><td class="muted">Music streaming <span aria-hidden="true">↗</span></td></tr><tr><td>Shopping membership</td><td>Digital</td><td>Exchange A card</td><td class="num ">€ 5,61</td><td class="num">+100%</td><td class="muted">Monthly</td><td><span class="badge badge-settled">Active</span></td><td class="muted">Retailer <span aria-hidden="true">↗</span></td></tr><tr><td>Office suite</td><td>Digital</td><td>Exchange A card</td><td class="num ">€ 3,57</td><td class="num">new 2023</td><td class="muted">Yearly</td><td><span class="badge badge-settled">Active</span></td><td class="muted">Software vendor <span aria-hidden="true">↗</span></td></tr><tr><td>Password manager</td><td>Digital</td><td>Exchange A card</td><td class="num ">€ 0,86</td><td class="num">0%</td><td class="muted">Yearly</td><td><span class="badge badge-settled">Active</span></td><td class="muted">Password manager <span aria-hidden="true">↗</span></td></tr>
+      <tr><td>Bank B</td><td>Digital</td><td>Monthly</td><td class="num ">€ 12,37</td><td class="num">+169%</td><td class="muted">Monthly</td><td><span class="badge badge-alert">Price jump 2025</span></td><td class="muted">Bank B <span aria-hidden="true">↗</span></td></tr><tr><td>Music streaming</td><td>Digital</td><td>Exchange A card</td><td class="num ">€ 10,15</td><td class="num">+5%</td><td class="muted">Monthly</td><td><span class="badge badge-settled">Active</span></td><td class="muted">Music streaming <span aria-hidden="true">↗</span></td></tr><tr><td>Shopping membership</td><td>Digital</td><td>Exchange A card</td><td class="num ">€ 5,61</td><td class="num">+100%</td><td class="muted">Monthly</td><td><span class="badge badge-settled">Active</span></td><td class="muted">Retailer <span aria-hidden="true">↗</span></td></tr><tr><td>Office suite</td><td>Digital</td><td>Exchange A card</td><td class="num ">€ 3,57</td><td class="num">new 2023</td><td class="muted">Yearly</td><td><span class="badge badge-settled">Active</span></td><td class="muted">Software vendor <span aria-hidden="true">↗</span></td></tr><tr><td>Password manager</td><td>Digital</td><td>Exchange A card</td><td class="num ">€ 0,86</td><td class="num">0%</td><td class="muted">Yearly</td><td><span class="badge badge-settled">Active</span></td><td class="muted">Password manager <span aria-hidden="true">↗</span></td></tr>
     </tbody>
   </table></div>
 </section>
@@ -1278,7 +1281,7 @@
     <thead><tr><th>Name</th><th>Type</th><th>Paid from</th><th class="num">Per month</th><th class="num">Since 2020</th><th>Contract end</th><th>Status</th><th>Account</th></tr></thead>
     <tbody>
       <tr class="editing" data-anchor="new-row"><td><label class="sr-only" for="ns-name">Name</label><input id="ns-name" value="Disney+" autofocus></td><td><label class="sr-only" for="ns-type">Type</label><select id="ns-type"><option>Digital</option><option>Insurance</option><option>Utilities</option><option>Memberships</option></select></td><td><label class="sr-only" for="ns-from">Paid from</label><select id="ns-from"><option>Exchange A card</option><option>Monthly</option><option>Bank A</option></select></td><td><label class="sr-only" for="ns-amt">Per month</label><input id="ns-amt" inputmode="decimal" class="amount" value="12,09"></td><td class="muted">new</td><td><label class="sr-only" for="ns-end">Contract end</label><input id="ns-end" value="Monthly"></td><td><span class="badge badge-quiet">Draft</span></td><td></td></tr>
-      <tr><td>Zorgverzekering</td><td>Insurance</td><td>Monthly</td><td class="num ">€ 183,10</td><td class="num">+39%</td><td class="num">31 Dec 2026</td><td><span class="badge badge-live">Switch window open</span></td><td class="muted">Insurer A <span aria-hidden="true">↗</span></td></tr><tr><td>Energy supplier</td><td>Utilities</td><td>Monthly</td><td class="num ">€ 62,12</td><td class="num">−22%</td><td class="num">1 Feb 2025</td><td><span class="badge badge-fault">Out of contract</span></td><td class="muted">Supplier portal <span aria-hidden="true">↗</span></td></tr><tr><td>Insurer B</td><td>Insurance</td><td>Bank A</td><td class="num ">€ 32,68</td><td class="num">−4%</td><td class="muted">Moving to Fund B?</td><td><span class="badge badge-alert">Check</span></td><td class="muted">Insurer B portal <span aria-hidden="true">↗</span></td></tr><tr><td>Motor insurance</td><td>Insurance</td><td>Monthly</td><td class="num ">€ 42,07</td><td class="num">−34%</td><td class="num">1 Jun 2027</td><td><span class="badge badge-settled">Renews yearly</span></td><td class="muted">Via dealer <span aria-hidden="true">↗</span></td></tr><tr><td>Insurer C</td><td>Insurance</td><td>Monthly</td><td class="num ">€ 20,09</td><td class="num">+168%</td><td class="muted">Monthly</td><td><span class="badge badge-settled">Active</span></td><td class="muted">Insurer C portal <span aria-hidden="true">↗</span></td></tr><tr><td>Internet</td><td>Utilities</td><td>Monthly</td><td class="num ">€ 18,10</td><td class="num">−46%</td><td class="num">30 Nov 2025</td><td><span class="badge badge-alert">Monthly cancellable</span></td><td class="muted">Telecom provider <span aria-hidden="true">↗</span></td></tr><tr><td>Bank B</td><td>Digital</td><td>Monthly</td><td class="num ">€ 12,37</td><td class="num">+169%</td><td class="muted">Monthly</td><td><span class="badge badge-alert">Price doubled 2025</span></td><td class="muted">Bank B <span aria-hidden="true">↗</span></td></tr><tr><td>Pet insurance</td><td>Insurance</td><td>Monthly</td><td class="num ">€ 14,88</td><td class="num">new 2025</td><td class="muted">Yearly</td><td><span class="badge badge-settled">Active</span></td><td class="muted">Pet insurance <span aria-hidden="true">↗</span></td></tr><tr><td>Mobile</td><td>Utilities</td><td>Monthly</td><td class="num ">€ 14,86</td><td class="num">new 2023</td><td class="num">15 Mar 2027</td><td><span class="badge badge-settled">In contract</span></td><td class="muted">Telecom provider <span aria-hidden="true">↗</span></td></tr><tr><td>Music streaming</td><td>Digital</td><td>Exchange A card</td><td class="num ">€ 10,15</td><td class="num">+5%</td><td class="muted">Monthly</td><td><span class="badge badge-settled">Active</span></td><td class="muted">Music streaming <span aria-hidden="true">↗</span></td></tr><tr><td>Motor club</td><td>Memberships</td><td>Monthly</td><td class="num ">€ 6,00</td><td class="num">+34%</td><td class="muted">Yearly</td><td><span class="badge badge-settled">Active</span></td><td class="muted">Motor club <span aria-hidden="true">↗</span></td></tr><tr><td>Insurer D</td><td>Insurance</td><td>Monthly</td><td class="num ">€ 6,60</td><td class="num">0%</td><td class="muted">Monthly</td><td><span class="badge badge-settled">Active</span></td><td class="muted">Insurer D portal <span aria-hidden="true">↗</span></td></tr><tr><td>Shopping membership</td><td>Digital</td><td>Exchange A card</td><td class="num ">€ 5,61</td><td class="num">+100%</td><td class="muted">Monthly</td><td><span class="badge badge-settled">Active</span></td><td class="muted">Retailer <span aria-hidden="true">↗</span></td></tr><tr><td>Office suite</td><td>Digital</td><td>Exchange A card</td><td class="num ">€ 3,57</td><td class="num">new 2023</td><td class="muted">Yearly</td><td><span class="badge badge-settled">Active</span></td><td class="muted">Software vendor <span aria-hidden="true">↗</span></td></tr><tr><td>Bank A fees</td><td>Banking</td><td>Bank A</td><td class="num ">€ 3,06</td><td class="num">new 2021</td><td class="muted">—</td><td><span class="badge badge-settled">Active</span></td><td class="muted">Bank A <span aria-hidden="true">↗</span></td></tr><tr><td>Homeowners association</td><td>Memberships</td><td>Monthly</td><td class="num ">€ 2,11</td><td class="num">+19%</td><td class="muted">Yearly</td><td><span class="badge badge-settled">Active</span></td><td class="muted">Association <span aria-hidden="true">↗</span></td></tr><tr><td>Password manager</td><td>Digital</td><td>Exchange A card</td><td class="num ">€ 0,86</td><td class="num">0%</td><td class="muted">Yearly</td><td><span class="badge badge-settled">Active</span></td><td class="muted">Password manager <span aria-hidden="true">↗</span></td></tr><tr><td>Video streaming</td><td>Digital</td><td>—</td><td class="num ">€ 0,00</td><td class="num">—</td><td class="num">Stopped 2025</td><td><span class="badge badge-archived">Cancelled</span></td><td class="muted"></td></tr><tr><td>Travel insurance</td><td>Insurance</td><td>—</td><td class="num ">€ 0,00</td><td class="num">—</td><td class="num">15 Sep 2025</td><td><span class="badge badge-archived">Cancelled</span></td><td class="muted"></td></tr>
+      <tr><td>Zorgverzekering</td><td>Insurance</td><td>Monthly</td><td class="num ">€ 183,10</td><td class="num">+39%</td><td class="num">31 Dec 2026</td><td><span class="badge badge-live">Switch window open</span></td><td class="muted">Insurer A <span aria-hidden="true">↗</span></td></tr><tr><td>Energy supplier</td><td>Utilities</td><td>Monthly</td><td class="num ">€ 62,12</td><td class="num">−22%</td><td class="num">1 Feb 2025</td><td><span class="badge badge-fault">Out of contract</span></td><td class="muted">Supplier portal <span aria-hidden="true">↗</span></td></tr><tr><td>Insurer B</td><td>Insurance</td><td>Bank A</td><td class="num ">€ 32,68</td><td class="num">−4%</td><td class="muted">Moving to Fund B?</td><td><span class="badge badge-settled">Active</span></td><td class="muted">Insurer B portal <span aria-hidden="true">↗</span></td></tr><tr><td>Motor insurance</td><td>Insurance</td><td>Monthly</td><td class="num ">€ 42,07</td><td class="num">−34%</td><td class="num">1 Jun 2027</td><td><span class="badge badge-settled">Renews yearly</span></td><td class="muted">Via dealer <span aria-hidden="true">↗</span></td></tr><tr><td>Insurer C</td><td>Insurance</td><td>Monthly</td><td class="num ">€ 20,09</td><td class="num">+168%</td><td class="muted">Monthly</td><td><span class="badge badge-alert">Price jump 2026</span></td><td class="muted">Insurer C portal <span aria-hidden="true">↗</span></td></tr><tr><td>Internet</td><td>Utilities</td><td>Monthly</td><td class="num ">€ 18,10</td><td class="num">−46%</td><td class="num">30 Nov 2025</td><td><span class="badge badge-alert">Monthly cancellable</span></td><td class="muted">Telecom provider <span aria-hidden="true">↗</span></td></tr><tr><td>Bank B</td><td>Digital</td><td>Monthly</td><td class="num ">€ 12,37</td><td class="num">+169%</td><td class="muted">Monthly</td><td><span class="badge badge-alert">Price jump 2025</span></td><td class="muted">Bank B <span aria-hidden="true">↗</span></td></tr><tr><td>Pet insurance</td><td>Insurance</td><td>Monthly</td><td class="num ">€ 14,88</td><td class="num">new 2025</td><td class="muted">Yearly</td><td><span class="badge badge-settled">Active</span></td><td class="muted">Pet insurance <span aria-hidden="true">↗</span></td></tr><tr><td>Mobile</td><td>Utilities</td><td>Monthly</td><td class="num ">€ 14,86</td><td class="num">new 2023</td><td class="num">15 Mar 2027</td><td><span class="badge badge-settled">In contract</span></td><td class="muted">Telecom provider <span aria-hidden="true">↗</span></td></tr><tr><td>Music streaming</td><td>Digital</td><td>Exchange A card</td><td class="num ">€ 10,15</td><td class="num">+5%</td><td class="muted">Monthly</td><td><span class="badge badge-settled">Active</span></td><td class="muted">Music streaming <span aria-hidden="true">↗</span></td></tr><tr><td>Motor club</td><td>Memberships</td><td>Monthly</td><td class="num ">€ 6,00</td><td class="num">+34%</td><td class="muted">Yearly</td><td><span class="badge badge-settled">Active</span></td><td class="muted">Motor club <span aria-hidden="true">↗</span></td></tr><tr><td>Insurer D</td><td>Insurance</td><td>Monthly</td><td class="num ">€ 6,60</td><td class="num">0%</td><td class="muted">Monthly</td><td><span class="badge badge-settled">Active</span></td><td class="muted">Insurer D portal <span aria-hidden="true">↗</span></td></tr><tr><td>Shopping membership</td><td>Digital</td><td>Exchange A card</td><td class="num ">€ 5,61</td><td class="num">+100%</td><td class="muted">Monthly</td><td><span class="badge badge-settled">Active</span></td><td class="muted">Retailer <span aria-hidden="true">↗</span></td></tr><tr><td>Office suite</td><td>Digital</td><td>Exchange A card</td><td class="num ">€ 3,57</td><td class="num">new 2023</td><td class="muted">Yearly</td><td><span class="badge badge-settled">Active</span></td><td class="muted">Software vendor <span aria-hidden="true">↗</span></td></tr><tr><td>Bank A fees</td><td>Banking</td><td>Bank A</td><td class="num ">€ 3,06</td><td class="num">new 2021</td><td class="muted">—</td><td><span class="badge badge-settled">Active</span></td><td class="muted">Bank A <span aria-hidden="true">↗</span></td></tr><tr><td>Homeowners association</td><td>Memberships</td><td>Monthly</td><td class="num ">€ 2,11</td><td class="num">+19%</td><td class="muted">Yearly</td><td><span class="badge badge-settled">Active</span></td><td class="muted">Association <span aria-hidden="true">↗</span></td></tr><tr><td>Password manager</td><td>Digital</td><td>Exchange A card</td><td class="num ">€ 0,86</td><td class="num">0%</td><td class="muted">Yearly</td><td><span class="badge badge-settled">Active</span></td><td class="muted">Password manager <span aria-hidden="true">↗</span></td></tr><tr><td>Video streaming</td><td>Digital</td><td>—</td><td class="num ">€ 0,00</td><td class="num">—</td><td class="num">Stopped 2025</td><td><span class="badge badge-archived">Cancelled</span></td><td class="muted"></td></tr><tr><td>Travel insurance</td><td>Insurance</td><td>—</td><td class="num ">€ 0,00</td><td class="num">—</td><td class="num">15 Sep 2025</td><td><span class="badge badge-archived">Cancelled</span></td><td class="muted"></td></tr>
     </tbody>
   </table></div>
 </section>
@@ -1553,17 +1556,17 @@
 </section>
 <div class="split">
   <section class="card" data-anchor="growth">
-    <div class="card-head"><h2>Growth scenarios</h2><div class="row small"><span class="dash dash-axis" aria-hidden="true"></span>Paid in <span class="dot" style="background:var(--chart-ramp-2)" aria-hidden="true"></span>4% <span class="dot" style="background:var(--chart-series)" aria-hidden="true"></span>6% expected <span class="dot" style="background:var(--chart-highlight)" aria-hidden="true"></span>10%</div></div>
+    <div class="card-head"><h2>Growth scenarios</h2><div class="row small"><span class="dash dash-axis" aria-hidden="true"></span>Paid in <span class="dot" style="background:var(--chart-ramp-6)" aria-hidden="true"></span>4% <span class="dot" style="background:var(--chart-series)" aria-hidden="true"></span>6% expected <span class="dot" style="background:var(--chart-highlight)" aria-hidden="true"></span>10%</div></div>
     <div class="table-wrap"><svg class="chart" viewBox="0 0 680 270" role="img" aria-label="By 2031: paid in € 35,9k, value € 56,6k at 4%, € 59,8k at 6%, € 40,5k at 10%">
       <g stroke="var(--chart-grid)"><line x1="60" y1="60" x2="640" y2="60"/><line x1="60" y1="120" x2="640" y2="120"/><line x1="60" y1="180" x2="640" y2="180"/></g>
       <line x1="60" y1="240" x2="640" y2="240" stroke="var(--chart-axis)"/>
       <g class="axis" text-anchor="end"><text x="52" y="64">€ 45,0k</text><text x="52" y="124">€ 30,0k</text><text x="52" y="184">€ 15,0k</text><text x="52" y="244">€ 0</text></g>
       <g class="axis" text-anchor="middle"><text x="60" y="262">2026</text><text x="170" y="262">2027</text><text x="280" y="262">2028</text><text x="390" y="262">2029</text><text x="500" y="262">2029</text><text x="610" y="262">2031</text></g>
       <polyline points="60,189.6 170,171.5 280,153.4 390,135.2 500,117.1 610,99.0" fill="none" stroke="var(--chart-neutral)" stroke-width="2.5" stroke-dasharray="6 5"/>
-      <polyline points="60,186.9 170,167.7 280,147.3 390,125.5 500,102.4 610,78.0" fill="none" stroke="var(--chart-ramp-2)" stroke-width="2.5"/>
+      <polyline points="60,186.9 170,167.7 280,147.3 390,125.5 500,102.4 610,78.0" fill="none" stroke="var(--chart-ramp-6)" stroke-width="2.5"/>
       <polyline points="60,186.9 170,167.5 280,145.8 390,121.6 500,95.0 610,66.0" fill="none" stroke="var(--chart-series)" stroke-width="3.5"/>
       <polyline points="60,186.9 170,167.2 280,142.8 390,113.9 500,80.2 610,42.0" fill="none" stroke="var(--chart-highlight)" stroke-width="2.5"/>
-      <g class="axis-strong"><text x="616" y="50" fill="var(--chart-highlight)">€ 49,5k</text><text x="616" y="70" fill="var(--chart-series)">€ 43,5k</text><text x="616" y="88" fill="var(--chart-ramp-2)">€ 40,5k</text><text x="616" y="106" fill="var(--chart-ink-muted)">€ 35,2k</text></g>
+      <g class="axis-strong"><text x="616" y="50" fill="var(--chart-highlight)">€ 49,5k</text><text x="616" y="70" fill="var(--chart-series)">€ 43,5k</text><text x="616" y="88" fill="var(--chart-ink-muted)">€ 40,5k</text><text x="616" y="106" fill="var(--chart-ink-muted)">€ 35,2k</text></g>
     </svg></div>
   </section>
   <div role="group" class="card" data-anchor="plan" aria-labelledby="plan-title">
@@ -1646,11 +1649,13 @@
     <fieldset data-anchor="car-choice"><legend>Lease car</legend>
       <div class="seg" role="group" aria-label="Lease car"><a class="seg-link" href="#salary-none" aria-current="false">No car</a><a class="seg-link" href="#salary" aria-current="true">Electric</a><a class="seg-link" href="#salary-fuel-45k" aria-current="false">Fuel / hybrid</a></div>
     </fieldset>
-    <fieldset data-anchor="catalogue"><legend>Catalogue value</legend>
-      <div class="seg" role="group" aria-label="Catalogue value"><a class="seg-link num" href="#salary-ev-35k" aria-current="false">€ 35.000</a><a class="seg-link num" href="#salary" aria-current="true">€ 45.000</a><a class="seg-link num" href="#salary-ev-60k" aria-current="false">€ 60.000</a></div>
-    </fieldset>
-    <label class="field"><span>Own contribution / month</span><input class="amount" inputmode="decimal" value="0,00" aria-describedby="eb-hint"></label>
-    <p class="hint" id="eb-hint">Lowers the bijtelling, paid from net pay</p>
+    <div class="form-grid">
+      <label class="field" data-anchor="catalogue"><span>Catalogue value</span><input class="amount" inputmode="decimal" value="45.000,00"></label>
+      <label class="field" data-anchor="first-admission"><span>Month of first admission</span><input value="Jan 2026" autocomplete="off" aria-describedby="fa-hint-1"></label>
+    </div>
+    <p class="hint" id="fa-hint-1">The month of first admission sets the bijtelling rate and the cap</p>
+    <label class="field"><span>Own contribution / month</span><input class="amount" inputmode="decimal" value="0,00" aria-describedby="eb-hint-1"></label>
+    <p class="hint" id="eb-hint-1">Lowers the bijtelling, paid from net pay</p>
   </div>
   <section class="card" data-anchor="net">
     <div class="label">Net per month</div>
@@ -1706,11 +1711,13 @@
     <fieldset data-anchor="car-choice"><legend>Lease car</legend>
       <div class="seg" role="group" aria-label="Lease car"><a class="seg-link" href="#salary-none" aria-current="false">No car</a><a class="seg-link" href="#salary-ev-35k" aria-current="true">Electric</a><a class="seg-link" href="#salary-fuel-35k" aria-current="false">Fuel / hybrid</a></div>
     </fieldset>
-    <fieldset data-anchor="catalogue"><legend>Catalogue value</legend>
-      <div class="seg" role="group" aria-label="Catalogue value"><a class="seg-link num" href="#salary-ev-35k" aria-current="true">€ 35.000</a><a class="seg-link num" href="#salary" aria-current="false">€ 45.000</a><a class="seg-link num" href="#salary-ev-60k" aria-current="false">€ 60.000</a></div>
-    </fieldset>
-    <label class="field"><span>Own contribution / month</span><input class="amount" inputmode="decimal" value="0,00" aria-describedby="eb-hint"></label>
-    <p class="hint" id="eb-hint">Lowers the bijtelling, paid from net pay</p>
+    <div class="form-grid">
+      <label class="field" data-anchor="catalogue"><span>Catalogue value</span><input class="amount" inputmode="decimal" value="35.000,00"></label>
+      <label class="field" data-anchor="first-admission"><span>Month of first admission</span><input value="Jan 2026" autocomplete="off" aria-describedby="fa-hint-2"></label>
+    </div>
+    <p class="hint" id="fa-hint-2">The month of first admission sets the bijtelling rate and the cap</p>
+    <label class="field"><span>Own contribution / month</span><input class="amount" inputmode="decimal" value="0,00" aria-describedby="eb-hint-2"></label>
+    <p class="hint" id="eb-hint-2">Lowers the bijtelling, paid from net pay</p>
   </div>
   <section class="card" data-anchor="net">
     <div class="label">Net per month</div>
@@ -1766,11 +1773,13 @@
     <fieldset data-anchor="car-choice"><legend>Lease car</legend>
       <div class="seg" role="group" aria-label="Lease car"><a class="seg-link" href="#salary-none" aria-current="false">No car</a><a class="seg-link" href="#salary-ev-60k" aria-current="true">Electric</a><a class="seg-link" href="#salary-fuel-60k" aria-current="false">Fuel / hybrid</a></div>
     </fieldset>
-    <fieldset data-anchor="catalogue"><legend>Catalogue value</legend>
-      <div class="seg" role="group" aria-label="Catalogue value"><a class="seg-link num" href="#salary-ev-35k" aria-current="false">€ 35.000</a><a class="seg-link num" href="#salary" aria-current="false">€ 45.000</a><a class="seg-link num" href="#salary-ev-60k" aria-current="true">€ 60.000</a></div>
-    </fieldset>
-    <label class="field"><span>Own contribution / month</span><input class="amount" inputmode="decimal" value="0,00" aria-describedby="eb-hint"></label>
-    <p class="hint" id="eb-hint">Lowers the bijtelling, paid from net pay</p>
+    <div class="form-grid">
+      <label class="field" data-anchor="catalogue"><span>Catalogue value</span><input class="amount" inputmode="decimal" value="60.000,00"></label>
+      <label class="field" data-anchor="first-admission"><span>Month of first admission</span><input value="Jan 2026" autocomplete="off" aria-describedby="fa-hint-3"></label>
+    </div>
+    <p class="hint" id="fa-hint-3">The month of first admission sets the bijtelling rate and the cap</p>
+    <label class="field"><span>Own contribution / month</span><input class="amount" inputmode="decimal" value="0,00" aria-describedby="eb-hint-3"></label>
+    <p class="hint" id="eb-hint-3">Lowers the bijtelling, paid from net pay</p>
   </div>
   <section class="card" data-anchor="net">
     <div class="label">Net per month</div>
@@ -1826,11 +1835,13 @@
     <fieldset data-anchor="car-choice"><legend>Lease car</legend>
       <div class="seg" role="group" aria-label="Lease car"><a class="seg-link" href="#salary-none" aria-current="false">No car</a><a class="seg-link" href="#salary-ev-35k" aria-current="false">Electric</a><a class="seg-link" href="#salary-fuel-35k" aria-current="true">Fuel / hybrid</a></div>
     </fieldset>
-    <fieldset data-anchor="catalogue"><legend>Catalogue value</legend>
-      <div class="seg" role="group" aria-label="Catalogue value"><a class="seg-link num" href="#salary-fuel-35k" aria-current="true">€ 35.000</a><a class="seg-link num" href="#salary-fuel-45k" aria-current="false">€ 45.000</a><a class="seg-link num" href="#salary-fuel-60k" aria-current="false">€ 60.000</a></div>
-    </fieldset>
-    <label class="field"><span>Own contribution / month</span><input class="amount" inputmode="decimal" value="0,00" aria-describedby="eb-hint"></label>
-    <p class="hint" id="eb-hint">Lowers the bijtelling, paid from net pay</p>
+    <div class="form-grid">
+      <label class="field" data-anchor="catalogue"><span>Catalogue value</span><input class="amount" inputmode="decimal" value="35.000,00"></label>
+      <label class="field" data-anchor="first-admission"><span>Month of first admission</span><input value="Jan 2026" autocomplete="off" aria-describedby="fa-hint-4"></label>
+    </div>
+    <p class="hint" id="fa-hint-4">The month of first admission sets the bijtelling rate and the cap</p>
+    <label class="field"><span>Own contribution / month</span><input class="amount" inputmode="decimal" value="0,00" aria-describedby="eb-hint-4"></label>
+    <p class="hint" id="eb-hint-4">Lowers the bijtelling, paid from net pay</p>
   </div>
   <section class="card" data-anchor="net">
     <div class="label">Net per month</div>
@@ -1886,11 +1897,13 @@
     <fieldset data-anchor="car-choice"><legend>Lease car</legend>
       <div class="seg" role="group" aria-label="Lease car"><a class="seg-link" href="#salary-none" aria-current="false">No car</a><a class="seg-link" href="#salary" aria-current="false">Electric</a><a class="seg-link" href="#salary-fuel-45k" aria-current="true">Fuel / hybrid</a></div>
     </fieldset>
-    <fieldset data-anchor="catalogue"><legend>Catalogue value</legend>
-      <div class="seg" role="group" aria-label="Catalogue value"><a class="seg-link num" href="#salary-fuel-35k" aria-current="false">€ 35.000</a><a class="seg-link num" href="#salary-fuel-45k" aria-current="true">€ 45.000</a><a class="seg-link num" href="#salary-fuel-60k" aria-current="false">€ 60.000</a></div>
-    </fieldset>
-    <label class="field"><span>Own contribution / month</span><input class="amount" inputmode="decimal" value="0,00" aria-describedby="eb-hint"></label>
-    <p class="hint" id="eb-hint">Lowers the bijtelling, paid from net pay</p>
+    <div class="form-grid">
+      <label class="field" data-anchor="catalogue"><span>Catalogue value</span><input class="amount" inputmode="decimal" value="45.000,00"></label>
+      <label class="field" data-anchor="first-admission"><span>Month of first admission</span><input value="Jan 2026" autocomplete="off" aria-describedby="fa-hint-5"></label>
+    </div>
+    <p class="hint" id="fa-hint-5">The month of first admission sets the bijtelling rate and the cap</p>
+    <label class="field"><span>Own contribution / month</span><input class="amount" inputmode="decimal" value="0,00" aria-describedby="eb-hint-5"></label>
+    <p class="hint" id="eb-hint-5">Lowers the bijtelling, paid from net pay</p>
   </div>
   <section class="card" data-anchor="net">
     <div class="label">Net per month</div>
@@ -1946,11 +1959,13 @@
     <fieldset data-anchor="car-choice"><legend>Lease car</legend>
       <div class="seg" role="group" aria-label="Lease car"><a class="seg-link" href="#salary-none" aria-current="false">No car</a><a class="seg-link" href="#salary-ev-60k" aria-current="false">Electric</a><a class="seg-link" href="#salary-fuel-60k" aria-current="true">Fuel / hybrid</a></div>
     </fieldset>
-    <fieldset data-anchor="catalogue"><legend>Catalogue value</legend>
-      <div class="seg" role="group" aria-label="Catalogue value"><a class="seg-link num" href="#salary-fuel-35k" aria-current="false">€ 35.000</a><a class="seg-link num" href="#salary-fuel-45k" aria-current="false">€ 45.000</a><a class="seg-link num" href="#salary-fuel-60k" aria-current="true">€ 60.000</a></div>
-    </fieldset>
-    <label class="field"><span>Own contribution / month</span><input class="amount" inputmode="decimal" value="0,00" aria-describedby="eb-hint"></label>
-    <p class="hint" id="eb-hint">Lowers the bijtelling, paid from net pay</p>
+    <div class="form-grid">
+      <label class="field" data-anchor="catalogue"><span>Catalogue value</span><input class="amount" inputmode="decimal" value="60.000,00"></label>
+      <label class="field" data-anchor="first-admission"><span>Month of first admission</span><input value="Jan 2026" autocomplete="off" aria-describedby="fa-hint-6"></label>
+    </div>
+    <p class="hint" id="fa-hint-6">The month of first admission sets the bijtelling rate and the cap</p>
+    <label class="field"><span>Own contribution / month</span><input class="amount" inputmode="decimal" value="0,00" aria-describedby="eb-hint-6"></label>
+    <p class="hint" id="eb-hint-6">Lowers the bijtelling, paid from net pay</p>
   </div>
   <section class="card" data-anchor="net">
     <div class="label">Net per month</div>
@@ -2205,7 +2220,7 @@
 <nav class="tabs" data-variant="grouped" aria-label="Monthly"><a class="tab" href="#flow" aria-current="page">Summary</a><a class="tab" href="#cashflow">Income &amp; expenses</a><a class="tab" href="#subscriptions">Subscriptions</a><a class="tab" href="#energy">Energy &amp; EV</a></nav>
 
 <p class="alert" data-variant="flat">This summary page belongs to the grouped navigation. Switch Variant in the demo panel to see it in place.</p>
-<header class="page-head"><div><div class="label">October 2026 · this month</div><h1>Monthly</h1></div><div class="row"><button class="btn btn-primary" type="button" data-dialog="close-month-2">Close October</button></div></header>
+<header class="page-head"><div><div class="label">October 2026 · this month</div><h1>Monthly</h1></div><div class="row"><button class="btn btn-primary" type="button" data-dialog="close-month-2" data-anchor="close-month">Close October</button></div></header>
 <section class="card card-flush" data-anchor="checklist">
   <div class="card-head card-pad"><h2>October, step by step</h2><span class="small muted">The order Monthly.xlsx is filled in</span></div>
   <table class="data"><thead><tr><th>Step</th><th class="num">Amount</th><th>State</th><th><span class="sr-only">Go to</span></th></tr></thead><tbody>
@@ -2223,7 +2238,16 @@
   <a class="card card-link" href="#subscriptions"><div class="label">Subscriptions</div><div class="figure figure-2">€ 306,90</div><div class="small caution">3 need action</div></a>
   <a class="card card-link" href="#energy"><div class="label">Energy &amp; EV</div><div class="figure figure-2">€ 62,12</div><div class="small caution">contract expired</div></a>
 </section>
-<dialog id="close-month-2" aria-labelledby="cm2-title"><div class="stack"><h2 id="cm2-title">Close October 2026?</h2><p>One step is still open: 3 subscriptions need action. They stay on the list after you close.</p><div class="row"><button class="btn btn-primary" type="button" data-close>Close October</button><button class="btn" type="button" data-close>Not yet</button></div></div></dialog>
+<dialog id="close-month-2" aria-labelledby="cm2-title"><div class="stack"><h2 id="cm2-title">Close October 2026?</h2>
+    <dl class="facts">
+      <dt>Net income</dt><dd class="num amount-in">+€ 4.049,76</dd>
+      <dt>Fixed costs</dt><dd class="num">−€ 2.105,90</dd>
+      <dt>Living + invest</dt><dd class="num">−€ 948,00</dd>
+      <dt>Financial room</dt><dd class="num room">€ 489,09</dd>
+    </dl>
+    <div class="alert alert-warning"><strong>3 subscriptions still need action</strong><span class="small">They stay on the list after you close the month.</span></div>
+    <p class="small muted">Closing freezes October's figures; you can reopen it from Income &amp; expenses.</p>
+    <div class="row"><button class="btn btn-primary" type="button" data-close>Close October</button><button class="btn" type="button" data-close>Not yet</button></div></div></dialog>
 </div>
 </section>
 <section id="wealth" data-screen>
@@ -2497,6 +2521,7 @@
         "inputs",
         "car-choice",
         "catalogue",
+        "first-admission",
         "net",
         "breakdown",
         "per-year",
@@ -2511,6 +2536,7 @@
         "inputs",
         "car-choice",
         "catalogue",
+        "first-admission",
         "net",
         "breakdown",
         "per-year",
@@ -2525,6 +2551,7 @@
         "inputs",
         "car-choice",
         "catalogue",
+        "first-admission",
         "net",
         "breakdown",
         "per-year",
@@ -2539,6 +2566,7 @@
         "inputs",
         "car-choice",
         "catalogue",
+        "first-admission",
         "net",
         "breakdown",
         "per-year",
@@ -2553,6 +2581,7 @@
         "inputs",
         "car-choice",
         "catalogue",
+        "first-admission",
         "net",
         "breakdown",
         "per-year",
@@ -2567,6 +2596,7 @@
         "inputs",
         "car-choice",
         "catalogue",
+        "first-admission",
         "net",
         "breakdown",
         "per-year",
@@ -2628,6 +2658,7 @@
       "title": "Monthly",
       "nav": true,
       "anchors": [
+        "close-month",
         "checklist"
       ]
     },
@@ -2747,7 +2778,7 @@
         {
           "screen": "salary",
           "anchor": "car-choice",
-          "text": "Pick Electric with a € 45.000 catalogue value"
+          "text": "Pick Electric and give the catalogue value and the month of first admission"
         },
         {
           "screen": "salary-fuel-45k",

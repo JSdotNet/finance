@@ -109,7 +109,7 @@ month exists in the chart only: it is not on record, and the month table lists n
 ```meta
 type: sub-feature
 related: [.devbook/domain/finance/features.months.md#adjust-on-closing]
-demo: [.devbook/design/finance-app.demo.html#overview/close-month, .devbook/design/finance-app.demo.html#walkthrough/close-the-month]
+demo: [.devbook/design/finance-app.demo.html#overview/close-month, .devbook/design/finance-app.demo.html#flow/close-month, .devbook/design/finance-app.demo.html#walkthrough/close-the-month]
 ```
 
 The person closes an open month from the overview or the Monthly page. A confirmation shows

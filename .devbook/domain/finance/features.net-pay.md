@@ -45,7 +45,7 @@ against a real payslip.
 
 ```meta
 type: sub-feature
-demo: [.devbook/design/finance-app.demo.html#salary/car-choice, .devbook/design/finance-app.demo.html#salary/catalogue, .devbook/design/finance-app.demo.html#salary-none/car-choice, .devbook/design/finance-app.demo.html#salary-ev-35k, .devbook/design/finance-app.demo.html#salary-fuel-35k, .devbook/design/finance-app.demo.html#walkthrough/decide-on-a-lease-ev]
+demo: [.devbook/design/finance-app.demo.html#salary/car-choice, .devbook/design/finance-app.demo.html#salary/catalogue, .devbook/design/finance-app.demo.html#salary/first-admission, .devbook/design/finance-app.demo.html#salary-none/car-choice, .devbook/design/finance-app.demo.html#salary-ev-35k, .devbook/design/finance-app.demo.html#salary-fuel-35k, .devbook/design/finance-app.demo.html#walkthrough/decide-on-a-lease-ev]
 ```
 
 The person picks no car, an electric car, or a fuel or hybrid car. For a car, the person
