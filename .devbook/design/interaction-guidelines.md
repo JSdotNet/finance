@@ -100,23 +100,6 @@ Rules:
 | Confirmation form | A confirmation is a `components.md#dialog`. |
 | Longer history | Browsing older versions is a product feature. `[TODO: clarify]` Whether Finance offers it. Session-level undo is the minimum. |
 
-### Changes from Another PC
-
-```meta
-related: [.devbook/architecture/08-crosscutting-concepts.md#persistence]
-```
-
-OneDrive can replace a data file while Finance is open, when the user edited on another PC.
-`[TODO: clarify]` How Finance shows that. The architecture has not decided how records split
-across files, or how Finance detects a file changed under it. Until it has, the design rule
-is the one below.
-
-| Rule | Requirement |
-|---|---|
-| Never silent | When Finance reloads a record because its file changed on disk, it MUST tell the user. |
-| Notice form | The notice MUST be passive, never a blocking dialog. |
-| No lost edit | An unsaved local edit MUST NOT be overwritten without the user seeing it. |
-
 ## Drag-and-Drop Reordering
 
 ```meta
