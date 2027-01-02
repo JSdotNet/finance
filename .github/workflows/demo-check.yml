@@ -1,0 +1,41 @@
+name: Demo check
+
+# Checks the tables of every click demo against the design chapters: a wide table
+# scrolls inside its card, and a cell without a value shows a dash.
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '.devbook/**/*demo.html'
+      - 'scripts/check-demo.cs'
+      - '.github/workflows/demo-check.yml'
+  pull_request:
+    paths:
+      - '.devbook/**/*demo.html'
+      - 'scripts/check-demo.cs'
+      - '.github/workflows/demo-check.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: demo-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Check demo tables
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 11.0.x
+
+      - name: Check the tables
+        run: dotnet run scripts/check-demo.cs

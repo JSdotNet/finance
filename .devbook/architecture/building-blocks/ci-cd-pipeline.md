@@ -5,7 +5,7 @@ c4: [harness.pipeline]
 related: [.devbook/architecture/07-deployment-view.md#build-and-release, .devbook/architecture/adr/0002-package-management.md, .devbook/architecture/adr/0014-testing.md, .devbook/architecture/adr/0021-packaging-and-release.md, .devbook/tech/tooling.md#github-actions]
 ```
 
-The GitHub Actions workflows that take a change from a pull request to a signed release. Two exist.
+The GitHub Actions workflows that take a change from a pull request to a signed release. Three exist.
 The rest come with the first projects.
 
 ```text
@@ -14,6 +14,7 @@ The rest come with the first projects.
 └── workflows/
     ├── auto-merge.yml            exists
     ├── devbook-meta.yml          exists: the devbook check
+    ├── demo-check.yml            exists: the tables of the click demo
     ├── pull-request.yml          the required checks
     ├── nightly.yml               timings, evidence, and slow checks
     ├── release.yml               the signed package
