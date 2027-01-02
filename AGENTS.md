@@ -50,3 +50,9 @@ Aspire and the browser are driven through their CLIs in the shell, never through
   `aspire ps` lists more than one AppHost.
 - **Browser** — `playwright-cli`, with a named session (`-s=<name>`) that is closed when done. When
   `playwright-cli --version` does not answer, name `npm install -g @playwright/cli@latest` and stop.
+
+## Pull requests
+
+Marking a pull request ready for review merges it: `.github/workflows/auto-merge.yml` merges it once
+its checks are green and deletes its branch. Say so in the question that asks for approval, so one yes
+covers both, and keep a pull request a draft until that yes.
