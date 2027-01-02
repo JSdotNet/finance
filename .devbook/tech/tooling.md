@@ -116,11 +116,12 @@ rating: trial
 type: platform
 ```
 
-The CI host that runs the repository's two workflows.
+The CI host that runs the repository's three workflows.
 
 - **Used for** — the devbook check on a change to the devbook folders, in
   `.github/workflows/devbook-meta.yml`. `.github/workflows/auto-merge.yml` merges a pull
-  request marked ready once its other checks finish green.
+  request marked ready once its other checks finish green, and
+  `.github/workflows/demo-check.yml` checks the tables of the click demo.
 - **Planned** — the build, nightly, and release runs of
   [CI/CD Pipeline](../architecture/building-blocks/ci-cd-pipeline.md).
 

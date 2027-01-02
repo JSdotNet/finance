@@ -12,3 +12,9 @@ This is Finance's one exception to `devbook-design.md`, which lets `design/` hol
 `design/` until the domain is modelled and its screens move to the contexts' demos. It follows
 `devbook-demos.md` except that it may keep more than one variant, carries no personal data, and is
 named by the `demo` field of `README.md#provenance`.
+
+Run `dotnet run scripts/check-demo.cs` after changing it; CI runs the same check on its tables.
+
+Render every screen before opening the pull request, at 1440, 1200, 1000, and 700 px wide, and fix in
+that same pull request whatever runs past its card. Serve `.devbook/design/` on `127.0.0.1` for it,
+because the browser refuses a `file:` address.
